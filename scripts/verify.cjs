@@ -53,6 +53,9 @@ ok((html.match(/<section class="panel">/g) || []).length === requiredSections.le
   '实质内容板块数量应为 ' + requiredSections.length);
 ok((html.match(/<details>/g) || []).length >= 4, 'FAQ 条目不足 4 条');
 ok(html.indexOf('"@type": "FAQPage"') >= 0, '缺少 FAQPage 结构化数据');
+// 文案口径：招聘承诺的是「双休」，不得写成「双不休」（后者是状态描述，不能当承诺）
+ok(html.indexOf('双不休') === -1, '根页面出现「双不休」拧巴表述（招聘承诺的是双休，不是双不休）');
+ok(html.indexOf('「双休」是招聘话术里最难核实的一类承诺') >= 0, '「双休」承诺表述缺失');
 // 去除脚本、样式、标签后统计正文中文字符数，防止退化成纯导航页
 var visible = html
   .replace(/<script[\s\S]*?<\/script>/g, '')
