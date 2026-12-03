@@ -36,6 +36,12 @@ git push -u origin main
 
 例外（2026-11-20）：导航区右侧的「站长工具」`ua-check.html` 用于诊断当前浏览器，必须原样打开，不进上述分流；否则被拦截的浏览器恰好最需要这个诊断页。
 
+## AdSense 低价值内容整改（2026-12-03）
+
+AdSense 送审的是根域 `dujeongil-galaxy.github.io`，原根页只是一张导航卡（一句话 + 按钮 + aff 推广链接 + 页脚链接），被判「低价值内容」。整改后根页含 6 个原创实质内容板块：本站做什么、评级口径、证据分级、为什么做这件事、数据纠错与来源、常见问题；删除带 `aff=` 参数的推广链接（联属营销门页高危信号）；加 Organization / WebSite / WebPage / FAQPage 结构化数据。文案只取自主站已有的事实与口径，不新增立场。
+
+校验脚本 `scripts/verify.cjs` 同步加了断言：无 aff 链接、6 个板块齐全、FAQ ≥ 4 条、FAQPage 结构化数据存在、去标签后正文中文字符 ≥ 900。5 项故障注入（加回 aff / 删板块 / 退化成导航页 / 删 FAQPage / 删 UA 例外）均判红。改动必记账，提交后在此补真实哈希。
+
 ## 导航区（2026-11-20）
 
 卡片中部一行两个链接：左侧 `Repositories`（R 大写，站长 2026-11-21 指定；GitHub 仓库列表，原「GitHub 全部仓库」按站长要求改短），右侧「站长工具」→ `https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html`。由 `scripts/verify.cjs` + `.github/workflows/verify.yml` 双重校验文案、目标与顺序。

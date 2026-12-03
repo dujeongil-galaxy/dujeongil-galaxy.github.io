@@ -41,9 +41,30 @@ var stop = html.indexOf('ev.preventDefault();', skip < 0 ? 0 : skip);
 ok(skip >= 0, '缺少 ua-check.html 分流例外');
 ok(skip >= 0 && stop > skip, 'ua-check.html 例外必须放在 preventDefault 之前');
 
+// AdSense 低价值内容整改：送审页面必须有原创实质内容，且不得含联属推广链接
+// 依据：support.google.com/adsense/answer/10015918（独特有价值的内容）
+//       support.google.com/publisherpolicies/answer/11035931（联属营销门页）
+ok(html.indexOf('aff=') === -1, '根页面残留 aff 联属推广链接（低价值内容高危信号）');
+var requiredSections = ['本站做什么', '评级口径', '证据怎么分级', '为什么做这件事', '数据纠错与来源', '常见问题'];
+requiredSections.forEach(function (title) {
+  ok(html.indexOf('<h2>' + title + '</h2>') >= 0, '缺少实质内容板块：' + title);
+});
+ok((html.match(/<section class="panel">/g) || []).length === requiredSections.length,
+  '实质内容板块数量应为 ' + requiredSections.length);
+ok((html.match(/<details>/g) || []).length >= 4, 'FAQ 条目不足 4 条');
+ok(html.indexOf('"@type": "FAQPage"') >= 0, '缺少 FAQPage 结构化数据');
+// 去除脚本、样式、标签后统计正文中文字符数，防止退化成纯导航页
+var visible = html
+  .replace(/<script[\s\S]*?<\/script>/g, '')
+  .replace(/<style[\s\S]*?<\/style>/g, '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/<[^>]+>/g, '');
+var cjk = (visible.match(/[\u4e00-\u9fa5]/g) || []).length;
+ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被判低价值内容');
+
 if (fails.length) {
   console.error('错误 ' + fails.length + ' 项：\n' + fails.map(function (f) { return ' - ' + f; }).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('根页面导航校验通过：Repositories + 站长工具（ua-check.html），UA 分流例外有效');
+  console.log('根页面校验通过：导航（Repositories + 站长工具）、UA 分流例外、6 个实质内容板块、无 aff 链接、FAQPage 结构化数据');
 }
