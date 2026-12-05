@@ -1,3 +1,5 @@
+> 语言：**中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
 # dujeongil-galaxy.github.io（根仓库）
 
 GitHub Pages 用户主仓库。作用：
