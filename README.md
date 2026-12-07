@@ -1,4 +1,5 @@
 # dujeongil-galaxy.github.io（根仓库）
+> **推送硬规则（机器强制，2026-12-07 定）**：本机 `.git/hooks/pre-push` 已装好，推送时自动跑全量校验；任一校验项判红，push 直接被拒——这不是靠自觉，是钩子拦截。禁止用 `--no-verify` 绕过，禁止推完再补验。
 
 GitHub Pages 用户主仓库。作用：
 
