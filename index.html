@@ -200,7 +200,7 @@ details p{margin:8px 0 4px;font-size:14.5px}
   </details>
 </section>
 
-<p class="links"><a href="https://github.com/dujeongil-galaxy?tab=repositories" target="_blank" rel="noopener noreferrer">Repositories</a> · <a href="https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html">站长工具</a></p>
+<p class="links"><a href="https://github.com/dujeongil-galaxy?tab=repositories" target="_blank" rel="noopener noreferrer">Repositories</a> · <a href="https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html">站长工具</a> · <a href="https://dujeongil-galaxy.github.io/shuangxiugou/?diag=1" rel="nofollow">网络诊断</a></p>
 
 <p class="legal">
   <a href="https://dujeongil-galaxy.github.io/shuangxiugou/privacy.html">隐私政策</a> ·
@@ -217,7 +217,7 @@ details p{margin:8px 0 4px;font-size:14.5px}
      微信/QQ 内置浏览器 → 不导航，弹全屏拦截层要求复制地址到系统浏览器；
      独立 QQ 浏览器（MQQBrowser / QQBrowser 任意形态）→ 直接导航到主站的
      QQ 浏览器专题报道页，看律师函与作者回应两篇存档。
-     例外：站长工具（ua-check.html）用于诊断当前浏览器，必须原样打开，不走分流。
+     例外：站长工具（ua-check.html）与网络诊断（?diag=1）都用于诊断当前浏览器，必须原样打开，不走分流。
      UA 口径与主站 ua-guard.js 一致，不绑定版本号（PC 端 QQBrowser/10.x 同样覆盖）。 -->
 <style id="rguard-style">
 #sxg-rguard{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:22px;
@@ -282,6 +282,7 @@ details p{margin:8px 0 4px;font-size:14.5px}
       var href = a.getAttribute('href') || '';
       if (href.indexOf('/shuangxiugou') === -1) return; // 只管进双休购的链接
       if (href.indexOf('ua-check.html') !== -1) return; // 站长工具要诊断当前浏览器，原样打开
+      if (href.indexOf('diag=1') !== -1) return; // 网络诊断同理：要测的就是当前浏览器，不能被分流拦掉
       ev.preventDefault();
       ev.stopPropagation();
       if (isQQBrowser && !isBuiltin) {
