@@ -1,3 +1,10 @@
+## 2026-12-15 · c253c22 · 两个友链改用正式 Pages 站点链接
+
+- 站长核查账号下以 `dujeongil-galaxy.github.io` 域名为准的 Pages 覆盖：19 个可访问站点，17 个已用站点链接；`baoli-nianjian-weiquan`（车主年检维权）与 `visa-mastercard-balance-ledger`（卡余额账本）此前挂的是 github.com 仓库页，实测两者已有正式站点（200、标题正常），按站长指令改成对应 github.io 站点链接。
+- `QPetGamesWeb`（QQ 宠物 SWF 收藏）未开 Pages、域名下 404，站长明确放任不管，不新增友链；`android-daily-checkin-reminder` / `git-github-tutorial` / `investment-formulas` 无 Pages，仓库页链接合理，不动。
+- `scripts/verify.cjs` 新增断言：这两个 slug 必须指向 github.io 站点、不得残留 github.com 仓库页；同步更新组内乱序故障注入正则（visa 新 href）。三套校验全绿。
+- CI #955（站点一致性校验）确认为 SUCCESS，上一轮遗留项收尾完成。
+
 ## 2026-12-15 · 7563209 · 首页友链按主题分类 + 导航断言修复
 
 - 站长反馈友链越来越多、平铺太乱。22 个友链按主题分 4 类：教程·工具·理财（5）、安全·维权·应急（5）、社会事件·公共议题（6）、数据·观察·随笔（6）。
