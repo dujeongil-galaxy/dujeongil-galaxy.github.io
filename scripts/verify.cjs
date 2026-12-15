@@ -141,8 +141,16 @@ function checkFriendGroups(s) {
   return errs;
 }
 checkFriendGroups(html).forEach(function (e) { fails.push('友链分类：' + e); });
+// 站长 2026-12-15 指令：baoli / visa 已有正式 Pages 站点，友链必须用 github.io 站点链接，
+// 不再挂 github.com 仓库页（回潮即判红）。QPetGamesWeb 无 Pages，站长明确放任不管。
+['baoli-nianjian-weiquan', 'visa-mastercard-balance-ledger'].forEach(function (slug) {
+  var siteHref = 'https://dujeongil-galaxy.github.io/' + slug + '/';
+  var repoHref = 'https://github.com/dujeongil-galaxy/' + slug;
+  if (html.indexOf('href="' + siteHref + '"') === -1) fails.push(slug + ' 友链应指向正式站点 ' + siteHref);
+  if (html.indexOf(repoHref) !== -1) fails.push(slug + ' 友链仍残留仓库页链接（应换成 github.io 站点）');
+});
 // 故障注入 1：把组内「新」卡换到「旧」卡之前，必须判红
-var visaM = /<a class="fl-card" href="https:\/\/github.com\/dujeongil-galaxy\/visa-mastercard-balance-ledger"[^>]*>[\s\S]*?<\/a>/.exec(html);
+var visaM = /<a class="fl-card" href="https:\/\/dujeongil-galaxy.github.io\/visa-mastercard-balance-ledger\/"[^>]*>[\s\S]*?<\/a>/.exec(html);
 var netM = /<a class="fl-card" href="https:\/\/dujeongil-galaxy.github.io\/computer-network-beginner-guide\/"[^>]*>[\s\S]*?<\/a>/.exec(html);
 var injectOrder = (visaM && netM)
   ? html.replace(visaM[0], '__FL_TMP__').replace(netM[0], visaM[0]).replace('__FL_TMP__', netM[0]) : html;
