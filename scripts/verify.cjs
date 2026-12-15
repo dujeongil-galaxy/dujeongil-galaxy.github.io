@@ -22,15 +22,21 @@ if (links) {
   while ((m = re.exec(row)) !== null) {
     items.push({ href: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() });
   }
-  ok(items.length === 2, '导航区应恰好 2 个链接，实际 ' + items.length);
+  // 2026-12-14 增补「网络诊断」入口（?diag=1，rel=nofollow），导航区由 2 个变 3 个。
+  ok(items.length === 3, '导航区应恰好 3 个链接（Repositories / 站长工具 / 网络诊断），实际 ' + items.length);
   if (items.length >= 1) {
     ok(items[0].text === 'Repositories', '左链接文案应为 Repositories（R 大写），实际「' + items[0].text + '」');
     ok(items[0].href === 'https://github.com/dujeongil-galaxy?tab=repositories', 'repositories 链接目标错误');
   }
   if (items.length >= 2) {
-    ok(items[1].text === '站长工具', '右链接文案应为「站长工具」，实际「' + items[1].text + '」');
+    ok(items[1].text === '站长工具', '第 2 个链接文案应为「站长工具」，实际「' + items[1].text + '」');
     ok(items[1].href === 'https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html', '站长工具链接目标错误');
     ok(row.indexOf('repositories') < row.indexOf('站长工具'), '站长工具应在 repositories 右侧');
+  }
+  if (items.length >= 3) {
+    ok(items[2].text === '网络诊断', '第 3 个链接文案应为「网络诊断」，实际「' + items[2].text + '」');
+    ok(items[2].href === 'https://dujeongil-galaxy.github.io/shuangxiugou/?diag=1', '网络诊断链接目标错误');
+    ok(row.indexOf('站长工具') < row.indexOf('网络诊断'), '网络诊断应在站长工具右侧');
   }
   ok(html.indexOf('GitHub 全部仓库') === -1, '旧文案「GitHub 全部仓库」仍残留');
 }
@@ -65,9 +71,91 @@ var visible = html
 var cjk = (visible.match(/[\u4e00-\u9fa5]/g) || []).length;
 ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被判低价值内容');
 
+// ===== 2026-12-15 友链主题分类（站长指令：左侧分类导航，右侧组内按时间旧→新）=====
+var FL_CATS = [
+  { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 5 },
+  { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 5 },
+  { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 6 },
+  { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 6 }
+];
+// 每个友链首次加入本根仓库的日期（git 历史），用于断言组内时间线非递减；同日按既有顺序。
+var FL_SINCE = [
+  ['tunnel-fire-escape-sim', '2026-12-09'], ['computer-network-beginner-guide', '2026-12-13'],
+  ['parenting-switch-refund-debate', '2026-12-14'], ['teacher-student-conflict-cases', '2026-12-14'],
+  ['phone-stolen-emergency-guide', '2026-12-14'], ['visa-mastercard-balance-ledger', '2026-12-10'],
+  ['android-daily-checkin-reminder', '2026-12-10'], ['nanjing-223-highrise-fire', '2026-12-10'],
+  ['baoli-nianjian-weiquan', '2026-12-10'], ['internet-addiction-camps', '2026-12-09'],
+  ['investment-formulas', '2026-12-09'], ['git-github-tutorial', '2026-12-09'],
+  ['12321-complaint-guide', '2026-12-09'], ['tunnel-fire-escape/', '2026-12-09'],
+  ['jp-attacks', '2026-12-09'], ['putian-hospital-list', '2026-12-09'],
+  ['chengdu-metro-16-years', '2026-12-09'], ['etc-fee-comparison', '2026-12-09'],
+  ['dating-data-factcheck', '2026-12-09'], ['crab-pain', '2026-12-09'],
+  ['why-i-like-korea', '2026-12-09'], ['/shuangxiugou/', '2026-11-17']
+];
+function flSince(href) {
+  for (var i = 0; i < FL_SINCE.length; i++) if (href.indexOf(FL_SINCE[i][0]) !== -1) return FL_SINCE[i][1];
+  return '';
+}
+function checkFriendGroups(s) {
+  var errs = [];
+  var sm = /<section id="friend-links">([\s\S]*?)<\/section>/.exec(s);
+  if (!sm) { errs.push('友链 section 缺失'); return errs; }
+  var sec = sm[1];
+  var nav = /<nav class="fl-nav">([\s\S]*?)<\/nav>/.exec(sec);
+  if (!nav) errs.push('左侧分类导航 .fl-nav 缺失');
+  else {
+    var hrefs = [], nm, nre = /href="#([^"]+)"/g;
+    while ((nm = nre.exec(nav[1])) !== null) hrefs.push(nm[1]);
+    if (hrefs.length !== FL_CATS.length) errs.push('左侧导航分类数应为 ' + FL_CATS.length + '，实际 ' + hrefs.length);
+    FL_CATS.forEach(function (c, i) {
+      if (hrefs[i] !== c.id) errs.push('左侧导航第 ' + (i + 1) + ' 项应指向 #' + c.id + '，实际 #' + hrefs[i]);
+    });
+  }
+  if (!/class="fl-layout"/.test(sec)) errs.push('左右布局 .fl-layout 缺失');
+  var heads = [], hm, hre = /<h4 class="fl-cat" id="([^"]+)">([^<]*)/g;
+  while ((hm = hre.exec(sec)) !== null) heads.push({ id: hm[1], name: hm[2], pos: hm.index });
+  if (heads.length !== FL_CATS.length) errs.push('分类标题数应为 ' + FL_CATS.length + '，实际 ' + heads.length);
+  FL_CATS.forEach(function (c, i) {
+    if (!heads[i] || heads[i].id !== c.id) errs.push('第 ' + (i + 1) + ' 个分类标题 id 应为 ' + c.id);
+    else if (heads[i].name.indexOf(c.name) === -1) errs.push('分类 ' + c.id + ' 标题文案应含「' + c.name + '」');
+  });
+  var total = (sec.match(/<a class="fl-card"/g) || []).length;
+  var expect = FL_CATS.reduce(function (a, c) { return a + c.n; }, 0);
+  if (total !== expect) errs.push('友链卡片总数应为 ' + expect + '，实际 ' + total);
+  heads.forEach(function (h, i) {
+    var end = (i + 1 < heads.length) ? heads[i + 1].pos : sec.length;
+    var chunk = sec.slice(h.pos, end);
+    var cards = [], cm, cre = /<a class="fl-card" href="([^"]+)"/g;
+    while ((cm = cre.exec(chunk)) !== null) cards.push(cm[1]);
+    if (cards.length !== FL_CATS[i].n) errs.push('分类 ' + h.id + ' 卡片数应为 ' + FL_CATS[i].n + '，实际 ' + cards.length);
+    var prev = '';
+    cards.forEach(function (href) {
+      var d = flSince(href);
+      if (!d) errs.push('分类 ' + h.id + ' 有未知友链（缺加入日期）：' + href);
+      else {
+        if (prev && d < prev) errs.push('分类 ' + h.id + ' 组内未按时间旧→新：' + d + ' 早于 ' + prev + '（' + href + '）');
+        prev = d;
+      }
+    });
+  });
+  return errs;
+}
+checkFriendGroups(html).forEach(function (e) { fails.push('友链分类：' + e); });
+// 故障注入 1：把组内「新」卡换到「旧」卡之前，必须判红
+var visaM = /<a class="fl-card" href="https:\/\/github.com\/dujeongil-galaxy\/visa-mastercard-balance-ledger"[^>]*>[\s\S]*?<\/a>/.exec(html);
+var netM = /<a class="fl-card" href="https:\/\/dujeongil-galaxy.github.io\/computer-network-beginner-guide\/"[^>]*>[\s\S]*?<\/a>/.exec(html);
+var injectOrder = (visaM && netM)
+  ? html.replace(visaM[0], '__FL_TMP__').replace(netM[0], visaM[0]).replace('__FL_TMP__', netM[0]) : html;
+if (injectOrder === html || !checkFriendGroups(injectOrder).some(function (e) { return /旧→新/.test(e); })) {
+  fails.push('友链分类故障注入失效：组内乱序未被判红');
+}
+// 故障注入 2：去掉一个分类标题，必须判红
+var injectHead = html.replace('<h4 class="fl-cat" id="fl-cat-safety">', '<h4 class="fl-cat-x" id="fl-cat-safety">');
+if (!checkFriendGroups(injectHead).length) fails.push('友链分类故障注入失效：删分类标题未被判红');
+
 if (fails.length) {
   console.error('错误 ' + fails.length + ' 项：\n' + fails.map(function (f) { return ' - ' + f; }).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('根页面校验通过：导航（Repositories + 站长工具）、UA 分流例外、6 个实质内容板块、无 aff 链接、FAQPage 结构化数据');
+  console.log('根页面校验通过：导航（Repositories + 站长工具 + 网络诊断）、UA 分流例外、6 个实质内容板块、无 aff 链接、FAQPage 结构化数据、友链 4 分类 + 组内时间线');
 }
