@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadModel, patchHtml, detectI18n } from './gen-friendlinks.mjs';
+import { loadModel, patchHtml, detectI18n, patchReadme, patchFooterJs } from './gen-friendlinks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -102,12 +102,7 @@ async function syncRepo(model, slug) {
 
   if (site.adapter === 'pending') {
     result.status = 'pending';
-    result.note = '暂无自动适配器（README 类仓库），需人工或后续适配';
-    return result;
-  }
-  if (site.adapter === 'js-footer') {
-    result.status = 'manual';
-    result.note = '双休购为 React 动态页脚（friend-links-footer.js），走独立适配器，本版未自动写入';
+    result.note = '暂无自动适配器，需人工或后续适配';
     return result;
   }
 
@@ -122,9 +117,9 @@ async function syncRepo(model, slug) {
     .filter((n) => n.type === 'blob' && /\.html?$/i.test(n.path) && !n.path.startsWith('.') && n.size > 800)
     .map((n) => n.path)
     .slice(0, 60);
-  if (!candidates.length) {
+  if (!candidates.length && site.adapter !== 'readme' && site.adapter !== 'js-footer') {
     result.status = 'skip';
-    result.note = '仓库内没有 html 页面';
+    result.note = '仓库内没有 html 页面，且非 README/页脚载体';
     return result;
   }
 
@@ -142,6 +137,38 @@ async function syncRepo(model, slug) {
     const patched = patchHtml(model, html, { selfSlug: slug, i18n });
     if (patched.action === 'synced') {
       writes.push({ path: filePath, content: patched.html });
+    }
+  }
+
+  // ② README 友链段（无 Pages 仓库的唯一入口）
+  if (site.adapter === 'readme' && writes.length < MAX_FILES_PER_REPO) {
+    const readmes = (tree.tree || [])
+      .filter((n) => n.type === 'blob' && /^README\.md$/i.test(n.path))
+      .map((n) => n.path);
+    for (const p of readmes) {
+      try {
+        const md = await readFileRaw(repo, p, branch);
+        const r = patchReadme(model, md, { selfSlug: slug });
+        if (r.action === 'synced') writes.push({ path: p, content: r.md });
+      } catch (e) {
+        /* 单文件失败不阻断 */
+      }
+    }
+  }
+
+  // ③ React 动态页脚（双休购）
+  if (site.adapter === 'js-footer' && writes.length < MAX_FILES_PER_REPO) {
+    const scripts = (tree.tree || [])
+      .filter((n) => n.type === 'blob' && /(^|\/)friend-links-footer\.js$/i.test(n.path))
+      .map((n) => n.path);
+    for (const p of scripts) {
+      try {
+        const js = await readFileRaw(repo, p, branch);
+        const r = patchFooterJs(model, js, { selfSlug: slug });
+        if (r.action === 'synced') writes.push({ path: p, content: r.js });
+      } catch (e) {
+        /* 单文件失败不阻断 */
+      }
     }
   }
 

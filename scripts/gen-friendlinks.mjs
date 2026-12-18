@@ -182,6 +182,113 @@ export function detectI18n(html) {
   return !!m && /data-i18n=/.test(m[0]);
 }
 
+/* ===== README 友链段（无 Pages 仓库 / 四语 README） ===== */
+export function renderReadmeBlock(model, { selfSlug = null } = {}) {
+  const lines = [];
+  lines.push('## 友链');
+  lines.push('');
+  lines.push('同一账号下的其他项目（有 GitHub Pages 的挂网页，没网页的挂仓库页），按建站时间从旧到新排列。');
+  for (const c of model.categories) {
+    const items = sortByFirstCommit(model, c.items.filter((s) => s !== selfSlug));
+    if (!items.length) continue;
+    lines.push('');
+    lines.push(`### ${c.name}`);
+    lines.push('');
+    for (const slug of items) lines.push(`- [${model.sites[slug].name}](${model.sites[slug].url})`);
+  }
+  if (selfSlug && selfSlug !== model.rootRepo) {
+    const hc = model.homeGroup.card;
+    lines.push('');
+    lines.push(`### ${model.homeGroup.name}`);
+    lines.push('');
+    lines.push(`- [${hc.name}](${model.rootPagesUrl}) ${hc.desc}`);
+  }
+  return lines.join('\n');
+}
+
+export function patchReadme(model, md, { selfSlug }) {
+  const block = renderReadmeBlock(model, { selfSlug });
+  const re = /\n## 友链[ \t]*\n[\s\S]*?(?=\n## |$)/;
+  const m = re.exec(md);
+  if (!m) return { md, action: 'no-block' };
+  let next = md.slice(0, m.index) + '\n' + block + md.slice(m.index + m[0].length);
+  if (md.endsWith('\n') && !next.endsWith('\n')) next += '\n';
+  return { md: next, action: next === md ? 'unchanged' : 'synced' };
+}
+
+/* ===== React 页脚脚本（双休购）：var LINKS / CATEGORIES / LINK_CAT 三块 ===== */
+const OWN_LINK_RE = /dujeongil-galaxy\.github\.io|github\.com\/dujeongil-galaxy\//;
+
+function q(s) {
+  return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+/* 从原脚本抽出外链条目（非本账号项目）及其分类，保留站长的自有外链 */
+export function parseFooterSource(js) {
+  const links = [];
+  const re = /\{\s*href:\s*'((?:\\.|[^'])*)',\s*text:\s*'((?:\\.|[^'])*)',\s*desc:\s*'((?:\\.|[^'])*)',?\s*\}/g;
+  let m;
+  while ((m = re.exec(js))) {
+    links.push({ href: m[1].replace(/\\'/g, "'"), text: m[2].replace(/\\'/g, "'"), desc: m[3].replace(/\\'/g, "'") });
+  }
+  const catMap = {};
+  const reCat = /'((?:\\.|[^'])*)':\s*'(fl-cat-[a-z]+)'/g;
+  while ((m = reCat.exec(js))) catMap[m[1].replace(/\\'/g, "'")] = m[2];
+  const keepLinks = links
+    .filter((l) => !OWN_LINK_RE.test(l.href))
+    .map((l) => ({ ...l, cat: catMap[l.text] || 'fl-cat-data' }));
+  return { links, keepLinks };
+}
+
+export function renderFooterArrays(model, { selfSlug = null, keepLinks = [] } = {}) {
+  const own = [];
+  for (const c of model.categories) {
+    for (const slug of sortByFirstCommit(model, c.items.filter((s) => s !== selfSlug))) {
+      const s = model.sites[slug];
+      own.push({ href: s.url, text: s.name, desc: s.desc || '', cat: c.id });
+    }
+  }
+  const all = keepLinks.concat(own);
+
+  const links = ['var LINKS = [', '    // 本块由根站 friendlinks.json 自动生成，手改会被覆盖；改根站真源后再同步。'];
+  for (const l of all) {
+    links.push('    {');
+    links.push(`      href: '${q(l.href)}',`);
+    links.push(`      text: '${q(l.text)}',`);
+    links.push(`      desc: '${q(l.desc)}',`);
+    links.push('    },');
+  }
+  links.push('  ];');
+
+  const categories = ['var CATEGORIES = ['];
+  for (const c of model.categories) categories.push(`    { id: '${c.id}', title: '${q(c.name)}' },`);
+  categories.push('  ];');
+
+  const map = ['var LINK_CAT = {'];
+  for (const l of all) map.push(`    '${q(l.text)}': '${l.cat || 'fl-cat-data'}',`);
+  map.push('  };');
+
+  return { links: links.join('\n'), categories: categories.join('\n'), map: map.join('\n') };
+}
+
+function replaceVarBlock(js, name, closer, block) {
+  const i = js.indexOf(`var ${name}`);
+  if (i < 0) return js;
+  const j = js.indexOf(closer, i);
+  if (j < 0) return js;
+  return js.slice(0, i) + block + js.slice(j + closer.length);
+}
+
+export function patchFooterJs(model, js, { selfSlug }) {
+  const { keepLinks } = parseFooterSource(js);
+  const rendered = renderFooterArrays(model, { selfSlug, keepLinks });
+  let next = js;
+  next = replaceVarBlock(next, 'LINKS', '\n  ];', rendered.links);
+  next = replaceVarBlock(next, 'CATEGORIES', '\n  ];', rendered.categories);
+  next = replaceVarBlock(next, 'LINK_CAT', '\n  };', rendered.map);
+  return { js: next, action: next === js ? 'unchanged' : 'synced' };
+}
+
 /* ===== CLI ===== */
 const args = process.argv.slice(2);
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
