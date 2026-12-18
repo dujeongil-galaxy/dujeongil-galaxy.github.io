@@ -149,10 +149,15 @@ export function patchHtml(model, html, { selfSlug, i18n }) {
   const full = renderFullBlock(model, { selfSlug, i18n });
   const sec = renderBlock(model, { selfSlug, i18n });
   let count = 0;
-  let next = html.replace(/<!-- FLN-CARDS:START -->[\s\S]*?<!-- FLN-CARDS:END -->/g, () => {
+  // ① 成对标记块：开头连续的重复 START 一并吃掉（历史批量替换曾叠加出双标记）
+  let next = html.replace(/(?:<!-- FLN-CARDS:START -->[ \t]*\n?)+[\s\S]*?<!-- FLN-CARDS:END -->/g, () => {
     count += 1;
     return full;
   });
+  // ② 孤立标记（只有 START、没有配对 END）：先剥掉标记，交给下面的结构化分支重写
+  if (count === 0 && /<!-- FLN-CARDS:(?:START|END) -->/.test(next)) {
+    next = next.replace(/<!-- FLN-CARDS:(?:START|END) -->[ \t]*\n?/g, '');
+  }
   if (count === 0) {
     next = next.replace(
       /<style id="friend-links-cards">[\s\S]*?<\/style>\s*<section id="friend-links">[\s\S]*?<\/section>/g,
