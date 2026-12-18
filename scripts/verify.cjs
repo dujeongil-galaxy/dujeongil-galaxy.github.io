@@ -78,19 +78,21 @@ var FL_CATS = [
   { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 7 },
   { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 5 }
 ];
-// 每个友链首次加入本根仓库的日期（git 历史），用于断言组内时间线非递减；同日按既有顺序。
+// 每个友链仓的首次 commit 时间（GitHub commit author date，UTC 日期），用于断言组内时间线非递减。
+// 口径：跨组跨站统一按仓库首次 commit 时间，不按根站加入时间、不按仓库创建时间；同日按精确提交时间先后排序。
+// 变更此表前先用 node scripts/verify-since-online.mjs 与线上仓库实际首提交核对，禁止手工估算。
 var FL_SINCE = [
   ['12321-complaint-guide', '2026-12-09'], ['nanjing-223-highrise-fire', '2026-12-09'],
   ['baoli-nianjian-weiquan', '2026-12-09'], ['phone-stolen-emergency-guide', '2026-12-12'],
-  ['tunnel-fire-escape-sim', '2026-12-13'], ['tunnel-fire-escape/', '2026-12-13'],
+  ['tunnel-fire-escape-sim', '2026-12-06'], ['tunnel-fire-escape/', '2026-12-05'],
   ['putian-hospital-list', '2026-09-30'], ['jp-attacks', '2026-12-04'],
-  ['crab-pain', '2026-12-05'], ['internet-addiction-camps', '2026-12-05'],
+  ['crab-pain', '2026-12-04'], ['internet-addiction-camps', '2026-12-05'],
   ['teacher-student-conflict-cases', '2026-12-14'],
   ['parenting-switch-refund-debate', '2026-12-14'], ['daughter-brave-over-docile', '2026-12-18'],
   ['etc-fee-comparison', '2026-10-05'],
   ['/shuangxiugou/', '2026-10-14'], ['dating-data-factcheck', '2026-10-31'],
-  ['chengdu-metro-16-years', '2026-11-28'], ['why-i-like-korea', '2026-12-13'],
-  ['investment-formulas', '2026-11-14'], ['git-github-tutorial', '2026-12-09'],
+  ['chengdu-metro-16-years', '2026-11-28'], ['why-i-like-korea', '2026-11-13'],
+  ['investment-formulas', '2026-11-13'], ['git-github-tutorial', '2026-12-09'],
   ['visa-mastercard-balance-ledger', '2026-12-10'], ['android-daily-checkin-reminder', '2026-12-10'],
   ['computer-network-beginner-guide', '2026-12-13']
 ];

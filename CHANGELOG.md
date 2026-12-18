@@ -1,3 +1,11 @@
+## 2026-12-18 · 友链时间线纠错：修正 4 处首提交日期、三组组内重排、校验防自证
+
+- 复核 b3a51a1 发现 `FL_SINCE` 有 4 处日期与仓库事实不符，连带三组组内顺序整体错误：`why-i-like-korea` 记为 2026-12-13（实际 2026-11-13）、`crab-pain` 记为 2026-12-05（实际 2026-12-04）、`tunnel-fire-escape` 与 `tunnel-fire-escape-sim` 均记为 2026-12-13（实际 2026-12-05 / 2026-12-06）。日期既是排序依据、又被自身断言校验，属自证循环，故三套校验全绿也拦不住错误。
+- 口径统一：一律取各仓库**首次 commit 的 author date（GitHub 提交时间，UTC 日期）**，不按「加入根站时间」、不按「仓库创建时间」；同日按精确提交时间先后排序。`shuangxiugou` 仓库创建 2026-09-29 但首次 commit 为 2026-10-14（历史重写），按首次 commit 计。
+- 组内重排（分类与计数不变，tools 5 / safety 6 / society 7 / data 5）：安全组改为 `tunnel-fire-escape` → `tunnel-fire-escape-sim` → `12321` → 南京 2·23 → 车主年检 → 手机被盗；社会组改为莆田名单 → `crab-pain` → `jp-attacks` → 戒网瘾学校 → 师生冲突 → Switch 退货 → 女儿自信；数据组改为 ETC → 双休购 → 婚恋核查 → 哈韩理由 → 成都地铁。
+- 新增 `scripts/verify-since-online.mjs`：用 GitHub API 直接拉各仓库首次 commit 与 `FL_SINCE` 逐条比对，把「表」与「事实」解耦；不接入 CI（避免 API 限流或网络抖动阻断构建），修改时间表前须本地跑通。`scripts/verify.cjs` 的 `FL_SINCE` 注释同步写明口径与来源。
+- 本地三套校验全绿（verify.cjs / verify-friendlinks.mjs / verify-readme-i18n.mjs）。
+
 ## 2026-12-18 · 友链按仓库首次提交时间重排，分类归位与数量断言修正
 
 - 逐仓库核对账号下 23 个自有项目（剔除 fork 的 QPetGamesWeb），组内卡片按仓库首次提交时间从旧到新重排：安全组由 5 调整为 6（南京 2·23 火灾复盘归入维权安全组），数据组由 6 调整为 5（`crab-pain` 归入社会议题组）。
