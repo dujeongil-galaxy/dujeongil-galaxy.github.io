@@ -74,24 +74,25 @@ ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被
 // ===== 2026-12-15 友链主题分类（站长指令：左侧分类导航，右侧组内按时间旧→新）=====
 var FL_CATS = [
   { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 5 },
-  { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 5 },
+  { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 6 },
   { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 7 },
-  { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 6 }
+  { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 5 }
 ];
 // 每个友链首次加入本根仓库的日期（git 历史），用于断言组内时间线非递减；同日按既有顺序。
 var FL_SINCE = [
-  ['tunnel-fire-escape-sim', '2026-12-09'], ['computer-network-beginner-guide', '2026-12-13'],
-  ['parenting-switch-refund-debate', '2026-12-14'], ['teacher-student-conflict-cases', '2026-12-14'],
-  ['daughter-brave-over-docile', '2026-12-18'],
-  ['phone-stolen-emergency-guide', '2026-12-14'], ['visa-mastercard-balance-ledger', '2026-12-10'],
-  ['android-daily-checkin-reminder', '2026-12-10'], ['nanjing-223-highrise-fire', '2026-12-10'],
-  ['baoli-nianjian-weiquan', '2026-12-10'], ['internet-addiction-camps', '2026-12-09'],
-  ['investment-formulas', '2026-12-09'], ['git-github-tutorial', '2026-12-09'],
-  ['12321-complaint-guide', '2026-12-09'], ['tunnel-fire-escape/', '2026-12-09'],
-  ['jp-attacks', '2026-12-09'], ['putian-hospital-list', '2026-12-09'],
-  ['chengdu-metro-16-years', '2026-12-09'], ['etc-fee-comparison', '2026-12-09'],
-  ['dating-data-factcheck', '2026-12-09'], ['crab-pain', '2026-12-09'],
-  ['why-i-like-korea', '2026-12-09'], ['/shuangxiugou/', '2026-11-17']
+  ['12321-complaint-guide', '2026-12-09'], ['nanjing-223-highrise-fire', '2026-12-09'],
+  ['baoli-nianjian-weiquan', '2026-12-09'], ['phone-stolen-emergency-guide', '2026-12-12'],
+  ['tunnel-fire-escape-sim', '2026-12-13'], ['tunnel-fire-escape/', '2026-12-13'],
+  ['putian-hospital-list', '2026-09-30'], ['jp-attacks', '2026-12-04'],
+  ['crab-pain', '2026-12-05'], ['internet-addiction-camps', '2026-12-05'],
+  ['teacher-student-conflict-cases', '2026-12-14'],
+  ['parenting-switch-refund-debate', '2026-12-14'], ['daughter-brave-over-docile', '2026-12-18'],
+  ['etc-fee-comparison', '2026-10-05'],
+  ['/shuangxiugou/', '2026-10-14'], ['dating-data-factcheck', '2026-10-31'],
+  ['chengdu-metro-16-years', '2026-11-28'], ['why-i-like-korea', '2026-12-13'],
+  ['investment-formulas', '2026-11-14'], ['git-github-tutorial', '2026-12-09'],
+  ['visa-mastercard-balance-ledger', '2026-12-10'], ['android-daily-checkin-reminder', '2026-12-10'],
+  ['computer-network-beginner-guide', '2026-12-13']
 ];
 function flSince(href) {
   for (var i = 0; i < FL_SINCE.length; i++) if (href.indexOf(FL_SINCE[i][0]) !== -1) return FL_SINCE[i][1];
