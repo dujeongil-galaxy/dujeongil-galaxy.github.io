@@ -74,11 +74,24 @@ async function getHead(repo, branch) {
   return ref.object.sha;
 }
 
-async function readFileRaw(repo, filePath) {
-  return gh(`/repos/${OWNER}/${repo}/contents/${encodeURI(filePath)}`, {
+async function readFileRaw(repo, filePath, branch) {
+  const q = branch ? `?ref=${encodeURIComponent(branch)}` : '';
+  return gh(`/repos/${OWNER}/${repo}/contents/${encodeURI(filePath)}${q}`, {
     accept: 'application/vnd.github.raw',
     raw: true,
   });
+}
+
+/* 发布分支：Pages 若指向 gh-pages 等非默认分支，必须写该分支，否则线上不生效 */
+async function resolvePublishBranch(repo, fallback) {
+  try {
+    const pg = await gh(`/repos/${OWNER}/${repo}/pages`);
+    const b = pg && pg.source && pg.source.branch;
+    if (b) return b;
+  } catch (e) {
+    /* 未开启 Pages 或无权读取 */
+  }
+  return fallback;
 }
 
 /* 处理单个仓库：返回 {slug,status,commit,files:[],note} */
@@ -99,7 +112,7 @@ async function syncRepo(model, slug) {
   }
 
   const meta = await gh(`/repos/${OWNER}/${repo}`);
-  const branch = meta.default_branch || 'main';
+  const branch = await resolvePublishBranch(repo, meta.default_branch || 'main');
   const headSha = await getHead(repo, branch);
   const commit = await gh(`/repos/${OWNER}/${repo}/git/commits/${headSha}`);
   const treeSha = commit.tree.sha;
@@ -120,7 +133,7 @@ async function syncRepo(model, slug) {
     if (writes.length >= MAX_FILES_PER_REPO) break;
     let html;
     try {
-      html = await readFileRaw(repo, filePath);
+      html = await readFileRaw(repo, filePath, branch);
     } catch (e) {
       continue;
     }
