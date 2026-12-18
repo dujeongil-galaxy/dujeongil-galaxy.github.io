@@ -7,6 +7,7 @@
 - 补齐三类载体适配器，实现全站闭环：① HTML 页面（替换 `FLN-CARDS` 标记块，无标记的按 `<style id="friend-links-cards">`+`<section id="friend-links">` 结构重写，重复 START 一并吞掉）；② README 友链段（`investment-formulas`、`android-daily-checkin-reminder`、`git-github-tutorial`，替换 `## 友链` 至下一个 `##` 之前，含 4 类 + 站点入口）；③ React 动态页脚（`shuangxiugou` 的 `friend-links-footer.js`，重写 `LINKS`/`CATEGORIES`/`LINK_CAT`，非本账号外链原样保留）。
 - 分发前按仓库 Pages 的 `source.branch` 决定写入分支，不再一律写默认分支：`visa-mastercard-balance-ledger` 的 Pages 源为 `gh-pages`（legacy 构建），此前写 main 导致线上停在旧构建，改为写 `gh-pages` 后线上恢复 23 张卡片。
 - 全量复核：`--dry-run` 汇总 `up-to-date=23`，无待更新、无人工项；线上抽检 `visa-mastercard-balance-ledger`、`parenting-switch-refund-debate` 均为 23 卡 / 5 组（含站点入口）/ 区块内自引用 0 / `FLN-CARDS:START` 唯一。
+- 双休购页脚脚本的引用版本参数改为内容哈希（`friend-links-footer.js?v=<sha1 前 8 位>`），不再手写递增：脚本内容变化时版本号必变，浏览器不会拿到旧缓存；脚本未变时也会校准版本号，保持幂等。
 - 各站友链区块统一为根站模板：4 组分类 + 站点入口、剔除自引用、组内按仓库首次提交时间从旧到新，卡片 23 张；`data-src-btn` 仍指向各自仓库。
 - 防自证口径不变：`firstCommitUtc` 来自 GitHub API 各仓库首次 commit 的 author date，不以根站自身表格自证；修改真源日期前仍须跑 `scripts/verify-since-online.mjs`。
 

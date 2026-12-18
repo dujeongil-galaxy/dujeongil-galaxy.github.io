@@ -18,6 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadModel, patchHtml, detectI18n, patchReadme, patchFooterJs } from './gen-friendlinks.mjs';
 
@@ -113,10 +114,12 @@ async function syncRepo(model, slug) {
   const treeSha = commit.tree.sha;
   const tree = await gh(`/repos/${OWNER}/${repo}/git/trees/${treeSha}?recursive=1`);
 
-  const candidates = (tree.tree || [])
-    .filter((n) => n.type === 'blob' && /\.html?$/i.test(n.path) && !n.path.startsWith('.') && n.size > 800)
-    .map((n) => n.path)
-    .slice(0, 60);
+  const candidates = site.adapter === 'js-footer'
+    ? []
+    : (tree.tree || [])
+      .filter((n) => n.type === 'blob' && /\.html?$/i.test(n.path) && !n.path.startsWith('.') && n.size > 800)
+      .map((n) => n.path)
+      .slice(0, 60);
   if (!candidates.length && site.adapter !== 'readme' && site.adapter !== 'js-footer') {
     result.status = 'skip';
     result.note = '仓库内没有 html 页面，且非 README/页脚载体';
@@ -166,6 +169,24 @@ async function syncRepo(model, slug) {
         const js = await readFileRaw(repo, p, branch);
         const r = patchFooterJs(model, js, { selfSlug: slug });
         if (r.action === 'synced') writes.push({ path: p, content: r.js });
+        // ④ 版本参数改用内容哈希，避免浏览器缓存旧友链（脚本未变也要校准版本号）
+        {
+          const ver = crypto.createHash('sha1').update(r.action === 'synced' ? r.js : js, 'utf8').digest('hex').slice(0, 8);
+          const pages = (tree.tree || [])
+            .filter((n) => n.type === 'blob' && /(^|\/)index\.html$/i.test(n.path) && !n.path.startsWith('.') && n.size < 3 * 1024 * 1024)
+            .slice(0, 10)
+            .map((n) => n.path);
+          for (const page of pages) {
+            try {
+              const html = await readFileRaw(repo, page, branch);
+              if (html.indexOf('friend-links-footer.js?v=') === -1) continue;
+              const next = html.replace(/friend-links-footer\.js\?v=[\w.-]+/g, `friend-links-footer.js?v=${ver}`);
+              if (next !== html) writes.push({ path: page, content: next });
+            } catch (e) {
+              /* 单页失败不阻断 */
+            }
+          }
+        }
       } catch (e) {
         /* 单文件失败不阻断 */
       }
