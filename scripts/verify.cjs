@@ -75,13 +75,14 @@ ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被
 var FL_CATS = [
   { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 5 },
   { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 5 },
-  { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 6 },
+  { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 7 },
   { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 6 }
 ];
 // 每个友链首次加入本根仓库的日期（git 历史），用于断言组内时间线非递减；同日按既有顺序。
 var FL_SINCE = [
   ['tunnel-fire-escape-sim', '2026-12-09'], ['computer-network-beginner-guide', '2026-12-13'],
   ['parenting-switch-refund-debate', '2026-12-14'], ['teacher-student-conflict-cases', '2026-12-14'],
+  ['daughter-brave-over-docile', '2026-12-18'],
   ['phone-stolen-emergency-guide', '2026-12-14'], ['visa-mastercard-balance-ledger', '2026-12-10'],
   ['android-daily-checkin-reminder', '2026-12-10'], ['nanjing-223-highrise-fire', '2026-12-10'],
   ['baoli-nianjian-weiquan', '2026-12-10'], ['internet-addiction-camps', '2026-12-09'],
