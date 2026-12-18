@@ -1,0 +1,284 @@
+{
+  "_comment": "友链唯一真源。改这里 → 根站由 gen-friendlinks.mjs 重新生成区块，子站由 sync-friendlinks.mjs 自动分发。禁止再手工编辑任何站点的友链区块。",
+  "version": 1,
+  "owner": "dujeongil-galaxy",
+  "rootRepo": "dujeongil-galaxy.github.io",
+  "rootPagesUrl": "https://dujeongil-galaxy.github.io/",
+  "sortRule": "firstCommitUtc 升序（ISO-8601 UTC，同秒按字符串序）；不按加入时间、不按仓库创建时间",
+  "homeGroup": {
+    "id": "fl-cat-home",
+    "name": "站点入口",
+    "i18nKey": "fl_cat_home",
+    "card": {
+      "name": "站点首页",
+      "desc": "—— 同一账号下所有项目的入口"
+    }
+  },
+  "sync": {
+    "maxAutoDirect": 5,
+    "prBranch": "chore/friendlinks-sync",
+    "commitMessage": "chore(friendlinks): 友链区块同步根站真源（4 组分类 + 站点入口）"
+  },
+  "categories": [
+    {
+      "id": "fl-cat-tools",
+      "name": "教程 · 工具 · 理财",
+      "i18nKey": "fl_cat_tools",
+      "items": [
+        "investment-formulas",
+        "git-github-tutorial",
+        "visa-mastercard-balance-ledger",
+        "android-daily-checkin-reminder",
+        "computer-network-beginner-guide"
+      ]
+    },
+    {
+      "id": "fl-cat-safety",
+      "name": "安全 · 维权 · 应急",
+      "i18nKey": "fl_cat_safety",
+      "items": [
+        "tunnel-fire-escape",
+        "tunnel-fire-escape-sim",
+        "12321-complaint-guide",
+        "nanjing-223-highrise-fire",
+        "baoli-nianjian-weiquan",
+        "phone-stolen-emergency-guide"
+      ]
+    },
+    {
+      "id": "fl-cat-society",
+      "name": "社会事件 · 公共议题",
+      "i18nKey": "fl_cat_society",
+      "items": [
+        "putian-hospital-list",
+        "crab-pain",
+        "jp-attacks",
+        "internet-addiction-camps",
+        "teacher-student-conflict-cases",
+        "parenting-switch-refund-debate",
+        "daughter-brave-over-docile"
+      ]
+    },
+    {
+      "id": "fl-cat-data",
+      "name": "数据 · 观察 · 随笔",
+      "i18nKey": "fl_cat_data",
+      "items": [
+        "etc-fee-comparison",
+        "shuangxiugou",
+        "dating-data-factcheck",
+        "why-i-like-korea",
+        "chengdu-metro-16-years"
+      ]
+    }
+  ],
+  "sites": {
+    "investment-formulas": {
+      "name": "投资理财五个公式笔记",
+      "desc": "",
+      "url": "https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md",
+      "repo": "dujeongil-galaxy/investment-formulas",
+      "hasPages": false,
+      "adapter": "readme",
+      "firstCommitUtc": "2026-11-13T18:20:31Z"
+    },
+    "git-github-tutorial": {
+      "name": "Git 与 GitHub 中文教程",
+      "desc": "—— 从底层讲透 Git 与 GitHub（四语）",
+      "url": "https://github.com/dujeongil-galaxy/git-github-tutorial",
+      "repo": "dujeongil-galaxy/git-github-tutorial",
+      "hasPages": false,
+      "adapter": "readme",
+      "firstCommitUtc": "2026-12-09T05:42:53Z"
+    },
+    "visa-mastercard-balance-ledger": {
+      "name": "Visa / Mastercard 多币种余额账本",
+      "desc": "—— 手动余额与记账，支持 CNY，不绑卡不联网",
+      "url": "https://dujeongil-galaxy.github.io/visa-mastercard-balance-ledger/",
+      "repo": "dujeongil-galaxy/visa-mastercard-balance-ledger",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-10T10:59:19Z"
+    },
+    "android-daily-checkin-reminder": {
+      "name": "Android 每日打卡提醒",
+      "desc": "—— 应用打卡清单、今日待办、一键跳转与本地提醒",
+      "url": "https://github.com/dujeongil-galaxy/android-daily-checkin-reminder",
+      "repo": "dujeongil-galaxy/android-daily-checkin-reminder",
+      "hasPages": false,
+      "adapter": "readme",
+      "firstCommitUtc": "2026-12-10T14:06:00Z"
+    },
+    "computer-network-beginner-guide": {
+      "name": "计算机网络入门教程",
+      "desc": "—— 从 localhost:3000 讲透 IP、端口、DNS、TCP/HTTP 与 HTTPS",
+      "url": "https://dujeongil-galaxy.github.io/computer-network-beginner-guide/",
+      "repo": "dujeongil-galaxy/computer-network-beginner-guide",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-13T09:33:39Z"
+    },
+    "tunnel-fire-escape": {
+      "name": "隧道火灾怎么逃生",
+      "desc": "—— 隧道起火自救指南：三秒决策 + 一分钟清单",
+      "url": "https://dujeongil-galaxy.github.io/tunnel-fire-escape/",
+      "repo": "dujeongil-galaxy/tunnel-fire-escape",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-05T12:11:15Z"
+    },
+    "tunnel-fire-escape-sim": {
+      "name": "隧道 · 九十秒",
+      "desc": "—— 隧道大巴起火逃生决策模拟，90 秒硬死线，四语",
+      "url": "https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/",
+      "repo": "dujeongil-galaxy/tunnel-fire-escape-sim",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-06T06:02:26Z"
+    },
+    "12321-complaint-guide": {
+      "name": "12321 投诉骚扰电话指南",
+      "desc": "—— 骚扰电话举报全流程与填表要点",
+      "url": "https://dujeongil-galaxy.github.io/12321-complaint-guide/",
+      "repo": "dujeongil-galaxy/12321-complaint-guide",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-09T06:00:54Z"
+    },
+    "nanjing-223-highrise-fire": {
+      "name": "南京 2·23 高层火灾复盘",
+      "desc": "—— 34 层高楼电动车火灾、烟囱效应与责任链",
+      "url": "https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/",
+      "repo": "dujeongil-galaxy/nanjing-223-highrise-fire",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-09T07:11:38Z"
+    },
+    "baoli-nianjian-weiquan": {
+      "name": "车主年检维权指南",
+      "desc": "—— 暴力年检现场处置、证据固定与投诉渠道",
+      "url": "https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/",
+      "repo": "dujeongil-galaxy/baoli-nianjian-weiquan",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-09T07:13:11Z"
+    },
+    "phone-stolen-emergency-guide": {
+      "name": "手机被盗应急指南",
+      "desc": "—— 手机丢失后的挂失、冻结与止损全流程",
+      "url": "https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/",
+      "repo": "dujeongil-galaxy/phone-stolen-emergency-guide",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-12T09:06:48Z"
+    },
+    "putian-hospital-list": {
+      "name": "莆田系医院名单查询",
+      "desc": "—— 公开数据整理的莆田系医院名单",
+      "url": "https://dujeongil-galaxy.github.io/putian-hospital-list/",
+      "repo": "dujeongil-galaxy/putian-hospital-list",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-09-30T11:35:49Z"
+    },
+    "crab-pain": {
+      "name": "螃蟹有痛觉吗？",
+      "desc": "—— 甲壳类疼痛观察笔记",
+      "url": "https://dujeongil-galaxy.github.io/crab-pain/",
+      "repo": "dujeongil-galaxy/crab-pain",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-04T06:02:57Z"
+    },
+    "jp-attacks": {
+      "name": "两起恶性事件记录",
+      "desc": "—— 东京推人、深圳刺童两起事件的公开记录",
+      "url": "https://dujeongil-galaxy.github.io/jp-attacks/",
+      "repo": "dujeongil-galaxy/jp-attacks",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-04T16:39:43Z"
+    },
+    "internet-addiction-camps": {
+      "name": "戒网瘾学校之后",
+      "desc": "—— 2016 肇东弑母案记录与时间线",
+      "url": "https://dujeongil-galaxy.github.io/internet-addiction-camps/",
+      "repo": "dujeongil-galaxy/internet-addiction-camps",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-05T12:39:08Z"
+    },
+    "teacher-student-conflict-cases": {
+      "name": "师生冲突对比",
+      "desc": "—— 两类师生冲突事件的事实对比、责任定性与站长观点",
+      "url": "https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/",
+      "repo": "dujeongil-galaxy/teacher-student-conflict-cases",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-14T11:00:46Z"
+    },
+    "parenting-switch-refund-debate": {
+      "name": "家庭教育 · Switch 退货话题讨论",
+      "desc": "—— 攒钱买主机被退的亲子与游戏观讨论",
+      "url": "https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/",
+      "repo": "dujeongil-galaxy/parenting-switch-refund-debate",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-14T13:57:25Z"
+    },
+    "daughter-brave-over-docile": {
+      "name": "家庭教育 · 女儿勇敢自信话题",
+      "desc": "—— 比起懂事更希望她敢说不、敢争取、敢试错",
+      "url": "https://dujeongil-galaxy.github.io/daughter-brave-over-docile/",
+      "repo": "dujeongil-galaxy/daughter-brave-over-docile",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-18T13:43:57Z"
+    },
+    "etc-fee-comparison": {
+      "name": "车载 ETC 与 NOA 收费对比",
+      "desc": "—— 各车企 ETC 与智驾订阅收费对比",
+      "url": "https://dujeongil-galaxy.github.io/etc-fee-comparison/",
+      "repo": "dujeongil-galaxy/etc-fee-comparison",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-10-05T05:31:57Z"
+    },
+    "shuangxiugou": {
+      "name": "双休购 ShuangxiuGo",
+      "desc": "—— 各行业双休公司名录与品牌评级",
+      "url": "https://dujeongil-galaxy.github.io/shuangxiugou/",
+      "repo": "dujeongil-galaxy/shuangxiugou",
+      "hasPages": true,
+      "adapter": "js-footer",
+      "firstCommitUtc": "2026-10-14T10:47:23Z"
+    },
+    "dating-data-factcheck": {
+      "name": "婚恋数据溯源核查",
+      "desc": "—— 婚恋数据核查与防骗指南",
+      "url": "https://dujeongil-galaxy.github.io/dating-data-factcheck/",
+      "repo": "dujeongil-galaxy/dating-data-factcheck",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-10-31T06:17:33Z"
+    },
+    "why-i-like-korea": {
+      "name": "哈韩的一个理由",
+      "desc": "—— 关于猫、善意与清醒的喜欢",
+      "url": "https://dujeongil-galaxy.github.io/why-i-like-korea/",
+      "repo": "dujeongil-galaxy/why-i-like-korea",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-11-13T05:29:53Z"
+    },
+    "chengdu-metro-16-years": {
+      "name": "成都地铁 16 年",
+      "desc": "—— 从 1 条线到 758 公里的线网生长可视化",
+      "url": "https://dujeongil-galaxy.github.io/chengdu-metro-16-years/",
+      "repo": "dujeongil-galaxy/chengdu-metro-16-years",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-11-28T14:45:13Z"
+    }
+  }
+}

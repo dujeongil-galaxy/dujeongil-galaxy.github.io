@@ -1,0 +1,247 @@
+#!/usr/bin/env node
+/* 友链自动分发：把本仓库 friendlinks.json（唯一真源）分发到同账号下各站点仓库。
+ * 由 .github/workflows/sync-friendlinks.yml 在真源变更时触发，也可本地手动跑。
+ *
+ * 环境变量：
+ *   GITHUB_TOKEN / FL_SYNC_TOKEN  需具备对 dujeongil-galaxy 名下相关仓库的 contents:write
+ *
+ * 参数：
+ *   --dry-run            只报告将要发生的变更，不写任何仓库
+ *   --only=a,b           只处理指定 slug
+ *   --include-pending    把 adapter=pending（README 类）的站点也列进报告
+ *
+ * 设计要点：
+ *   - 幂等：渲染结果与目标文件现状一致时不产生提交（无空提交、无抖动）
+ *   - 并发：默认 3 个仓库并行，单仓失败不阻断其它仓
+ *   - 竞态：写 ref 前重取 head，遇 409/422 重新取 head 再试（最多 2 轮）
+ *   - 边界：只替换 FLN-CARDS 标记块（首次为兼容旧格式做一次结构化替换），不触碰其它内容
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadModel, patchHtml, detectI18n } from './gen-friendlinks.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+const API = 'https://api.github.com';
+const OWNER = 'dujeongil-galaxy';
+const CONCURRENCY = 3;
+const MAX_FILES_PER_REPO = 30;
+
+const args = process.argv.slice(2);
+const DRY = args.includes('--dry-run');
+const onlyArg = args.find((a) => a.startsWith('--only='));
+const ONLY = onlyArg ? onlyArg.slice(7).split(',').map((s) => s.trim()).filter(Boolean) : null;
+const TOKEN = process.env.FL_SYNC_TOKEN || process.env.GITHUB_TOKEN;
+
+// 仅供本机调试：部分机器安全软件会做 TLS 中间人，Node 内置 CA 校验会失败。
+// GitHub Actions 环境不需要，也不要设置该变量。
+if (process.env.FL_SYNC_INSECURE === '1') {
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+}
+
+if (!TOKEN) {
+  console.error('缺少 FL_SYNC_TOKEN / GITHUB_TOKEN，无法调用 GitHub API');
+  process.exit(2);
+}
+
+async function gh(p, { method = 'GET', body, accept, raw } = {}) {
+  const headers = {
+    Authorization: `Bearer ${TOKEN}`,
+    'User-Agent': 'friendlinks-sync',
+    Accept: accept || 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  const res = await fetch(API + p, {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (res.status === 204) return null;
+  const text = await res.text();
+  if (!res.ok) {
+    const err = new Error(`HTTP ${res.status} ${method} ${p} :: ${text.slice(0, 300)}`);
+    err.status = res.status;
+    throw err;
+  }
+  return raw ? text : JSON.parse(text);
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function getHead(repo, branch) {
+  const ref = await gh(`/repos/${OWNER}/${repo}/git/ref/heads/${encodeURIComponent(branch)}`);
+  return ref.object.sha;
+}
+
+async function readFileRaw(repo, filePath) {
+  return gh(`/repos/${OWNER}/${repo}/contents/${encodeURI(filePath)}`, {
+    accept: 'application/vnd.github.raw',
+    raw: true,
+  });
+}
+
+/* 处理单个仓库：返回 {slug,status,commit,files:[],note} */
+async function syncRepo(model, slug) {
+  const site = model.sites[slug];
+  const repo = slug;
+  const result = { slug, adapter: site.adapter, status: 'noop', files: [], note: '' };
+
+  if (site.adapter === 'pending') {
+    result.status = 'pending';
+    result.note = '暂无自动适配器（README 类仓库），需人工或后续适配';
+    return result;
+  }
+  if (site.adapter === 'js-footer') {
+    result.status = 'manual';
+    result.note = '双休购为 React 动态页脚（friend-links-footer.js），走独立适配器，本版未自动写入';
+    return result;
+  }
+
+  const meta = await gh(`/repos/${OWNER}/${repo}`);
+  const branch = meta.default_branch || 'main';
+  const headSha = await getHead(repo, branch);
+  const commit = await gh(`/repos/${OWNER}/${repo}/git/commits/${headSha}`);
+  const treeSha = commit.tree.sha;
+  const tree = await gh(`/repos/${OWNER}/${repo}/git/trees/${treeSha}?recursive=1`);
+
+  const candidates = (tree.tree || [])
+    .filter((n) => n.type === 'blob' && /\.html?$/i.test(n.path) && !n.path.startsWith('.') && n.size > 800)
+    .map((n) => n.path)
+    .slice(0, 60);
+  if (!candidates.length) {
+    result.status = 'skip';
+    result.note = '仓库内没有 html 页面';
+    return result;
+  }
+
+  const writes = [];
+  for (const filePath of candidates) {
+    if (writes.length >= MAX_FILES_PER_REPO) break;
+    let html;
+    try {
+      html = await readFileRaw(repo, filePath);
+    } catch (e) {
+      continue;
+    }
+    if (html.indexOf('<section id="friend-links">') === -1 && html.indexOf('<!-- FLN-CARDS:START -->') === -1) continue;
+    const i18n = detectI18n(html);
+    const patched = patchHtml(model, html, { selfSlug: slug, i18n });
+    if (patched.action === 'synced') {
+      writes.push({ path: filePath, content: patched.html });
+    }
+  }
+
+  if (!writes.length) {
+    result.status = 'up-to-date';
+    return result;
+  }
+  result.files = writes.map((w) => w.path);
+  if (DRY) {
+    result.status = 'would-update';
+    return result;
+  }
+
+  // 提交（带一次竞态重试）
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const blobs = [];
+      for (const w of writes) {
+        const blob = await gh(`/repos/${OWNER}/${repo}/git/blobs`, {
+          method: 'POST',
+          body: { content: Buffer.from(w.content, 'utf8').toString('base64'), encoding: 'base64' },
+        });
+        blobs.push({ path: w.path, mode: '100644', type: 'blob', sha: blob.sha });
+      }
+      const newTree = await gh(`/repos/${OWNER}/${repo}/git/trees`, {
+        method: 'POST',
+        body: { base_tree: treeSha, tree: blobs },
+      });
+      const message = `${model.sync.commitMessage}\n\n真源: ${OWNER}/${model.rootRepo}/friendlinks.json (${model.version})\n同步站点: ${writes.length} 个页面；自动生成，请勿手改`;
+      const newCommit = await gh(`/repos/${OWNER}/${repo}/git/commits`, {
+        method: 'POST',
+        body: { message, tree: newTree.sha, parents: [headSha] },
+      });
+      await gh(`/repos/${OWNER}/${repo}/git/refs/heads/${encodeURIComponent(branch)}`, {
+        method: 'PATCH',
+        body: { sha: newCommit.sha, force: false },
+      });
+      result.status = 'updated';
+      result.commit = newCommit.sha.slice(0, 7);
+      return result;
+    } catch (e) {
+      const retriable = e.status === 409 || e.status === 422 || e.status === 403;
+      if (!retriable || attempt === 2) {
+        result.status = 'failed';
+        result.note = e.message;
+        return result;
+      }
+      await sleep(1200 * (attempt + 1));
+      try {
+        const freshHead = await getHead(repo, branch);
+        if (freshHead === headSha) continue;
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+  result.status = 'failed';
+  result.note = result.note || '重试耗尽';
+  return result;
+}
+
+async function pool(items, worker, limit) {
+  const out = [];
+  let idx = 0;
+  const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (idx < items.length) {
+      const cur = items[idx];
+      idx += 1;
+      try {
+        out.push(await worker(cur));
+      } catch (e) {
+        out.push({ slug: cur, status: 'failed', note: e.message, files: [] });
+      }
+    }
+  });
+  await Promise.all(runners);
+  return out;
+}
+
+async function main() {
+  const model = loadModel(ROOT);
+  let targets = Object.keys(model.sites).filter((s) => s !== model.rootRepo);
+  if (ONLY) targets = targets.filter((s) => ONLY.includes(s));
+  const sites = await pool(targets, (slug) => syncRepo(model, slug), CONCURRENCY);
+  sites.sort((a, b) => (a.slug < b.slug ? -1 : 1));
+
+  const rows = sites.map((r) => {
+    const files = r.files.length ? r.files.join(' ') : '-';
+    const note = r.note ? r.note.replace(/\|/g, '/').slice(0, 90) : '-';
+    return `| ${r.slug} | ${r.adapter} | ${r.status} | ${r.commit || '-'} | ${files} | ${note} |`;
+  });
+  const counts = sites.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {});
+  const summary = [
+    `# 友链同步${DRY ? '（dry-run）' : ''} · ${new Date().toISOString().replace('T', ' ').slice(0, 19)}Z`,
+    '',
+    `真源 ${OWNER}/${model.rootRepo}/friendlinks.json · 站点 ${Object.keys(model.sites).length} 个 · 本次目标 ${targets.length} 个`,
+    '',
+    '| 站点 | 适配器 | 状态 | commit | 变更页面 | 备注 |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...rows,
+    '',
+    `汇总：${Object.entries(counts).map(([k, v]) => `${k}=${v}`).join(' · ')}`,
+  ].join('\n');
+
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+  }
+  const failed = sites.filter((r) => r.status === 'failed');
+  if (failed.length) process.exitCode = 1;
+}
+
+main().catch((e) => {
+  console.error('友链同步失败：', e);
+  process.exit(1);
+});

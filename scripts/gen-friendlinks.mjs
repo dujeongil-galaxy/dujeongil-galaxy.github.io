@@ -1,0 +1,224 @@
+/* 友链渲染器（单一出口）。
+ * 真源：仓库根 friendlinks.json；样式：scripts/friendlinks-cards.css。
+ * 根站与所有子站的友链区块都由本文件渲染，禁止任何站点手工编辑区块内容。
+ *
+ * 用法：
+ *   node scripts/gen-friendlinks.mjs            # 干跑：比对根站 index.html 是否与真源一致
+ *   node scripts/gen-friendlinks.mjs --write    # 把真源渲染结果写回根站 index.html
+ *   node scripts/gen-friendlinks.mjs --site=crab-pain [--i18n]   # 打印某子站的区块（供 sync 复用）
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..');
+
+export const START = '<!-- FLN-CARDS:START -->';
+export const END = '<!-- FLN-CARDS:END -->';
+const SITE_SECTION_BLOCK = '<!-- FLN-SITE:START -->';
+const SITE_SECTION_END = '<!-- FLN-SITE:END -->';
+
+export function loadModel(rootDir = ROOT) {
+  const model = JSON.parse(fs.readFileSync(path.join(rootDir, 'friendlinks.json'), 'utf8'));
+  const cssPath = path.join(rootDir, 'scripts', 'friendlinks-cards.css');
+  const css = fs.readFileSync(cssPath, 'utf8').replace(/^\uFEFF/, '').trimEnd();
+  model._css = css;
+  model._rootDir = rootDir;
+  validate(model);
+  return model;
+}
+
+export function validate(model) {
+  const errs = [];
+  const sites = model.sites || {};
+  for (const [slug, s] of Object.entries(sites)) {
+    if (!s.name) errs.push(`${slug}: 缺 name`);
+    if (!s.url) errs.push(`${slug}: 缺 url`);
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s.firstCommitUtc || '')) {
+      errs.push(`${slug}: firstCommitUtc 必须是 UTC ISO（YYYY-MM-DDTHH:MM:SSZ），实际 ${s.firstCommitUtc}`);
+    }
+  }
+  const seen = new Map();
+  for (const c of model.categories || []) {
+    for (const slug of c.items) {
+      if (!sites[slug]) errs.push(`分类 ${c.id} 引用了不存在的站点 ${slug}`);
+      if (seen.has(slug)) errs.push(`站点 ${slug} 同时出现在 ${seen.get(slug)} 与 ${c.id}`);
+      seen.set(slug, c.id);
+    }
+  }
+  for (const slug of Object.keys(sites)) {
+    if (!seen.has(slug)) errs.push(`站点 ${slug} 未归入任何分类`);
+  }
+  if (errs.length) {
+    console.error('friendlinks.json 校验失败：\n  ' + errs.join('\n  '));
+    process.exit(1);
+  }
+  return true;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function sortByFirstCommit(model, slugs) {
+  return slugs.slice().sort((a, b) => {
+    const fa = model.sites[a].firstCommitUtc;
+    const fb = model.sites[b].firstCommitUtc;
+    if (fa !== fb) return fa < fb ? -1 : 1;
+    return a < b ? -1 : a > b ? 1 : 0;
+  });
+}
+
+/* 渲染单个站点的友链区块。
+ * selfSlug: 当前站点仓库名；根站传 null（用 model.rootRepo 判断）。
+ * i18n: 是否输出 data-i18n 属性（按目标页面原有风格决定，不强制改变既有站点的多语支持）。
+ */
+export function renderBlock(model, { selfSlug = null, i18n = false } = {}) {
+  const isRoot = !selfSlug || selfSlug === model.rootRepo;
+  const srcRepo = isRoot ? model.rootRepo : selfSlug;
+  const srcHref = `https://github.com/${model.owner}/${srcRepo}`;
+  const A = (k) => (i18n ? ` data-i18n="${k}"` : '');
+  const lines = [];
+
+  lines.push('<section id="friend-links">');
+  lines.push(`  <h3 class="fl-head"${A('fl_head')}>友情链接</h3>`);
+  lines.push(`  <a class="src-btn" href="${srcHref}" target="_blank" rel="noopener" data-src-btn="1"${A('fl_src')}>查看源码 ↗</a>`);
+  lines.push('  <div class="fl-layout">');
+  lines.push('  <nav class="fl-nav">');
+  lines.push(`    <b${A('fl_nav_label')}>按主题分类</b>`);
+
+  const groups = model.categories.map((c) => ({
+    id: c.id,
+    name: c.name,
+    i18nKey: c.i18nKey || '',
+    items: sortByFirstCommit(model, c.items.filter((s) => s !== selfSlug)),
+  }));
+  if (!isRoot) {
+    groups.push({
+      id: model.homeGroup.id,
+      name: model.homeGroup.name,
+      i18nKey: '',
+      homeCard: true,
+      items: [],
+    });
+  }
+
+  for (const g of groups) {
+    const n = g.homeCard ? 1 : g.items.length;
+    const i18nAttr = g.homeCard ? '' : A(g.i18nKey || `fl_cat_${g.id.replace('fl-cat-', '')}`);
+    lines.push(`    <a href="#${g.id}"><span${i18nAttr}>${esc(g.name)}</span> <em>${n}</em></a>`);
+  }
+  lines.push('  </nav>');
+  lines.push('');
+  lines.push('  <div class="fl-grid">');
+
+  for (const g of groups) {
+    if (g.homeCard) {
+      lines.push(`<h4 class="fl-cat" id="${g.id}">${esc(g.name)} <em>1 个站点</em></h4>`);
+      lines.push(
+        `<a class="fl-card" href="${model.rootPagesUrl}" target="_blank" rel="noopener"><b>${esc(model.homeGroup.card.name)}</b><span>${esc(model.homeGroup.card.desc)}</span></a>`
+      );
+      continue;
+    }
+    lines.push(`<h4 class="fl-cat" id="${g.id}">${esc(g.name)} <em>${g.items.length} 个站点 · 按建站时间从旧到新</em></h4>`);
+    for (const slug of g.items) {
+      const s = model.sites[slug];
+      const span = s.desc ? `<span>${esc(s.desc)}</span>` : '';
+      lines.push(`<a class="fl-card" href="${s.url}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${span}</a>`);
+    }
+  }
+
+  lines.push('  </div>');
+  lines.push('  </div>');
+  lines.push('</section>');
+  return lines.join('\n');
+}
+
+/* 完整区块（样式 + 友链区），用于根站 index.html 的标记块内，也用于子站首次注入。 */
+export function renderFullBlock(model, opts = {}) {
+  return [START, '', '<style id="friend-links-cards">', model._css, '</style>', renderBlock(model, opts), END].join('\n');
+}
+
+/* 子站用：把目标 HTML 里的友链区替换为最新渲染结果（支持一页多处）。
+ * 兼容三种现状：① 已有 FLN-CARDS 标记；② 只有 <style id="friend-links-cards"> + <section id="friend-links">；
+ * ③ 只有 <section id="friend-links">。替换后统一带标记，后续同步只走标记分支。
+ * 返回 { html, action, count }。
+ */
+export function patchHtml(model, html, { selfSlug, i18n }) {
+  const full = renderFullBlock(model, { selfSlug, i18n });
+  const sec = renderBlock(model, { selfSlug, i18n });
+  let count = 0;
+  let next = html.replace(/<!-- FLN-CARDS:START -->[\s\S]*?<!-- FLN-CARDS:END -->/g, () => {
+    count += 1;
+    return full;
+  });
+  if (count === 0) {
+    next = next.replace(
+      /<style id="friend-links-cards">[\s\S]*?<\/style>\s*<section id="friend-links">[\s\S]*?<\/section>/g,
+      () => {
+        count += 1;
+        return full;
+      }
+    );
+  }
+  if (count === 0) {
+    next = next.replace(/<section id="friend-links">[\s\S]*?<\/section>/g, () => {
+      count += 1;
+      return sec;
+    });
+  }
+  if (count === 0) return { html, action: 'no-block', count: 0 };
+  return { html: next, action: next === html ? 'unchanged' : 'synced', count };
+}
+
+export function detectI18n(html) {
+  const m = /<section id="friend-links">[\s\S]{0,600}?<\/section>/.exec(html);
+  return !!m && /data-i18n=/.test(m[0]);
+}
+
+/* ===== CLI ===== */
+const args = process.argv.slice(2);
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  const model = loadModel();
+  const siteArg = args.find((a) => a.startsWith('--site='));
+  if (siteArg) {
+    const slug = siteArg.slice('--site='.length);
+    process.stdout.write(renderBlock(model, { selfSlug: slug, i18n: args.includes('--i18n') }) + '\n');
+    process.exit(0);
+  }
+  const indexFile = path.join(ROOT, 'index.html');
+  const html = fs.readFileSync(indexFile, 'utf8');
+  const block = renderFullBlock(model, { selfSlug: null, i18n: false });
+  const si = html.indexOf(START);
+  const ei = html.indexOf(END);
+  if (si === -1 || ei === -1) {
+    console.error('根站 index.html 缺少 FLN-CARDS 标记，无法定位友链区块');
+    process.exit(2);
+  }
+  const current = html.slice(si, ei + END.length);
+  if (args.includes('--dump')) {
+    process.stdout.write(block + '\n');
+    process.exit(0);
+  }
+  const identical = current === block;
+  const changed = html.slice(0, si) + block + html.slice(ei + END.length);
+  const counts = model.categories.map((c) => `${c.id}=${c.items.length}`).join(' ');
+  console.log(`真源站点数 ${Object.keys(model.sites).length}，分组 ${counts}`);
+  if (identical) {
+    console.log('ROOT FLN OK · 根站区块与真源一致');
+    process.exit(0);
+  }
+  const diff = changed.split('\n').filter((l, i) => current.split('\n')[i] !== l).length;
+  console.log(`ROOT FLN DIFF · 根站区块与真源不一致（约 ${diff} 行差异）`);
+  if (args.includes('--write')) {
+    const tmp = indexFile + '.tmp';
+    fs.writeFileSync(tmp, changed, 'utf8');
+    fs.renameSync(tmp, indexFile);
+    console.log('已写回根站 index.html');
+    process.exit(0);
+  }
+  console.log('干跑结束；加 --write 写回根站');
+  process.exit(1);
+}

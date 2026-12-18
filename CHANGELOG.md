@@ -1,3 +1,12 @@
+## 2026-12-19 · 友链真源化：单一 friendlinks.json + 生成器 + 跨仓自动分发
+
+- 新增 `friendlinks.json` 作为友链唯一真源：23 个站点的分类归属、名称、简介、链接（有 Pages 用站点地址、无 Pages 用仓库地址）、仓库首次提交时间（UTC）、适配器类型。根站 `index.html` 的友链区块改由 `scripts/gen-friendlinks.mjs` 渲染，不再手改。
+- 新增 `scripts/friendlinks-cards.css`：卡片样式从页面抽离，根站与所有子站共用同一份，杜绝样式漂移。
+- 新增 `scripts/sync-friendlinks.mjs` 与 `.github/workflows/sync-friendlinks.yml`：真源变更（push main）／每日 03:17 UTC 兜底／手动 dispatch 时，通过 GitHub API 把友链区块分发到各静态站点仓库。直推 main，幂等（渲染结果与线上一致则不产生提交），并发 3 个仓库，单仓失败记入 summary 不影响其它仓，写 ref 前重取 head、遇 409/422 重试。
+- 2026-12-19 首轮分发结果：`crab-pain` 先行试点（4 页）线上校验通过后全量执行，19 个仓库更新成功；`android-daily-checkin-reminder`、`investment-formulas`（无 HTML 页面、README 型）与 `shuangxiugou`（React 动态页脚 `friend-links-footer.js`）暂无自动适配器，分发时跳过并在 summary 中标注。
+- 各站友链区块统一为根站模板：4 组分类 + 站点入口、剔除自引用、组内按仓库首次提交时间从旧到新，卡片 23 张；`data-src-btn` 仍指向各自仓库。
+- 防自证口径不变：`firstCommitUtc` 来自 GitHub API 各仓库首次 commit 的 author date，不以根站自身表格自证；修改真源日期前仍须跑 `scripts/verify-since-online.mjs`。
+
 ## 2026-12-18 · 友链时间线纠错：修正 4 处首提交日期、三组组内重排、校验防自证
 
 - 复核 b3a51a1 发现 `FL_SINCE` 有 4 处日期与仓库事实不符，连带三组组内顺序整体错误：`why-i-like-korea` 记为 2026-12-13（实际 2026-11-13）、`crab-pain` 记为 2026-12-05（实际 2026-12-04）、`tunnel-fire-escape` 与 `tunnel-fire-escape-sim` 均记为 2026-12-13（实际 2026-12-05 / 2026-12-06）。日期既是排序依据、又被自身断言校验，属自证循环，故三套校验全绿也拦不住错误。

@@ -1,0 +1,63 @@
+name: friendlinks-sync
+
+# 友链唯一真源在本仓库 friendlinks.json；本工作流负责：
+#   1) 校验根站友链区块与真源一致（不一致即失败，防止手改页面导致真源失真）
+#   2) 把真源分发到同账号下各站点仓库（直推 main；幂等，无变更不提交）
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - friendlinks.json
+      - scripts/gen-friendlinks.mjs
+      - scripts/friendlinks-cards.css
+      - scripts/sync-friendlinks.mjs
+      - .github/workflows/sync-friendlinks.yml
+  schedule:
+    # 每日 03:17 UTC 兜底一次，防止上次分发中断漏站
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只报告不写入（dry-run）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: friendlinks-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 校验真源与根站页面一致
+        run: node scripts/gen-friendlinks.mjs
+
+      - name: 检查分发令牌
+        id: token
+        env:
+          FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
+        run: |
+          if [ -z "$FL_SYNC_TOKEN" ]; then
+            echo "::warning::未配置 secrets.FL_SYNC_TOKEN，本次只校验不分发"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 分发友链到各站点仓库
+        if: steps.token.outputs.ready == 'true'
+        env:
+          FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
+        run: |
+          node scripts/sync-friendlinks.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
