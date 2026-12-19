@@ -41,9 +41,11 @@ const headers = { accept: 'application/vnd.github+json', 'user-agent': 'verify-s
 if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 async function firstCommitUTC(repo) {
-  // 取全量提交（分页），最后一条即最早提交；仓库提交量均小于 300
+  // 取全量提交（分页），最后一条即最早提交；单仓上限 30 页（3000 条）。
+  // 若触顶仍满页，说明历史比上限更长，标记 truncated 跳过，不能把截断处的提交误当首提交。
   let page = 1;
   let all = [];
+  let truncated = false;
   for (;;) {
     const res = await fetch(`https://api.github.com/repos/${OWNER}/${repo}/commits?per_page=100&page=${page}`, { headers });
     if (res.status === 403 || res.status === 429) {
@@ -57,9 +59,10 @@ async function firstCommitUTC(repo) {
     all = all.concat(arr);
     if (arr.length < 100) break;
     page += 1;
-    if (page > 5) break;
+    if (page > 30) { truncated = true; break; }
   }
   if (all.length === 0) return { error: 'empty repo' };
+  if (truncated) return { truncated: true, total: all.length };
   const last = all[all.length - 1];
   const iso = last.commit.author.date; // UTC ISO
   return { iso, day: iso.slice(0, 10), total: all.length };
@@ -71,6 +74,10 @@ for (const e of entries) {
   const r = await firstCommitUTC(e.repo);
   if (r.rateLimited) {
     skipped.push(`${e.repo}：${r.error}`);
+    continue;
+  }
+  if (r.truncated) {
+    skipped.push(`${e.repo}：提交历史超过分页上限（已取 ${r.total} 条），首提交未在线核对`);
     continue;
   }
   if (r.error) {
