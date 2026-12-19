@@ -1,3 +1,8 @@
+## 2026-12-19 · 新增「家庭教育 · 懂事孩子吃亏话题」站点到社会议题组
+
+- 新增 `docile-kid-loses-out`：围绕「为什么越懂事的孩子越容易吃亏」的家庭教育话题讨论单页，归入社会事件 · 公共议题组；友链真源 `friendlinks.json` 补登记，首提交时间 `2026-12-19T15:23:44Z`。
+- `scripts/verify.cjs` 同步把 society 组数量断言由 8 调整为 9，`FL_SINCE` 补 `docile-kid-loses-out / 2026-12-19`；本地 `verify.cjs`、`verify-friendlinks.mjs`、`verify-readme-i18n.mjs` 全绿（`verify-since-online.mjs` 受 API 限流跳过，不构成通过依据）。
+
 ## 2026-12-19 · 友链真源化：单一 friendlinks.json + 生成器 + 跨仓自动分发
 
 - 新增 `friendlinks.json` 作为友链唯一真源：23 个站点的分类归属、名称、简介、链接（有 Pages 用站点地址、无 Pages 用仓库地址）、仓库首次提交时间（UTC）、适配器类型。根站 `index.html` 的友链区块改由 `scripts/gen-friendlinks.mjs` 渲染，不再手改。

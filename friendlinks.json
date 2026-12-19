@@ -58,7 +58,8 @@
         "teacher-student-conflict-cases",
         "parenting-switch-refund-debate",
         "daughter-brave-over-docile",
-        "jishou-defense-case"
+        "jishou-defense-case",
+        "docile-kid-loses-out"
       ]
     },
     {
@@ -254,6 +255,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T10:19:40Z"
+    },
+    "docile-kid-loses-out": {
+      "name": "家庭教育 · 懂事孩子吃亏话题",
+      "desc": "—— 越懂事的孩子越容易吃亏，家长该重视的信号与底气练习",
+      "url": "https://dujeongil-galaxy.github.io/docile-kid-loses-out/",
+      "repo": "dujeongil-galaxy/docile-kid-loses-out",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-19T15:23:44Z"
     },
     "etc-fee-comparison": {
       "name": "车载 ETC 与 NOA 收费对比",
