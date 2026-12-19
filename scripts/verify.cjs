@@ -73,7 +73,7 @@ ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被
 
 // ===== 2026-12-15 友链主题分类（站长指令：左侧分类导航，右侧组内按时间旧→新）=====
 var FL_CATS = [
-  { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 5 },
+  { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 6 },
   { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 6 },
   { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 7 },
   { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 5 }
@@ -94,7 +94,8 @@ var FL_SINCE = [
   ['chengdu-metro-16-years', '2026-11-28'], ['why-i-like-korea', '2026-11-13'],
   ['investment-formulas', '2026-11-13'], ['git-github-tutorial', '2026-12-09'],
   ['visa-mastercard-balance-ledger', '2026-12-10'], ['android-daily-checkin-reminder', '2026-12-10'],
-  ['computer-network-beginner-guide', '2026-12-13']
+  ['computer-network-beginner-guide', '2026-12-13'],
+  ['windows-install-principle', '2026-12-19']
 ];
 function flSince(href) {
   for (var i = 0; i < FL_SINCE.length; i++) if (href.indexOf(FL_SINCE[i][0]) !== -1) return FL_SINCE[i][1];

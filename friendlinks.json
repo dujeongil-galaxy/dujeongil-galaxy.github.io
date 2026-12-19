@@ -29,7 +29,8 @@
         "git-github-tutorial",
         "visa-mastercard-balance-ledger",
         "android-daily-checkin-reminder",
-        "computer-network-beginner-guide"
+        "computer-network-beginner-guide",
+        "windows-install-principle"
       ]
     },
     {
@@ -117,6 +118,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-13T09:33:39Z"
+    },
+    "windows-install-principle": {
+      "name": "Windows 安装原理",
+      "desc": "—— 重装系统时你不知道的那些事：固件、PE、分区表与文件系统一次讲透",
+      "url": "https://dujeongil-galaxy.github.io/windows-install-principle/",
+      "repo": "dujeongil-galaxy/windows-install-principle",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-19T06:16:34Z"
     },
     "tunnel-fire-escape": {
       "name": "隧道火灾怎么逃生",
