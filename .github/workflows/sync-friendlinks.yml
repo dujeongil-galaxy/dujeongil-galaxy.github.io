@@ -16,8 +16,8 @@ on:
       - scripts/friendlinks-cards.css
       - .github/workflows/sync-friendlinks.yml
   schedule:
-    # 每日 03:17 UTC 兜底一次：自动收录新站 + 补分发上次中断漏掉的站点
-    - cron: '17 3 * * *'
+    # 每日北京时间 04:00 (UTC 20:00) 兜底一次：自动收录新站 + 补分发上次中断漏掉的站点
+    - cron: '0 20 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
