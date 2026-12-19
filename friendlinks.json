@@ -78,7 +78,8 @@
         "shuangxiugou",
         "dating-data-factcheck",
         "why-i-like-korea",
-        "chengdu-metro-16-years"
+        "chengdu-metro-16-years",
+        "vocational-student-rights"
       ]
     }
   ],
@@ -325,6 +326,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T15:04:29Z"
+    },
+    "vocational-student-rights": {
+      "name": "职业学校学生权益保护指南",
+      "desc": "—— 职业学校学生权益保护指南：毕业证、实习、校园管理、投诉与依法维权。",
+      "url": "https://dujeongil-galaxy.github.io/vocational-student-rights/",
+      "repo": "dujeongil-galaxy/vocational-student-rights",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-19T11:57:09Z"
     }
   }
 }
