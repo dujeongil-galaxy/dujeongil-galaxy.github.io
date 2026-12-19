@@ -75,7 +75,7 @@ ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被
 var FL_CATS = [
   { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 6 },
   { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 6 },
-  { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 7 },
+  { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 8 },
   { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 5 }
 ];
 // 每个友链仓的首次 commit 时间（GitHub commit author date，UTC 日期），用于断言组内时间线非递减。
@@ -95,7 +95,8 @@ var FL_SINCE = [
   ['investment-formulas', '2026-11-13'], ['git-github-tutorial', '2026-12-09'],
   ['visa-mastercard-balance-ledger', '2026-12-10'], ['android-daily-checkin-reminder', '2026-12-10'],
   ['computer-network-beginner-guide', '2026-12-13'],
-  ['windows-install-principle', '2026-12-19']
+  ['windows-install-principle', '2026-12-19'],
+  ['jishou-defense-case', '2026-12-19']
 ];
 function flSince(href) {
   for (var i = 0; i < FL_SINCE.length; i++) if (href.indexOf(FL_SINCE[i][0]) !== -1) return FL_SINCE[i][1];

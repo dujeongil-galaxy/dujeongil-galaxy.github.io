@@ -57,7 +57,8 @@
         "internet-addiction-camps",
         "teacher-student-conflict-cases",
         "parenting-switch-refund-debate",
-        "daughter-brave-over-docile"
+        "daughter-brave-over-docile",
+        "jishou-defense-case"
       ]
     },
     {
@@ -244,6 +245,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-18T13:43:57Z"
+    },
+    "jishou-defense-case": {
+      "name": "吉首校园正当防卫案",
+      "desc": "—— 初二学生遭 15 人围堵霸凌后持刀反击，羁押 336 天、无罪宣判",
+      "url": "https://dujeongil-galaxy.github.io/jishou-defense-case/",
+      "repo": "dujeongil-galaxy/jishou-defense-case",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-19T10:19:40Z"
     },
     "etc-fee-comparison": {
       "name": "车载 ETC 与 NOA 收费对比",
