@@ -116,6 +116,18 @@ function firstClause(desc) {
   return t.length >= 4 ? clip(t, 28) : '';
 }
 
+/* 判断仓库里有没有可分发的 HTML 源文件（docs/index.html 也算）。
+ * 纯 Markdown 仓库由 Pages 构建出页面，源里没有 HTML，sync 会空转，这里标成 pending。 */
+async function hasHtmlSource(owner, repo, branch) {
+  try {
+    const res = await apiGet(`${API}/repos/${owner}/${repo}/git/trees/${encodeURIComponent(branch || 'main')}?recursive=1`);
+    const tree = (await res.json()).tree || [];
+    return tree.some((n) => n.type === 'blob' && /\.html?$/i.test(n.path) && !n.path.startsWith('.') && n.size > 800);
+  } catch {
+    return true; // 取不到就按 html 处理，宁可空转也不漏分发
+  }
+}
+
 /* 从站点页面取站名与简介；不可达则返回空，交给调用方回退 */
 async function readSiteMeta(url, slug) {
   try {
@@ -167,13 +179,14 @@ async function main() {
       console.log(`跳过 ${slug}：取不到首次提交时间`);
       continue;
     }
+    const adapter = (await hasHtmlSource(owner, slug, r.default_branch)) ? 'html' : 'pending';
     const entry = {
       name: meta.name || slug,
       desc: meta.desc ? `—— ${meta.desc}` : `—— ${slug}`,
       url,
       repo: `${owner}/${slug}`,
       hasPages: true,
-      adapter: 'html',
+      adapter,
       firstCommitUtc: first,
     };
     model.sites[slug] = entry;
