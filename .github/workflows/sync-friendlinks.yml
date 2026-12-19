@@ -26,7 +26,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: friendlinks-sync
@@ -55,13 +55,15 @@ jobs:
           fi
 
       # 新站上线后无需人工登记：这一步把「public + 有 Pages + 首页可访问 + 未登记」的仓库
-      # 自动补进 friendlinks.json，重渲染根站区块后直接推送。推送会触发本工作流的下一次运行，
-      # 由那次运行完成分发，所以这里提交成功后直接结束本次任务，避免重复分发。
+      # 自动补进 friendlinks.json，重渲染根站区块后提交推送。根站推送走本仓库的 GITHUB_TOKEN
+      # （permissions: contents: write），不使用跨仓库分发用的 FL_SYNC_TOKEN —— 后者只授权子站仓库。
+      # 提交后不提前结束，同一次运行内继续走下面的分发，避免依赖「推送再触发一次」的链路。
       - name: 自动收录新站到真源
         id: discover
-        if: steps.token.outputs.ready == 'true' && inputs.dry_run != true
+        if: inputs.dry_run != true
         env:
           FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node scripts/discover-friendlinks.mjs --write
           if git diff --quiet -- friendlinks.json; then
@@ -76,15 +78,17 @@ jobs:
           git config user.email 'friendlinks-bot@users.noreply.github.com'
           git add friendlinks.json index.html
           git commit -m "friendlinks: 自动收录新站"
-          git push "https://x-access-token:${FL_SYNC_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          git push origin HEAD:main
           echo "committed=true" >> "$GITHUB_OUTPUT"
 
+      # 没提交（无新增站点）时才需要比对真源与页面；已提交时页面在上一阶段刚由真源重渲染
       - name: 校验真源与根站页面一致
         if: steps.discover.outputs.committed != 'true'
         run: node scripts/gen-friendlinks.mjs
 
+      # 分发始终执行：把真源（含本次自动收录的新站）写入各站点仓库并推送
       - name: 分发友链到各站点仓库
-        if: steps.token.outputs.ready == 'true' && steps.discover.outputs.committed != 'true'
+        if: steps.token.outputs.ready == 'true'
         env:
           FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
         run: |

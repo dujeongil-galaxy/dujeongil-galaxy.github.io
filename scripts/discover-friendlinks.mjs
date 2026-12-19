@@ -78,20 +78,57 @@ function clip(s, n) {
   return t.length > n ? t.slice(0, n).trimEnd() + '…' : t;
 }
 
-/* 从站点页面取标题与简介；不可达则返回空，交给调用方回退 */
-async function readSiteMeta(url) {
+function clean(s) {
+  return String(s || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/* 站点名兜底黑名单：这些词说明页面没给出真正的站名 */
+const GENERIC_NAME = new Set(['首页', '主页', 'home', 'index', '内容索引', '目录', '文档', '欢迎', 'welcome', 'untitled', 'new page']);
+
+/* 站名优先级：og:title → h1 → title 分段；全部无效时取简介首句，再退回仓库名。
+ * 目的：避免把「内容索引 | 仓库名」这类模板标题直接塞进友链。 */
+function pickName(html, slug) {
+  const cands = [];
+  const og = /<meta[^>]+property=["']og:title["'][^>]+content=["']([\s\S]*?)["']/i.exec(html);
+  if (og) cands.push(og[1]);
+  for (const m of html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)) cands.push(m[1]);
+  const tm = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+  if (tm) tm[1].split(/[|｜·・]\s*|\s+[-–—]\s+/).forEach((seg) => cands.push(seg));
+  for (const raw of cands) {
+    const t = clean(raw);
+    if (t.length < 2) continue;
+    if (t.toLowerCase() === String(slug).toLowerCase()) continue;
+    if (t.toLowerCase().includes('github')) continue;
+    if (GENERIC_NAME.has(t.toLowerCase())) continue;
+    return clip(t, 28);
+  }
+  return '';
+}
+
+/* 简介首句，作为站名兜底 */
+function firstClause(desc) {
+  const t = clean(desc).split(/[。；;：:，,（(]/)[0].trim();
+  return t.length >= 4 ? clip(t, 28) : '';
+}
+
+/* 从站点页面取站名与简介；不可达则返回空，交给调用方回退 */
+async function readSiteMeta(url, slug) {
   try {
     const res = await fetch(url, { headers: { 'User-Agent': 'friendlinks-discover' } });
-    if (!res.ok) return { ok: false, title: '', desc: '' };
+    if (!res.ok) return { ok: false, name: '', desc: '' };
     const html = await res.text();
-    const tm = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
     const dm = /<meta[^>]+name=["']description["'][^>]+content=["']([\s\S]*?)["']/i.exec(html)
       || /<meta[^>]+content=["']([\s\S]*?)["'][^>]+name=["']description["']/i.exec(html);
-    const title = tm ? clip(tm[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'), 28) : '';
-    const desc = dm ? clip(dm[1].replace(/&amp;/g, '&'), 42) : '';
-    return { ok: true, title, desc };
+    const desc = dm ? clip(clean(dm[1]), 42) : '';
+    const name = pickName(html, slug) || firstClause(desc);
+    return { ok: true, name, desc };
   } catch {
-    return { ok: false, title: '', desc: '' };
+    return { ok: false, name: '', desc: '' };
   }
 }
 
@@ -120,7 +157,7 @@ async function main() {
     const slug = r.name;
     if (slug === model.rootRepo || known.has(slug) || exclude.has(slug)) continue;
     const url = `https://${owner}.github.io/${slug}/`;
-    const meta = await readSiteMeta(url);
+    const meta = await readSiteMeta(url, slug);
     if (!meta.ok) {
       console.log(`跳过 ${slug}：${url} 不可访问（可能尚未发布）`);
       continue;
@@ -131,7 +168,7 @@ async function main() {
       continue;
     }
     const entry = {
-      name: meta.title || slug,
+      name: meta.name || slug,
       desc: meta.desc ? `—— ${meta.desc}` : `—— ${slug}`,
       url,
       repo: `${owner}/${slug}`,
