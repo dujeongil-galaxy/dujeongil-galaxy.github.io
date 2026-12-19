@@ -237,10 +237,44 @@ export function parseFooterSource(js) {
   const keepLinks = links
     .filter((l) => !OWN_LINK_RE.test(l.href))
     .map((l) => ({ ...l, cat: catMap[l.text] || 'fl-cat-data' }));
-  return { links, keepLinks };
+  // 原文件顺序即站长钉死的排布：生成时沿用，只在末尾补新站，不许重排
+  const order = links.map((l) => ({ href: l.href, text: l.text }));
+  // 原 LINKS 块里的手写注释（如 JEV 撤链留档）必须随块迁移，不能丢
+  const comments = [];
+  const i0 = js.indexOf('var LINKS');
+  if (i0 >= 0) {
+    const i1 = js.indexOf('\n  ];', i0);
+    if (i1 > i0) {
+      for (const line of js.slice(i0, i1).split('\n')) {
+        const t = line.trim();
+        if (t.startsWith('//') && !/本块由根站 friendlinks\.json 自动生成/.test(t)) comments.push(t);
+      }
+    }
+  }
+  return { links, keepLinks, order, comments };
 }
 
-export function renderFooterArrays(model, { selfSlug = null, keepLinks = [] } = {}) {
+/* 按原文件顺序排布：原有条目守原位，新条目插在首个站长手写外链之前（末尾段），保证 §36f 顺序断言不破 */
+function orderByExisting(list, orderLinks, keepLinks) {
+  if (!orderLinks.length) return list;
+  const byHref = new Map();
+  const byText = new Map();
+  orderLinks.forEach((l, i) => {
+    if (!byHref.has(l.href)) byHref.set(l.href, i);
+    if (l.text && !byText.has(l.text)) byText.set(l.text, i);
+  });
+  const posOf = (l) => (byHref.has(l.href) ? byHref.get(l.href) : (byText.has(l.text) ? byText.get(l.text) : -1));
+  // 新站插在「最后一条本账号项目」之后、站长手写外链（如开源榜）之前
+  let lastOwn = -1;
+  orderLinks.forEach((l, i) => { if (OWN_LINK_RE.test(l.href)) lastOwn = i; });
+  const insertAt = lastOwn >= 0 ? lastOwn + 0.5 : orderLinks.length;
+  return list
+    .map((l, i) => ({ l, k: posOf(l) >= 0 ? posOf(l) : insertAt + i * 1e-6, i }))
+    .sort((a, b) => a.k - b.k || a.i - b.i)
+    .map((x) => x.l);
+}
+
+export function renderFooterArrays(model, { selfSlug = null, keepLinks = [], order = [], comments = [] } = {}) {
   const own = [];
   for (const c of model.categories) {
     for (const slug of sortByFirstCommit(model, c.items.filter((s) => s !== selfSlug))) {
@@ -248,9 +282,10 @@ export function renderFooterArrays(model, { selfSlug = null, keepLinks = [] } = 
       own.push({ href: s.url, text: s.name, desc: s.desc || '', cat: c.id });
     }
   }
-  const all = keepLinks.concat(own);
+  const all = orderByExisting(keepLinks.concat(own), order, keepLinks);
 
   const links = ['var LINKS = [', '    // 本块由根站 friendlinks.json 自动生成，手改会被覆盖；改根站真源后再同步。'];
+  for (const c of comments) links.push('    ' + c);
   for (const l of all) {
     links.push('    {');
     links.push(`      href: '${q(l.href)}',`);
@@ -280,8 +315,8 @@ function replaceVarBlock(js, name, closer, block) {
 }
 
 export function patchFooterJs(model, js, { selfSlug }) {
-  const { keepLinks } = parseFooterSource(js);
-  const rendered = renderFooterArrays(model, { selfSlug, keepLinks });
+  const { keepLinks, order, comments } = parseFooterSource(js);
+  const rendered = renderFooterArrays(model, { selfSlug, keepLinks, order, comments });
   let next = js;
   next = replaceVarBlock(next, 'LINKS', '\n  ];', rendered.links);
   next = replaceVarBlock(next, 'CATEGORIES', '\n  ];', rendered.categories);
