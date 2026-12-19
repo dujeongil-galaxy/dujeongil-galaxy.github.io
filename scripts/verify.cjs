@@ -72,33 +72,29 @@ var cjk = (visible.match(/[\u4e00-\u9fa5]/g) || []).length;
 ok(cjk >= 900, '正文中文字符数不足 900（当前 ' + cjk + '），会被判低价值内容');
 
 // ===== 2026-12-15 友链主题分类（站长指令：左侧分类导航，右侧组内按时间旧→新）=====
+// 分类的 id/name/顺序在这里固定；卡片数量改为从真源 friendlinks.json 实时取，
+// 这样自动收录新站（scripts/discover-friendlinks.mjs）不会让本校验变红。
+var FL_SOURCE = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'friendlinks.json'), 'utf8'));
 var FL_CATS = [
-  { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财',   n: 6 },
-  { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急',   n: 6 },
-  { id: 'fl-cat-society', name: '社会事件 · 公共议题', n: 9 },
-  { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔',   n: 5 }
-];
+  { id: 'fl-cat-tools',   name: '教程 · 工具 · 理财' },
+  { id: 'fl-cat-safety',  name: '安全 · 维权 · 应急' },
+  { id: 'fl-cat-society', name: '社会事件 · 公共议题' },
+  { id: 'fl-cat-data',    name: '数据 · 观察 · 随笔' }
+].map(function (c) {
+  var hit = (FL_SOURCE.categories || []).filter(function (x) { return x.id === c.id; })[0];
+  c.n = hit && hit.items ? hit.items.length : 0;
+  return c;
+});
 // 每个友链仓的首次 commit 时间（GitHub commit author date，UTC 日期），用于断言组内时间线非递减。
 // 口径：跨组跨站统一按仓库首次 commit 时间，不按根站加入时间、不按仓库创建时间；同日按精确提交时间先后排序。
 // 变更此表前先用 node scripts/verify-since-online.mjs 与线上仓库实际首提交核对，禁止手工估算。
-var FL_SINCE = [
-  ['12321-complaint-guide', '2026-12-09'], ['nanjing-223-highrise-fire', '2026-12-09'],
-  ['baoli-nianjian-weiquan', '2026-12-09'], ['phone-stolen-emergency-guide', '2026-12-12'],
-  ['tunnel-fire-escape-sim', '2026-12-06'], ['tunnel-fire-escape/', '2026-12-05'],
-  ['putian-hospital-list', '2026-09-30'], ['jp-attacks', '2026-12-04'],
-  ['crab-pain', '2026-12-04'], ['internet-addiction-camps', '2026-12-05'],
-  ['teacher-student-conflict-cases', '2026-12-14'],
-  ['parenting-switch-refund-debate', '2026-12-14'], ['daughter-brave-over-docile', '2026-12-18'],
-  ['etc-fee-comparison', '2026-10-05'],
-  ['/shuangxiugou/', '2026-10-14'], ['dating-data-factcheck', '2026-10-31'],
-  ['chengdu-metro-16-years', '2026-11-28'], ['why-i-like-korea', '2026-11-13'],
-  ['investment-formulas', '2026-11-13'], ['git-github-tutorial', '2026-12-09'],
-  ['visa-mastercard-balance-ledger', '2026-12-10'], ['android-daily-checkin-reminder', '2026-12-10'],
-  ['computer-network-beginner-guide', '2026-12-13'],
-  ['windows-install-principle', '2026-12-19'],
-  ['jishou-defense-case', '2026-12-19'],
-  ['docile-kid-loses-out', '2026-12-19']
-];
+// 首次 commit 时间（GitHub commit author date，UTC 日期）同样来自真源，按站点 URL 匹配，
+// 口径不变：跨组跨站统一按仓库首次 commit 时间；变更时间请改真源，不要在这里手写。
+// URL 作为匹配键可避免 tunnel-fire-escape 与 tunnel-fire-escape-sim 这类前缀冲突。
+var FL_SINCE = Object.keys(FL_SOURCE.sites).map(function (slug) {
+  var s = FL_SOURCE.sites[slug];
+  return [String(s.url || ''), String(s.firstCommitUtc || '').slice(0, 10)];
+});
 function flSince(href) {
   for (var i = 0; i < FL_SINCE.length; i++) if (href.indexOf(FL_SINCE[i][0]) !== -1) return FL_SINCE[i][1];
   return '';

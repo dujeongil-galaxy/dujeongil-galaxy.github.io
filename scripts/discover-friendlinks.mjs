@@ -1,0 +1,167 @@
+/* 自动发现并收录新站。
+ * 目的：新站上线后不再需要人工登记真源——本脚本把 owner 名下「有 Pages、未登记」的公开仓库补进 friendlinks.json，
+ *       之后由 gen-friendlinks.mjs 重渲染根站、由 sync-friendlinks.mjs 分发到各站，形成完整自动闭环。
+ *
+ * 判据（全部满足才收录）：
+ *   1. 非 fork、非 archived、非 disabled、public；
+ *   2. has_pages === true，且站点首页可访问（HTTP 200）；
+ *   3. 仓库名不等于根站仓库名（根站本身不进友链）；
+ *   4. 未出现在真源 sites 或 autoDiscover.exclude 名单里。
+ *
+ * 名字与简介不再手写：取站点页面 <title> 与 <meta name="description">，取不到才退回仓库名。
+ * 分类默认用 autoDiscover.category（默认「数据 · 观察 · 随笔」），收录后可在真源里手工改分类。
+ *
+ * 用法：
+ *   node scripts/discover-friendlinks.mjs            # 只报告，不写盘
+ *   node scripts/discover-friendlinks.mjs --write    # 写入 friendlinks.json（不改页面，需再跑 gen-friendlinks.mjs --write）
+ * 环境变量：
+ *   FL_SYNC_TOKEN / GITHUB_TOKEN  —— 有则认证（限额 5000/h），无则匿名（60/h，仓库多时易触顶）
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TOKEN = process.env.FL_SYNC_TOKEN || process.env.GITHUB_TOKEN || '';
+const API = 'https://api.github.com';
+const WRITE = process.argv.includes('--write');
+
+function headers() {
+  const h = { Accept: 'application/vnd.github+json', 'User-Agent': 'friendlinks-discover' };
+  if (TOKEN) h.Authorization = `Bearer ${TOKEN}`;
+  return h;
+}
+
+async function apiGet(url) {
+  const res = await fetch(url, { headers: headers() });
+  if (!res.ok) {
+    const body = await res.text().catch(() => '');
+    throw new Error(`GitHub API ${res.status} ${url} ${body.slice(0, 120)}`);
+  }
+  return res;
+}
+
+async function listRepos(owner) {
+  const out = [];
+  for (let page = 1; page <= 20; page += 1) {
+    const res = await apiGet(`${API}/users/${owner}/repos?per_page=100&type=owner&page=${page}`);
+    const items = await res.json();
+    if (!Array.isArray(items) || items.length === 0) break;
+    out.push(...items);
+    if (items.length < 100) break;
+  }
+  return out;
+}
+
+/* 仓库首次提交时间（author date，UTC）。GitHub 只给正序分页，先读 Link 头拿末页再取 1 条。 */
+async function firstCommitUtc(owner, repo) {
+  const head = await fetch(`${API}/repos/${owner}/${repo}/commits?per_page=1`, { headers: headers() });
+  if (head.status === 409) return ''; // 空仓库
+  if (!head.ok) throw new Error(`commits ${head.status} ${owner}/${repo}`);
+  const link = head.headers.get('link') || '';
+  const last = /[?&]page=(\d+)>;\s*rel="last"/.exec(link);
+  let commits;
+  if (last) {
+    const res = await apiGet(`${API}/repos/${owner}/${repo}/commits?per_page=1&page=${last[1]}`);
+    commits = await res.json();
+  } else {
+    commits = await head.json();
+  }
+  if (!Array.isArray(commits) || !commits.length) return '';
+  const d = commits[0]?.commit?.author?.date || commits[0]?.commit?.committer?.date || '';
+  if (!d) return '';
+  return new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z');
+}
+
+function clip(s, n) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim();
+  return t.length > n ? t.slice(0, n).trimEnd() + '…' : t;
+}
+
+/* 从站点页面取标题与简介；不可达则返回空，交给调用方回退 */
+async function readSiteMeta(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': 'friendlinks-discover' } });
+    if (!res.ok) return { ok: false, title: '', desc: '' };
+    const html = await res.text();
+    const tm = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+    const dm = /<meta[^>]+name=["']description["'][^>]+content=["']([\s\S]*?)["']/i.exec(html)
+      || /<meta[^>]+content=["']([\s\S]*?)["'][^>]+name=["']description["']/i.exec(html);
+    const title = tm ? clip(tm[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>'), 28) : '';
+    const desc = dm ? clip(dm[1].replace(/&amp;/g, '&'), 42) : '';
+    return { ok: true, title, desc };
+  } catch {
+    return { ok: false, title: '', desc: '' };
+  }
+}
+
+async function main() {
+  const model = JSON.parse(fs.readFileSync(path.join(ROOT, 'friendlinks.json'), 'utf8'));
+  const cfg = model.autoDiscover || {};
+  if (cfg.enabled === false) {
+    console.log('autoDiscover.enabled=false，跳过自动发现');
+    process.exit(0);
+  }
+  const owner = model.owner;
+  const category = cfg.category || 'fl-cat-data';
+  const exclude = new Set((cfg.exclude || []).map(String));
+  const known = new Set(Object.keys(model.sites || {}));
+  const cat = (model.categories || []).find((c) => c.id === category);
+  if (!cat) {
+    console.error(`真源里没有分类 ${category}，请检查 autoDiscover.category`);
+    process.exit(2);
+  }
+
+  const repos = await listRepos(owner);
+  const pagesRepos = repos.filter((r) => r && !r.fork && !r.archived && !r.disabled && r.has_pages && r.visibility !== 'private');
+
+  const added = [];
+  for (const r of pagesRepos) {
+    const slug = r.name;
+    if (slug === model.rootRepo || known.has(slug) || exclude.has(slug)) continue;
+    const url = `https://${owner}.github.io/${slug}/`;
+    const meta = await readSiteMeta(url);
+    if (!meta.ok) {
+      console.log(`跳过 ${slug}：${url} 不可访问（可能尚未发布）`);
+      continue;
+    }
+    const first = await firstCommitUtc(owner, slug);
+    if (!first) {
+      console.log(`跳过 ${slug}：取不到首次提交时间`);
+      continue;
+    }
+    const entry = {
+      name: meta.title || slug,
+      desc: meta.desc ? `—— ${meta.desc}` : `—— ${slug}`,
+      url,
+      repo: `${owner}/${slug}`,
+      hasPages: true,
+      adapter: 'html',
+      firstCommitUtc: first,
+    };
+    model.sites[slug] = entry;
+    cat.items.push(slug);
+    added.push([slug, entry]);
+  }
+
+  if (!added.length) {
+    console.log(`自动发现：${pagesRepos.length} 个 Pages 仓库，均已登记，无新增`);
+    process.exit(0);
+  }
+
+  console.log(`自动发现：新增 ${added.length} 个站点（归入 ${category}）`);
+  for (const [slug, e] of added) console.log(`  + ${slug} · ${e.name} · ${e.firstCommitUtc} · ${e.url}`);
+
+  if (!WRITE) {
+    console.log('干跑结束；加 --write 写入 friendlinks.json，再跑 node scripts/gen-friendlinks.mjs --write');
+    process.exit(1);
+  }
+  fs.writeFileSync(path.join(ROOT, 'friendlinks.json'), JSON.stringify(model, null, 2) + '\n', 'utf8');
+  console.log('已写入 friendlinks.json');
+}
+
+main().catch((err) => {
+  // 自动发现是增值步骤：限流、网络、API 变更都不应让同步链路变红，失败只告警
+  console.error(`自动发现失败（不阻断分发）：${(err && err.message) || err}`);
+  process.exit(0);
+});

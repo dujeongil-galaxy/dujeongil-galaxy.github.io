@@ -1,3 +1,13 @@
+## 2026-12-20 · 友链自动收录新站 + 运行时自动同步
+
+- 新增 `scripts/discover-friendlinks.mjs`：扫描 owner 名下「public + 有 Pages + 未登记 + 首页可访问」的仓库，自动补进 `friendlinks.json`（名称与简介取站点自身 `title` / `description`，首提交取 GitHub commit author date，归入 `autoDiscover.category`）。限流、网络、接口变更一律只告警退出，不阻断分发。
+- `friendlinks.json` 新增 `autoDiscover` 配置：`enabled` / `category` / `exclude`。
+- `sync-friendlinks.yml` 增加「自动收录新站到真源」步骤：真源有新增则重渲染根站区块、跑 `verify.cjs` 后直接提交推送，由推送触发的下一次运行完成分发，避免重复分发；无新增则照旧校验 + 分发。
+- 新增 `scripts/live-friendlinks.js`：浏览器端运行时从根站 `friendlinks.json` 拉取并渲染同一套卡片结构，新站不必等构建期分发即可显示最新友链；请求失败时静默保留页面静态快照。
+- `sync-friendlinks.mjs` 增加首次播种：站点首页完全没有友链区时，在 `</body>` 前插入完整块（含内联样式与标记），此后所有同步走标记分支，二次执行判为 unchanged（幂等）。
+- `scripts/verify.cjs` 的友链分类数量与首提交时间线改为从 `friendlinks.json` 读取，自动收录新站不再需要手改断言；分类 id、名称、顺序仍固定校验。
+- 新增 `doctor-and-the-accused`（医生该救谁）到「社会事件 · 公共议题」组，首提交 `2026-12-19T15:04:29Z`。
+
 ## 2026-12-19 · 修复在线首提交核对的分页截断误判
 
 - `verify-since-online.mjs` 提交分页上限由 5 页提升到 30 页（3000 条），并新增截断保护：触顶仍满页时记为「跳过未核对」，不再把截断处的提交误判为首提交。此前 `shuangxiugou`（2894 条）被 5 页截断，误报首提交为 2026-12-11；修复后实测 26 条友链首提交日期与 `FL_SINCE` 全部一致。

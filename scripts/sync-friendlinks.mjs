@@ -9,18 +9,21 @@
  *   --dry-run            只报告将要发生的变更，不写任何仓库
  *   --only=a,b           只处理指定 slug
  *   --include-pending    把 adapter=pending（README 类）的站点也列进报告
+ *   --no-seed            关闭首次播种（新站页面还没有友链区时，不再自动插入友链块）
  *
  * 设计要点：
  *   - 幂等：渲染结果与目标文件现状一致时不产生提交（无空提交、无抖动）
  *   - 并发：默认 3 个仓库并行，单仓失败不阻断其它仓
  *   - 竞态：写 ref 前重取 head，遇 409/422 重新取 head 再试（最多 2 轮）
  *   - 边界：只替换 FLN-CARDS 标记块（首次为兼容旧格式做一次结构化替换），不触碰其它内容
+ *   - 播种：站点首页完全没有友链区时，在 </body> 前插入完整块（含内联样式与标记），
+ *           让新上线站点也能自动拿到友链；此后所有同步都走标记分支，不再碰结构
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { loadModel, patchHtml, detectI18n, patchReadme, patchFooterJs } from './gen-friendlinks.mjs';
+import { loadModel, patchHtml, detectI18n, patchReadme, patchFooterJs, renderFullBlock } from './gen-friendlinks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -31,6 +34,7 @@ const MAX_FILES_PER_REPO = 30;
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+const SEED = !args.includes('--no-seed');
 const onlyArg = args.find((a) => a.startsWith('--only='));
 const ONLY = onlyArg ? onlyArg.slice(7).split(',').map((s) => s.trim()).filter(Boolean) : null;
 const TOKEN = process.env.FL_SYNC_TOKEN || process.env.GITHUB_TOKEN;
@@ -95,6 +99,19 @@ async function resolvePublishBranch(repo, fallback) {
   return fallback;
 }
 
+function isSeedTarget(filePath) {
+  // 只在站点首页播种，避免改动多页站点的结构
+  return /(^|\/)index\.html?$/i.test(filePath);
+}
+
+function seedHtml(model, html, opts) {
+  const idx = html.toLowerCase().lastIndexOf('</body>');
+  if (idx === -1) return '';
+  const before = html.slice(0, idx);
+  const sep = /\n$/.test(before) ? '' : '\n';
+  return before + sep + renderFullBlock(model, opts) + '\n' + html.slice(idx);
+}
+
 /* 处理单个仓库：返回 {slug,status,commit,files:[],note} */
 async function syncRepo(model, slug) {
   const site = model.sites[slug];
@@ -135,7 +152,14 @@ async function syncRepo(model, slug) {
     } catch (e) {
       continue;
     }
-    if (html.indexOf('<section id="friend-links">') === -1 && html.indexOf('<!-- FLN-CARDS:START -->') === -1) continue;
+    if (html.indexOf('<section id="friend-links">') === -1 && html.indexOf('<!-- FLN-CARDS:START -->') === -1) {
+      // 播种：站点首页还没有任何友链区（多为刚上线的仓库），在 </body> 前插入完整块，
+      // 让新站无需人工改造即可拿到根站友链；只动首页，且只在完全没有友链区时执行。
+      if (!SEED || !isSeedTarget(filePath)) continue;
+      const seeded = seedHtml(model, html, { selfSlug: slug, i18n: detectI18n(html) });
+      if (seeded) writes.push({ path: filePath, content: seeded });
+      continue;
+    }
     const i18n = detectI18n(html);
     const patched = patchHtml(model, html, { selfSlug: slug, i18n });
     if (patched.action === 'synced') {

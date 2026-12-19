@@ -1,8 +1,9 @@
 name: friendlinks-sync
 
-# 友链唯一真源在本仓库 friendlinks.json；本工作流负责：
-#   1) 校验根站友链区块与真源一致（不一致即失败，防止手改页面导致真源失真）
-#   2) 把真源分发到同账号下各站点仓库（直推 main；幂等，无变更不提交）
+# 友链唯一真源在本仓库 friendlinks.json；本工作流负责三件事：
+#   1) 自动收录：owner 名下新上线的 Pages 仓库自动补进真源（scripts/discover-friendlinks.mjs）
+#   2) 校验：根站友链区块必须与真源一致（不一致即失败，防止手改页面导致真源失真）
+#   3) 分发：把真源分发到同账号下各站点仓库（直推 main；幂等，无变更不提交）
 
 on:
   push:
@@ -10,11 +11,12 @@ on:
     paths:
       - friendlinks.json
       - scripts/gen-friendlinks.mjs
-      - scripts/friendlinks-cards.css
       - scripts/sync-friendlinks.mjs
+      - scripts/discover-friendlinks.mjs
+      - scripts/friendlinks-cards.css
       - .github/workflows/sync-friendlinks.yml
   schedule:
-    # 每日 03:17 UTC 兜底一次，防止上次分发中断漏站
+    # 每日 03:17 UTC 兜底一次：自动收录新站 + 补分发上次中断漏掉的站点
     - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
@@ -40,23 +42,49 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 校验真源与根站页面一致
-        run: node scripts/gen-friendlinks.mjs
-
       - name: 检查分发令牌
         id: token
         env:
           FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
         run: |
           if [ -z "$FL_SYNC_TOKEN" ]; then
-            echo "::warning::未配置 secrets.FL_SYNC_TOKEN，本次只校验不分发"
+            echo "::warning::未配置 secrets.FL_SYNC_TOKEN，本次只校验不分发、不自动收录"
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # 新站上线后无需人工登记：这一步把「public + 有 Pages + 首页可访问 + 未登记」的仓库
+      # 自动补进 friendlinks.json，重渲染根站区块后直接推送。推送会触发本工作流的下一次运行，
+      # 由那次运行完成分发，所以这里提交成功后直接结束本次任务，避免重复分发。
+      - name: 自动收录新站到真源
+        id: discover
+        if: steps.token.outputs.ready == 'true' && inputs.dry_run != true
+        env:
+          FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
+        run: |
+          node scripts/discover-friendlinks.mjs --write
+          if git diff --quiet -- friendlinks.json; then
+            echo "真源无新增站点"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::notice::真源有新增站点，重渲染根站区块并提交"
+          node scripts/gen-friendlinks.mjs --write
+          node scripts/verify.cjs
+          git config user.name 'friendlinks-bot'
+          git config user.email 'friendlinks-bot@users.noreply.github.com'
+          git add friendlinks.json index.html
+          git commit -m "friendlinks: 自动收录新站"
+          git push "https://x-access-token:${FL_SYNC_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 校验真源与根站页面一致
+        if: steps.discover.outputs.committed != 'true'
+        run: node scripts/gen-friendlinks.mjs
+
       - name: 分发友链到各站点仓库
-        if: steps.token.outputs.ready == 'true'
+        if: steps.token.outputs.ready == 'true' && steps.discover.outputs.committed != 'true'
         env:
           FL_SYNC_TOKEN: ${{ secrets.FL_SYNC_TOKEN }}
         run: |

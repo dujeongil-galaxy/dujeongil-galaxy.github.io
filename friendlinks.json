@@ -5,6 +5,12 @@
   "rootRepo": "dujeongil-galaxy.github.io",
   "rootPagesUrl": "https://dujeongil-galaxy.github.io/",
   "sortRule": "firstCommitUtc 升序（ISO-8601 UTC，同秒按字符串序）；不按加入时间、不按仓库创建时间",
+  "autoDiscover": {
+    "_comment": "新站上线后由 scripts/discover-friendlinks.mjs 自动补入本真源：条件为 owner 名下 public + 有 Pages + 首页可访问 + 未登记。名称与简介取站点自身 title/description。默认归入 category；不想被自动收录的仓库名写进 exclude。",
+    "enabled": true,
+    "category": "fl-cat-data",
+    "exclude": []
+  },
   "homeGroup": {
     "id": "fl-cat-home",
     "name": "站点入口",
@@ -59,7 +65,8 @@
         "parenting-switch-refund-debate",
         "daughter-brave-over-docile",
         "jishou-defense-case",
-        "docile-kid-loses-out"
+        "docile-kid-loses-out",
+        "doctor-and-the-accused"
       ]
     },
     {
@@ -309,6 +316,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-11-28T14:45:13Z"
+    },
+    "doctor-and-the-accused": {
+      "name": "医生该救谁",
+      "desc": "—— 失去女儿的母亲与命悬一线的嫌疑人，四角度伦理辨析",
+      "url": "https://dujeongil-galaxy.github.io/doctor-and-the-accused/",
+      "repo": "dujeongil-galaxy/doctor-and-the-accused",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-19T15:04:29Z"
     }
   }
 }
