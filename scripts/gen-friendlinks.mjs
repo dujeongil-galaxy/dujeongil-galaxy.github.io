@@ -282,6 +282,14 @@ export function renderFooterArrays(model, { selfSlug = null, keepLinks = [], ord
       own.push({ href: s.url, text: s.name, desc: s.desc || '', cat: c.id });
     }
   }
+  // 站点入口（homeGroup）：与 HTML 版区块口径一致，动态页脚同样补这一组，
+  // 卡片指向根站首页，组内固定一张。
+  const home = model.homeGroup;
+  const groups = model.categories.slice();
+  if (home) {
+    groups.push({ id: home.id, name: home.name, items: [] });
+    own.push({ href: model.rootPagesUrl, text: home.card.name, desc: home.card.desc || '', cat: home.id });
+  }
   const all = orderByExisting(keepLinks.concat(own), order, keepLinks);
 
   const links = ['var LINKS = [', '    // 本块由根站 friendlinks.json 自动生成，手改会被覆盖；改根站真源后再同步。'];
@@ -296,7 +304,7 @@ export function renderFooterArrays(model, { selfSlug = null, keepLinks = [], ord
   links.push('  ];');
 
   const categories = ['var CATEGORIES = ['];
-  for (const c of model.categories) categories.push(`    { id: '${c.id}', title: '${q(c.name)}' },`);
+  for (const c of groups) categories.push(`    { id: '${c.id}', title: '${q(c.name)}' },`);
   categories.push('  ];');
 
   const map = ['var LINK_CAT = {'];
