@@ -154,7 +154,8 @@
       "repo": "dujeongil-galaxy/tunnel-fire-escape-sim",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-06T06:02:26Z"
+      "firstCommitUtc": "2026-12-06T06:02:26Z",
+      "noFriendLinks": true
     },
     "12321-complaint-guide": {
       "name": "12321 投诉骚扰电话指南",

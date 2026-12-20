@@ -295,7 +295,11 @@ async function pool(items, worker, limit) {
 
 async function main() {
   const model = loadModel(ROOT);
-  let targets = Object.keys(model.sites).filter((s) => s !== model.rootRepo);
+  // noFriendLinks: true 的站点由站长指令整体退出友链（2026-12-21 tunnel-fire-escape-sim），
+  // 既不注入 #friend-links / FLN-CARDS 区块，也不在缺块时自动播种。
+  let targets = Object.keys(model.sites).filter(
+    (s) => s !== model.rootRepo && !(model.sites[s] && model.sites[s].noFriendLinks)
+  );
   if (ONLY) targets = targets.filter((s) => ONLY.includes(s));
   const sites = await pool(targets, (slug) => syncRepo(model, slug), CONCURRENCY);
   sites.sort((a, b) => (a.slug < b.slug ? -1 : 1));
