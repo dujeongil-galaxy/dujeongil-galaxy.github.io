@@ -36,7 +36,8 @@
         "visa-mastercard-balance-ledger",
         "android-daily-checkin-reminder",
         "computer-network-beginner-guide",
-        "windows-install-principle"
+        "windows-install-principle",
+        "hosts-file-explained"
       ]
     },
     {
@@ -137,6 +138,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T06:16:34Z"
+    },
+    "hosts-file-explained": {
+      "name": "hosts 文件科普",
+      "desc": "—— 位置、记录格式、解析顺序、常见玩法与安全边界",
+      "url": "https://dujeongil-galaxy.github.io/hosts-file-explained/",
+      "repo": "dujeongil-galaxy/hosts-file-explained",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-21T06:53:37Z"
     },
     "tunnel-fire-escape": {
       "name": "隧道火灾怎么逃生",
