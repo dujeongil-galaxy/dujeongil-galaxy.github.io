@@ -310,7 +310,8 @@
       "repo": "dujeongil-galaxy/dating-data-factcheck",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-10-31T06:17:33Z"
+      "firstCommitUtc": "2026-10-31T06:17:33Z",
+      "noAutoSync": true
     },
     "why-i-like-korea": {
       "name": "哈韩的一个理由",
