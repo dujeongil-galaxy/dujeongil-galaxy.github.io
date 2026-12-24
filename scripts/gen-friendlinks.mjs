@@ -94,7 +94,8 @@ export function renderBlock(model, { selfSlug = null, i18n = false } = {}) {
     i18nKey: c.i18nKey || '',
     items: sortByFirstCommit(model, c.items.filter((s) => s !== selfSlug)),
   }));
-  if (!isRoot) {
+  const noHomeCard = !!(selfSlug && model.sites[selfSlug] && model.sites[selfSlug].noHomeCard);
+  if (!isRoot && !noHomeCard) {
     groups.push({
       id: model.homeGroup.id,
       name: model.homeGroup.name,
@@ -196,7 +197,7 @@ export function renderReadmeBlock(model, { selfSlug = null } = {}) {
     lines.push('');
     for (const slug of items) lines.push(`- [${model.sites[slug].name}](${model.sites[slug].url})`);
   }
-  if (selfSlug && selfSlug !== model.rootRepo) {
+  if (selfSlug && selfSlug !== model.rootRepo && !(model.sites[selfSlug] && model.sites[selfSlug].noHomeCard)) {
     const hc = model.homeGroup.card;
     lines.push('');
     lines.push(`### ${model.homeGroup.name}`);
@@ -284,7 +285,8 @@ export function renderFooterArrays(model, { selfSlug = null, keepLinks = [], ord
   }
   // 站点入口（homeGroup）：与 HTML 版区块口径一致，动态页脚同样补这一组，
   // 卡片指向根站首页，组内固定一张。
-  const home = model.homeGroup;
+  // 例外：noHomeCard: true 的站点不吃这一组（shuangxiugou §36f：站长 2026-11-29 指令「根域名仓库不放友链」）。
+  const home = selfSlug && model.sites[selfSlug] && model.sites[selfSlug].noHomeCard ? null : model.homeGroup;
   const groups = model.categories.slice();
   if (home) {
     groups.push({ id: home.id, name: home.name, items: [] });

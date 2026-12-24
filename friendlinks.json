@@ -300,7 +300,8 @@
       "repo": "dujeongil-galaxy/shuangxiugou",
       "hasPages": true,
       "adapter": "js-footer",
-      "firstCommitUtc": "2026-10-14T10:47:23Z"
+      "firstCommitUtc": "2026-10-14T10:47:23Z",
+      "noHomeCard": true
     },
     "dating-data-factcheck": {
       "name": "婚恋数据溯源核查",
