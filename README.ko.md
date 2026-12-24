@@ -6,6 +6,8 @@
 
 # dujeongil-galaxy.github.io(루트 저장소)
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 GitHub Pages 사용자 메인 저장소. 역할:
 
 1. **도메인 루트 경로의 404 제거**: 이전에는 `https://dujeongil-galaxy.github.io/` 전체가 404였고, AdSense 심사와 크롤러의 루트 도메인 평가가 손상되었습니다.

@@ -6,6 +6,8 @@
 
 # dujeongil-galaxy.github.io（ルートリポジトリ）
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 GitHub Pages のユーザーメインリポジトリ。役割：
 
 1. **ドメインのルートパスの 404 を解消**：以前は `https://dujeongil-galaxy.github.io/` 全体が 404 で、AdSense の審査とクローラーのルートドメインに対する印象点が損なわれていた。

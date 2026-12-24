@@ -6,6 +6,8 @@
 
 # dujeongil-galaxy.github.io (Root Repository)
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 GitHub Pages user root repository. Purpose:
 
 1. **Eliminate the 404 at the domain root path**: previously `https://dujeongil-galaxy.github.io/` was entirely 404, damaging the impression score of the root domain for AdSense review and crawlers.

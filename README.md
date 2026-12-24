@@ -6,6 +6,8 @@
 
 # dujeongil-galaxy.github.io（根仓库）
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 GitHub Pages 用户主仓库。作用：
 
 1. **消除域名根路径 404**：此前 `https://dujeongil-galaxy.github.io/` 整个 404，AdSense 审核与爬虫对根域的印象分受损。
