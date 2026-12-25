@@ -1,3 +1,10 @@
+## 2026-12-25 · 6919756 · 友链分发 i18nProfiles 扩展：内联字典 + crab-pain 同类遗留修复
+
+- 全仓排查发现 crab-pain 四语页友链区块曾被 8cfee1b 同步剥掉 7 处 data-i18n（与 why-i-like-korea 同类历史遗留），而真源 i18nProfiles 只登记了 why-i-like-korea。
+- friendlinks.json 新增 crab-pain profile：dict 用 inline:I18N（字典内联在各页 const I18N = {...}），登记 fl_head / fl_src / fl_nav_label / 4 个分类名键位，catNotePrefix 与 homeCatNoI18n 关闭无字典键的多余属性。
+- gen-friendlinks.mjs：htmlDict 兼容扁平字典；srcAria 缺席时不输出 aria-label；catNotePrefix 为空时不输出分类计数属性；homeCatNoI18n 关闭站点入口分类标题的 span/属性。
+- sync-friendlinks.mjs：新增 extractInlineObject()，loadSiteDict() 支持 inline:<变量名> 从 HTML 内联对象按括号配对提取。
+- 逐字回归：crab-pain 四页、why-i-like-korea 四页与根站全部判 unchanged（零回归），两站与根站全套校验全绿。
 ## 2026-12-25 · ad8d758 · 友链分发保留四语 i18n 键位与译文
 
 - 修 `scripts/gen-friendlinks.mjs` 的 `detectI18n()`：旧正则把 `</section>` 限制在 `<section id="friend-links">` 之后 600 字内，而友链区块长达数 KB，导致四语页恒被误判为无 i18n、同步时剥光 76 处 `data-i18n` / `data-i18n-aria-label`（见 why-i-like-korea PITFALLS §176）。
