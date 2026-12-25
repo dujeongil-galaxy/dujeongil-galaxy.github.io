@@ -1,3 +1,10 @@
+## 2026-12-25 · a61dee9 · 友链分发保留四语 i18n 键位与译文
+
+- 修 `scripts/gen-friendlinks.mjs` 的 `detectI18n()`：旧正则把 `</section>` 限制在 `<section id="friend-links">` 之后 600 字内，而友链区块长达数 KB，导致四语页恒被误判为无 i18n、同步时剥光 76 处 `data-i18n` / `data-i18n-aria-label`（见 why-i-like-korea PITFALLS §176）。
+- `friendlinks.json` 新增 `i18nProfiles`：登记四语站点的字典路径、各语言页面映射与全部标题/分类/卡片 `data-i18n` 键位；`renderBlock()` 按目标语言从站点字典取译文并输出精确键位，未配置站点回退为原有无 i18n 行为。
+- `scripts/sync-friendlinks.mjs` 加载站点字典并把 `profile / dict / lang` 透传给 `patchHtml()` / `seedHtml()`；同步四语页不再产生伪变更，后续真源更新也能直接分发到四语静态页。
+- 本地逐字回归：修复后渲染的 `index.html / en / ja / ko` 与同步前 `cea5ff8^` 四页区块逐字一致，`patchHtml` 全部判 `unchanged`；根站区块与真源一致，`verify-friendlinks.mjs` / `verify-readme-i18n.mjs` / `verify.cjs` 全绿。
+
 ## 2026-12-20 · 友链自动收录新站 + 运行时自动同步
 
 - 新增 `scripts/discover-friendlinks.mjs`：扫描 owner 名下「public + 有 Pages + 未登记 + 首页可访问」的仓库，自动补进 `friendlinks.json`（名称与简介取站点自身 `title` / `description`，首提交取 GitHub commit author date，归入 `autoDiscover.category`）。限流、网络、接口变更一律只告警退出，不阻断分发。
