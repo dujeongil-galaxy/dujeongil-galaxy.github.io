@@ -349,10 +349,12 @@ async function main() {
   const model = loadModel(ROOT);
   // noFriendLinks: true 的站点由站长指令整体退出友链（2026-12-21 tunnel-fire-escape-sim），
   // 既不注入 #friend-links / FLN-CARDS 区块，也不在缺块时自动播种。
-  // noAutoSync: true 的站点暂停自动分发（2026-12-24 dating-data-factcheck）：
-  // 它的 en/ja/ko 页面是 scripts/i18n_build.py 按 i18n-data.tsv 烘焙出来的生成物，
-  // 机器人直接写入未本地化区块会让「构建产物必须与中文源页同步」CI 判红；
-  // 需更新友链时手工跑 i18n_build.py 重建后再提交，重建稳定前不自动分发。
+  // noAutoSync: true 的站点暂停自动分发（2026-12-24 dating-data-factcheck 起，
+  // 2026-12-25 扩展至 etc-fee-comparison / chengdu-metro-16-years /
+  // internet-addiction-camps / jp-attacks）：这些站点的 en/ja/ko 页面是
+  // scripts/i18n_build.py 或 build-i18n.mjs 按字典烘焙出来的生成物，
+  // 机器人直接写入未本地化区块会剥掉四语译文、让「构建产物必须与中文源页同步」CI 判红；
+  // 需更新友链时先补字典、再手工重建四语生成页后提交，重建稳定前不自动分发。
   let targets = Object.keys(model.sites).filter(
     (s) => s !== model.rootRepo && !(model.sites[s] && (model.sites[s].noFriendLinks || model.sites[s].noAutoSync))
   );

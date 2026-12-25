@@ -294,7 +294,8 @@
       "repo": "dujeongil-galaxy/jp-attacks",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-04T16:39:43Z"
+      "firstCommitUtc": "2026-12-04T16:39:43Z",
+      "noAutoSync": true
     },
     "internet-addiction-camps": {
       "name": "戒网瘾学校之后",
@@ -303,7 +304,8 @@
       "repo": "dujeongil-galaxy/internet-addiction-camps",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-05T12:39:08Z"
+      "firstCommitUtc": "2026-12-05T12:39:08Z",
+      "noAutoSync": true
     },
     "teacher-student-conflict-cases": {
       "name": "师生冲突对比",
@@ -357,7 +359,8 @@
       "repo": "dujeongil-galaxy/etc-fee-comparison",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-10-05T05:31:57Z"
+      "firstCommitUtc": "2026-10-05T05:31:57Z",
+      "noAutoSync": true
     },
     "shuangxiugou": {
       "name": "双休购 ShuangxiuGo",
@@ -395,7 +398,8 @@
       "repo": "dujeongil-galaxy/chengdu-metro-16-years",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-11-28T14:45:13Z"
+      "firstCommitUtc": "2026-11-28T14:45:13Z",
+      "noAutoSync": true
     },
     "doctor-and-the-accused": {
       "name": "医生该救谁",
