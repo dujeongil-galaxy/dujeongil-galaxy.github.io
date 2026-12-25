@@ -1,3 +1,10 @@
+## 2026-12-25 · 7433a22 · 多语生成物站点暂停自动分发，防止同步剥译文
+
+- 全仓排查同步剥 i18n：发现 `etc-fee-comparison` 被根站机器人 `1d1a52d` 把 en/ja/ko 友链区块整套剥成中文（本站 `verify_i18n.py` 判红 `VERIFY FAIL (428)`），已按 `i18n-data.tsv` 重建三语页修复（`etc-fee-comparison` `e39d34c`）。
+- `friendlinks.json` 对 `etc-fee-comparison`、`chengdu-metro-16-years`、`internet-addiction-camps`、`jp-attacks` 加 `noAutoSync: true`，与 `dating-data-factcheck` 同口径：四语页属字典烘焙生成物，机器人直写未本地化区块会剥译文并让 CI 判红，需更新时先补字典再手工重建。
+- `scripts/sync-friendlinks.mjs` 注释同步更新；其余四语站核查结果：`why-i-like-korea` / `crab-pain` 已纳入 `i18nProfiles`，其余生成物站当前四语完好且各自校验全绿。
+- 根站 `gen-friendlinks.mjs` / `verify.cjs` 全绿。
+
 ## 2026-12-25 · 6919756 · 友链分发 i18nProfiles 扩展：内联字典 + crab-pain 同类遗留修复
 
 - 全仓排查发现 crab-pain 四语页友链区块曾被 8cfee1b 同步剥掉 7 处 data-i18n（与 why-i-like-korea 同类历史遗留），而真源 i18nProfiles 只登记了 why-i-like-korea。
