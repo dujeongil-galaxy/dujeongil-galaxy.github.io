@@ -1,4 +1,4 @@
-## 2026-12-25 · a61dee9 · 友链分发保留四语 i18n 键位与译文
+## 2026-12-25 · ad8d758 · 友链分发保留四语 i18n 键位与译文
 
 - 修 `scripts/gen-friendlinks.mjs` 的 `detectI18n()`：旧正则把 `</section>` 限制在 `<section id="friend-links">` 之后 600 字内，而友链区块长达数 KB，导致四语页恒被误判为无 i18n、同步时剥光 76 处 `data-i18n` / `data-i18n-aria-label`（见 why-i-like-korea PITFALLS §176）。
 - `friendlinks.json` 新增 `i18nProfiles`：登记四语站点的字典路径、各语言页面映射与全部标题/分类/卡片 `data-i18n` 键位；`renderBlock()` 按目标语言从站点字典取译文并输出精确键位，未配置站点回退为原有无 i18n 行为。
