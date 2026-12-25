@@ -73,6 +73,22 @@
         "chengdu-metro-16-years": { "name": "friendLinks.metro.name", "desc": "friendLinks.metro.desc" },
         "vocational-student-rights": { "name": "friendLinks.vocational.name", "desc": "friendLinks.vocational.desc" }
       }
+    },
+    "crab-pain": {
+      "_comment": "字典内联在四语页面 const I18N = {...}；仅标题/源码按钮/导航标签/4 个分类名有 data-i18n 键位，卡片与站点入口保持真源中文。",
+      "dict": "inline:I18N",
+      "dictFile": "index.html",
+      "heading": "fl_head",
+      "srcLabel": "fl_src",
+      "navLabel": "fl_nav_label",
+      "catNotePrefix": "",
+      "homeCatNoI18n": true,
+      "langs": {
+        "index.html": "zh",
+        "en/index.html": "en",
+        "ja/index.html": "ja",
+        "ko/index.html": "ko"
+      }
     }
   },
   "categories": [

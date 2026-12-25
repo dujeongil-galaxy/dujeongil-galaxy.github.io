@@ -113,11 +113,43 @@ function seedHtml(model, html, opts) {
   return before + sep + renderFullBlock(model, opts) + '\n' + html.slice(idx);
 }
 
-/* 读取四语站点的 i18n 字典（如 assets/i18n.js），仅当真源配置了 i18nProfiles 时加载。
- * 失败时返回 null：渲染会退化为无 i18n 属性，绝不因单站字典缺失阻断全量同步。 */
+/* 从 HTML 内联字典（如 crab-pain 的 const I18N = {...}）中按括号配对截取对象字面量 */
+function extractInlineObject(html, varName) {
+  const re = new RegExp(`(?:const|let|var)\\s+${varName}\\s*=\\s*\\{`);
+  const m = re.exec(html);
+  if (!m) return null;
+  const start = m.index + m[0].length - 1;
+  let depth = 0, quote = null, escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const c = html[i];
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (c === '\\') { escaped = true; continue; }
+      if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') { quote = c; continue; }
+    if (c === '{') depth++;
+    else if (c === '}') {
+      depth--;
+      if (depth === 0) return html.slice(start, i + 1);
+    }
+  }
+  return null;
+}
+
+/* 读取四语站点的 i18n 字典：独立 JS（assets/i18n.js）或 HTML 内联对象（inline:I18N），
+ * 仅当真源配置了 i18nProfiles 时加载。失败时返回 null：渲染退化为无 i18n 属性，
+ * 绝不因单站字典缺失阻断全量同步。 */
 async function loadSiteDict(repo, branch, profile) {
   if (!profile || !profile.dict) return null;
   try {
+    const inline = /^inline:([A-Za-z_$][\w$]*)$/.exec(profile.dict);
+    if (inline) {
+      const html = await readFileRaw(repo, profile.dictFile || 'index.html', branch);
+      const literal = extractInlineObject(html, inline[1]);
+      return literal ? vm.runInNewContext('(' + literal + ')', {}) : null;
+    }
     const js = await readFileRaw(repo, profile.dict, branch);
     const sandbox = { window: {} };
     vm.runInNewContext(js, sandbox);

@@ -82,7 +82,8 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
   const srcHref = `https://github.com/${model.owner}/${srcRepo}`;
   const p = i18n && profile ? profile : null;
   const pack = p && dict ? dict[lang] || dict : null;
-  const htmlDict = pack ? pack.html || {} : {};
+  /* 兼容两种字典结构：{ html:{...}, attr:{...} }（why-i-like-korea）与扁平 { key: value }（crab-pain 内联 I18N） */
+  const htmlDict = pack ? pack.html || pack : {};
   const attrDict = pack ? pack.attr || {} : {};
   const A = (k) => (i18n ? ` data-i18n="${k}"` : '');
   const PA = (k) => (p && k ? ` data-i18n="${k}"` : '');
@@ -95,7 +96,7 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
   lines.push(`  <h3 class="fl-head"${p ? PA(p.heading) : A('fl_head')}>${p ? txt(p.heading, '友情链接') : esc('友情链接')}</h3>`);
   lines.push(
     '  <a class="src-btn" href="' + srcHref + '" target="_blank" rel="noopener" data-src-btn="1"'
-    + (p ? ` aria-label="${attr(p.srcAria, '在 GitHub 查看本站源码（新窗口打开）')}"${p.srcAria ? ` data-i18n-aria-label="${p.srcAria}"` : ''}` : '')
+    + (p && p.srcAria ? ` aria-label="${attr(p.srcAria, '在 GitHub 查看本站源码（新窗口打开）')}" data-i18n-aria-label="${p.srcAria}"` : '')
     + `${p ? PA(p.srcLabel) : A('fl_src')}>${p ? txt(p.srcLabel, '查看源码 ↗') : esc('查看源码 ↗')}</a>`
   );
   lines.push('  <div class="fl-layout">');
@@ -123,7 +124,10 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
   for (const g of groups) {
     const n = g.homeCard ? 1 : g.items.length;
     const key = g.i18nKey || `fl_cat_${g.id.replace('fl-cat-', '')}`;
-    const i18nAttr = p ? PA(key) : (g.homeCard ? '' : A(key));
+    /* 站点入口分类标题：profile 可用 homeCatNoI18n 关闭（crab-pain 字典无 fl_cat_home 键） */
+    const i18nAttr = p
+      ? ((g.homeCard && p.homeCatNoI18n) ? '' : PA(key))
+      : (g.homeCard ? '' : A(key));
     lines.push(`    <a href="#${g.id}"><span${i18nAttr}>${p ? txt(key, g.name) : esc(g.name)}</span> <em>${n}</em></a>`);
   }
   lines.push('  </nav>');
@@ -132,10 +136,12 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
 
   for (const g of groups) {
     const catKey = g.i18nKey || `fl_cat_${g.id.replace('fl-cat-', '')}`;
-    const catText = p ? `<span${PA(catKey)}>${txt(catKey, g.name)}</span>` : esc(g.name);
+    const catText = p
+      ? (g.homeCard && p.homeCatNoI18n ? esc(g.name) : `<span${PA(catKey)}>${txt(catKey, g.name)}</span>`)
+      : esc(g.name);
     if (g.homeCard) {
       const hc = model.homeGroup.card;
-      const nk = p ? `${p.catNotePrefix || 'fl_cat_note_'}1` : '';
+      const nk = p && p.catNotePrefix ? `${p.catNotePrefix}1` : '';
       const nf = '1 个站点';
       const hn = p ? p.homeName : '';
       const hd = p ? p.homeDesc : '';
@@ -147,7 +153,7 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
       );
       continue;
     }
-    const noteKey = p ? `${p.catNotePrefix || 'fl_cat_note_'}${g.items.length}` : '';
+    const noteKey = p && p.catNotePrefix ? `${p.catNotePrefix}${g.items.length}` : '';
     const noteFallback = `${g.items.length} 个站点 · 按建站时间从旧到新`;
     lines.push(
       `<h4 class="fl-cat" id="${g.id}">${catText} <em${PA(noteKey)}>`
