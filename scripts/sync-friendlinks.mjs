@@ -22,8 +22,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { loadModel, patchHtml, detectI18n, patchReadme, patchFooterJs, renderFullBlock } from './gen-friendlinks.mjs';
+import { loadModel, patchHtml, detectI18n, detectI18nLang, patchReadme, patchFooterJs, renderFullBlock } from './gen-friendlinks.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -112,6 +113,21 @@ function seedHtml(model, html, opts) {
   return before + sep + renderFullBlock(model, opts) + '\n' + html.slice(idx);
 }
 
+/* 读取四语站点的 i18n 字典（如 assets/i18n.js），仅当真源配置了 i18nProfiles 时加载。
+ * 失败时返回 null：渲染会退化为无 i18n 属性，绝不因单站字典缺失阻断全量同步。 */
+async function loadSiteDict(repo, branch, profile) {
+  if (!profile || !profile.dict) return null;
+  try {
+    const js = await readFileRaw(repo, profile.dict, branch);
+    const sandbox = { window: {} };
+    vm.runInNewContext(js, sandbox);
+    const key = (profile.global || 'window.SITE_I18N').replace(/^window\./, '');
+    return sandbox.window[key] || null;
+  } catch {
+    return null;
+  }
+}
+
 /* 处理单个仓库：返回 {slug,status,commit,files:[],note} */
 async function syncRepo(model, slug) {
   const site = model.sites[slug];
@@ -143,6 +159,8 @@ async function syncRepo(model, slug) {
     return result;
   }
 
+  const profile = (model.i18nProfiles || {})[slug] || null;
+  const dict = profile ? await loadSiteDict(repo, branch, profile) : null;
   const writes = [];
   for (const filePath of candidates) {
     if (writes.length >= MAX_FILES_PER_REPO) break;
@@ -152,16 +170,18 @@ async function syncRepo(model, slug) {
     } catch (e) {
       continue;
     }
+    const i18n = detectI18n(html);
+    const lang = detectI18nLang(profile, filePath);
+    const opts = { selfSlug: slug, i18n, profile, dict, lang };
     if (html.indexOf('<section id="friend-links">') === -1 && html.indexOf('<!-- FLN-CARDS:START -->') === -1) {
       // 播种：站点首页还没有任何友链区（多为刚上线的仓库），在 </body> 前插入完整块，
       // 让新站无需人工改造即可拿到根站友链；只动首页，且只在完全没有友链区时执行。
       if (!SEED || !isSeedTarget(filePath)) continue;
-      const seeded = seedHtml(model, html, { selfSlug: slug, i18n: detectI18n(html) });
+      const seeded = seedHtml(model, html, opts);
       if (seeded) writes.push({ path: filePath, content: seeded });
       continue;
     }
-    const i18n = detectI18n(html);
-    const patched = patchHtml(model, html, { selfSlug: slug, i18n });
+    const patched = patchHtml(model, html, opts);
     if (patched.action === 'synced') {
       writes.push({ path: filePath, content: patched.html });
     }

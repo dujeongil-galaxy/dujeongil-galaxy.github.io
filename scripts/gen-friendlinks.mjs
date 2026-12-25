@@ -73,25 +73,40 @@ function sortByFirstCommit(model, slugs) {
 /* 渲染单个站点的友链区块。
  * selfSlug: 当前站点仓库名；根站传 null（用 model.rootRepo 判断）。
  * i18n: 是否输出 data-i18n 属性（按目标页面原有风格决定，不强制改变既有站点的多语支持）。
+ * profile/dict/lang: 四语站点由 friendlinks.json 的 i18nProfiles + 目标站字典渲染对应语言文案
+ *                    与精确 i18n 键位，保证根站分发后四语静态页与 i18n 属性都完整（PITFALLS §176）。
  */
-export function renderBlock(model, { selfSlug = null, i18n = false } = {}) {
+export function renderBlock(model, { selfSlug = null, i18n = false, profile = null, dict = null, lang = 'zh' } = {}) {
   const isRoot = !selfSlug || selfSlug === model.rootRepo;
   const srcRepo = isRoot ? model.rootRepo : selfSlug;
   const srcHref = `https://github.com/${model.owner}/${srcRepo}`;
+  const p = i18n && profile ? profile : null;
+  const pack = p && dict ? dict[lang] || dict : null;
+  const htmlDict = pack ? pack.html || {} : {};
+  const attrDict = pack ? pack.attr || {} : {};
   const A = (k) => (i18n ? ` data-i18n="${k}"` : '');
+  const PA = (k) => (p && k ? ` data-i18n="${k}"` : '');
+  /* 中文文案以真源为准；en/ja/ko 由站点字典提供（build-i18n.mjs 同样直接写 trusted HTML 片段） */
+  const txt = (k, fallback) => (p && k && Object.prototype.hasOwnProperty.call(htmlDict, k) ? htmlDict[k] : esc(fallback));
+  const attr = (k, fallback) => (p && k && Object.prototype.hasOwnProperty.call(attrDict, k) ? attrDict[k] : esc(fallback));
   const lines = [];
 
   lines.push('<section id="friend-links">');
-  lines.push(`  <h3 class="fl-head"${A('fl_head')}>友情链接</h3>`);
-  lines.push(`  <a class="src-btn" href="${srcHref}" target="_blank" rel="noopener" data-src-btn="1"${A('fl_src')}>查看源码 ↗</a>`);
+  lines.push(`  <h3 class="fl-head"${p ? PA(p.heading) : A('fl_head')}>${p ? txt(p.heading, '友情链接') : esc('友情链接')}</h3>`);
+  lines.push(
+    '  <a class="src-btn" href="' + srcHref + '" target="_blank" rel="noopener" data-src-btn="1"'
+    + (p ? ` aria-label="${attr(p.srcAria, '在 GitHub 查看本站源码（新窗口打开）')}"${p.srcAria ? ` data-i18n-aria-label="${p.srcAria}"` : ''}` : '')
+    + `${p ? PA(p.srcLabel) : A('fl_src')}>${p ? txt(p.srcLabel, '查看源码 ↗') : esc('查看源码 ↗')}</a>`
+  );
   lines.push('  <div class="fl-layout">');
   lines.push('  <nav class="fl-nav">');
-  lines.push(`    <b${A('fl_nav_label')}>按主题分类</b>`);
+  lines.push(`    <b${p ? PA(p.navLabel) : A('fl_nav_label')}>${p ? txt(p.navLabel, '按主题分类') : esc('按主题分类')}</b>`);
 
   const groups = model.categories.map((c) => ({
     id: c.id,
     name: c.name,
     i18nKey: c.i18nKey || '',
+    homeCard: false,
     items: sortByFirstCommit(model, c.items.filter((s) => s !== selfSlug)),
   }));
   const noHomeCard = !!(selfSlug && model.sites[selfSlug] && model.sites[selfSlug].noHomeCard);
@@ -99,7 +114,7 @@ export function renderBlock(model, { selfSlug = null, i18n = false } = {}) {
     groups.push({
       id: model.homeGroup.id,
       name: model.homeGroup.name,
-      i18nKey: '',
+      i18nKey: model.homeGroup.i18nKey || '',
       homeCard: true,
       items: [],
     });
@@ -107,26 +122,47 @@ export function renderBlock(model, { selfSlug = null, i18n = false } = {}) {
 
   for (const g of groups) {
     const n = g.homeCard ? 1 : g.items.length;
-    const i18nAttr = g.homeCard ? '' : A(g.i18nKey || `fl_cat_${g.id.replace('fl-cat-', '')}`);
-    lines.push(`    <a href="#${g.id}"><span${i18nAttr}>${esc(g.name)}</span> <em>${n}</em></a>`);
+    const key = g.i18nKey || `fl_cat_${g.id.replace('fl-cat-', '')}`;
+    const i18nAttr = p ? PA(key) : (g.homeCard ? '' : A(key));
+    lines.push(`    <a href="#${g.id}"><span${i18nAttr}>${p ? txt(key, g.name) : esc(g.name)}</span> <em>${n}</em></a>`);
   }
   lines.push('  </nav>');
   lines.push('');
   lines.push('  <div class="fl-grid">');
 
   for (const g of groups) {
+    const catKey = g.i18nKey || `fl_cat_${g.id.replace('fl-cat-', '')}`;
+    const catText = p ? `<span${PA(catKey)}>${txt(catKey, g.name)}</span>` : esc(g.name);
     if (g.homeCard) {
-      lines.push(`<h4 class="fl-cat" id="${g.id}">${esc(g.name)} <em>1 个站点</em></h4>`);
+      const hc = model.homeGroup.card;
+      const nk = p ? `${p.catNotePrefix || 'fl_cat_note_'}1` : '';
+      const nf = '1 个站点';
+      const hn = p ? p.homeName : '';
+      const hd = p ? p.homeDesc : '';
+      lines.push(`<h4 class="fl-cat" id="${g.id}">${catText} <em${PA(nk)}>${p ? txt(nk, nf) : esc(nf)}</em></h4>`);
       lines.push(
-        `<a class="fl-card" href="${model.rootPagesUrl}" target="_blank" rel="noopener"><b>${esc(model.homeGroup.card.name)}</b><span>${esc(model.homeGroup.card.desc)}</span></a>`
+        `<a class="fl-card" href="${model.rootPagesUrl}" target="_blank" rel="noopener">`
+        + `<b${PA(hn)}>${p ? txt(hn, hc.name) : esc(hc.name)}</b>`
+        + `<span${PA(hd)}>${p ? txt(hd, hc.desc) : esc(hc.desc)}</span></a>`
       );
       continue;
     }
-    lines.push(`<h4 class="fl-cat" id="${g.id}">${esc(g.name)} <em>${g.items.length} 个站点 · 按建站时间从旧到新</em></h4>`);
+    const noteKey = p ? `${p.catNotePrefix || 'fl_cat_note_'}${g.items.length}` : '';
+    const noteFallback = `${g.items.length} 个站点 · 按建站时间从旧到新`;
+    lines.push(
+      `<h4 class="fl-cat" id="${g.id}">${catText} <em${PA(noteKey)}>`
+      + `${p ? txt(noteKey, noteFallback) : esc(noteFallback)}</em></h4>`
+    );
     for (const slug of g.items) {
       const s = model.sites[slug];
-      const span = s.desc ? `<span>${esc(s.desc)}</span>` : '';
-      lines.push(`<a class="fl-card" href="${s.url}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${span}</a>`);
+      const sk = p && (p.sites || {})[slug] || {};
+      const span = s.desc
+        ? `<span${PA(sk.desc)}>${p ? txt(sk.desc, s.desc) : esc(s.desc)}</span>`
+        : '';
+      lines.push(
+        `<a class="fl-card" href="${s.url}" target="_blank" rel="noopener">`
+        + `<b${PA(sk.name)}>${p ? txt(sk.name, s.name) : esc(s.name)}</b>${span}</a>`
+      );
     }
   }
 
@@ -146,9 +182,10 @@ export function renderFullBlock(model, opts = {}) {
  * ③ 只有 <section id="friend-links">。替换后统一带标记，后续同步只走标记分支。
  * 返回 { html, action, count }。
  */
-export function patchHtml(model, html, { selfSlug, i18n }) {
-  const full = renderFullBlock(model, { selfSlug, i18n });
-  const sec = renderBlock(model, { selfSlug, i18n });
+export function patchHtml(model, html, opts) {
+  const { selfSlug, i18n } = opts;
+  const full = renderFullBlock(model, opts);
+  const sec = renderBlock(model, opts);
   let count = 0;
   // ① 成对标记块：开头连续的重复 START 一并吃掉（历史批量替换曾叠加出双标记）
   let next = html.replace(/(?:<!-- FLN-CARDS:START -->[ \t]*\n?)+[\s\S]*?<!-- FLN-CARDS:END -->/g, () => {
@@ -179,8 +216,18 @@ export function patchHtml(model, html, { selfSlug, i18n }) {
 }
 
 export function detectI18n(html) {
-  const m = /<section id="friend-links">[\s\S]{0,600}?<\/section>/.exec(html);
-  return !!m && /data-i18n=/.test(m[0]);
+  /* 必须在整个 section 内查找：友链区块长达数 KB，旧版 600 字上限永远匹配不到
+     闭合 </section>，导致四语页被误判为「无需 i18n」而剥掉全部 data-i18n 属性。 */
+  const m = /<section id="friend-links">[\s\S]*?<\/section>/.exec(html);
+  return !!m && /data-i18n(?:-aria-label)?=/.test(m[0]);
+}
+
+/* 按目标页面路径取语言（优先使用 i18nProfiles.langs 精确映射） */
+export function detectI18nLang(profile, filePath) {
+  const key = String(filePath).replace(/\\/g, '/');
+  if (profile && profile.langs && profile.langs[key]) return profile.langs[key];
+  const m = /^([a-z]{2})\/index\.html?$/i.exec(key);
+  return m ? m[1].toLowerCase() : 'zh';
 }
 
 /* ===== README 友链段（无 Pages 仓库 / 四语 README） ===== */

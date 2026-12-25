@@ -25,6 +25,56 @@
     "prBranch": "chore/friendlinks-sync",
     "commitMessage": "chore(friendlinks): 友链区块同步根站真源（4 组分类 + 站点入口）"
   },
+  "i18nProfiles": {
+    "_comment": "四语站点的友链 data-i18n 键位映射。根站分发时按此渲染对应语言的文案与 i18n 属性，避免同步把多语属性剥掉（PITFALLS §176）。新增站点若暂未配置，则回退为无 i18n 属性的普通卡片。",
+    "why-i-like-korea": {
+      "dict": "assets/i18n.js",
+      "global": "window.SITE_I18N",
+      "heading": "friendLinks.heading",
+      "srcLabel": "srcBtn.label",
+      "srcAria": "srcBtn.aria",
+      "navLabel": "fl_nav_label",
+      "catNotePrefix": "fl_cat_note_",
+      "homeName": "friendLinks.home.name",
+      "homeDesc": "friendLinks.home.desc",
+      "langs": {
+        "index.html": "zh",
+        "en/index.html": "en",
+        "ja/index.html": "ja",
+        "ko/index.html": "ko"
+      },
+      "sites": {
+        "investment-formulas": { "name": "friendLinks.formulas.name" },
+        "git-github-tutorial": { "name": "friendLinks.git.name", "desc": "friendLinks.git.desc" },
+        "visa-mastercard-balance-ledger": { "name": "friendLinks.visa.name", "desc": "friendLinks.visa.desc" },
+        "android-daily-checkin-reminder": { "name": "friendLinks.android.name", "desc": "friendLinks.android.desc" },
+        "computer-network-beginner-guide": { "name": "friendLinks.network.name", "desc": "friendLinks.network.desc" },
+        "windows-install-principle": { "name": "friendLinks.wininstall.name", "desc": "friendLinks.wininstall.desc" },
+        "hosts-file-explained": { "name": "friendLinks.hosts.name", "desc": "friendLinks.hosts.desc" },
+        "tunnel-fire-escape": { "name": "friendLinks.tunnel.name", "desc": "friendLinks.tunnel.desc" },
+        "tunnel-fire-escape-sim": { "name": "friendLinks.sim.name", "desc": "friendLinks.sim.desc" },
+        "12321-complaint-guide": { "name": "friendLinks.12321.name", "desc": "friendLinks.12321.desc" },
+        "nanjing-223-highrise-fire": { "name": "friendLinks.nanjing.name", "desc": "friendLinks.nanjing.desc" },
+        "baoli-nianjian-weiquan": { "name": "friendLinks.baoli.name", "desc": "friendLinks.baoli.desc" },
+        "phone-stolen-emergency-guide": { "name": "friendLinks.phonelost.name", "desc": "friendLinks.phonelost.desc" },
+        "putian-hospital-list": { "name": "friendLinks.putian.name", "desc": "friendLinks.putian.desc" },
+        "crab-pain": { "name": "friendLinks.crab.name", "desc": "friendLinks.crab.desc" },
+        "jp-attacks": { "name": "friendLinks.incidents.name", "desc": "friendLinks.incidents.desc" },
+        "internet-addiction-camps": { "name": "friendLinks.camps.name", "desc": "friendLinks.camps.desc" },
+        "teacher-student-conflict-cases": { "name": "friendLinks.teacher.name", "desc": "friendLinks.teacher.desc" },
+        "parenting-switch-refund-debate": { "name": "friendLinks.pswitch.name", "desc": "friendLinks.pswitch.desc" },
+        "daughter-brave-over-docile": { "name": "friendLinks.daughter.name", "desc": "friendLinks.daughter.desc" },
+        "jishou-defense-case": { "name": "friendLinks.jishou.name", "desc": "friendLinks.jishou.desc" },
+        "doctor-and-the-accused": { "name": "friendLinks.doctor.name", "desc": "friendLinks.doctor.desc" },
+        "docile-kid-loses-out": { "name": "friendLinks.docile.name", "desc": "friendLinks.docile.desc" },
+        "etc-fee-comparison": { "name": "friendLinks.etc.name", "desc": "friendLinks.etc.desc" },
+        "shuangxiugou": { "name": "friendLinks.sxg.name", "desc": "friendLinks.sxg.desc" },
+        "dating-data-factcheck": { "name": "friendLinks.dating.name", "desc": "friendLinks.dating.desc" },
+        "chengdu-metro-16-years": { "name": "friendLinks.metro.name", "desc": "friendLinks.metro.desc" },
+        "vocational-student-rights": { "name": "friendLinks.vocational.name", "desc": "friendLinks.vocational.desc" }
+      }
+    }
+  },
   "categories": [
     {
       "id": "fl-cat-tools",
