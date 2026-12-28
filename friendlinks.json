@@ -216,7 +216,8 @@
         "daughter-brave-over-docile",
         "jishou-defense-case",
         "docile-kid-loses-out",
-        "doctor-and-the-accused"
+        "doctor-and-the-accused",
+        "theocracy-and-women"
       ]
     },
     {
@@ -511,6 +512,15 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-25T15:06:57Z"
+    },
+    "theocracy-and-women": {
+      "name": "宗教治国与女性地位",
+      "desc": "—— 宗教治国与女性地位：阿富汗塔利班治下女性被禁止中学以上教育、多数工作与自由出行，伊朗…",
+      "url": "https://dujeongil-galaxy.github.io/theocracy-and-women/",
+      "repo": "dujeongil-galaxy/theocracy-and-women",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-28T13:35:23Z"
     }
   }
 }
