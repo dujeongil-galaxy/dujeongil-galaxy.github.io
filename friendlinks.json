@@ -172,6 +172,218 @@
         "ja/index.html": "ja",
         "ko/index.html": "ko"
       }
+    },
+    "theocracy-and-women": {
+      "_comment": "9 语静态站：字典内联于真源（dict 为对象，键为语种，结构同 why-i-like-korea 的 html/attr）。子站 scripts/regen-friendlinks.mjs 据此渲染 assets/friendlinks/<lang>.html，再由 build-i18n.mjs 注入 9 页。站点名与站点描述属第三方专名，不做翻译（故不配置 sites）。",
+      "dict": {
+        "zh": {
+          "html": {
+            "fl_head": "友情链接",
+            "fl_src": "查看源码 ↗",
+            "fl_nav_label": "按主题分类",
+            "fl_cat_tools": "教程 · 工具 · 理财",
+            "fl_cat_safety": "安全 · 维权 · 应急",
+            "fl_cat_society": "社会事件 · 公共议题",
+            "fl_cat_data": "数据 · 观察 · 随笔",
+            "fl_cat_home": "站点入口",
+            "fl_home_name": "站点首页",
+            "fl_home_desc": "—— 同一账号下所有项目的入口",
+            "fl_cat_note_1": "1 个站点",
+            "fl_cat_note_6": "6 个站点 · 按建站时间从旧到新",
+            "fl_cat_note_7": "7 个站点 · 按建站时间从旧到新",
+            "fl_cat_note_10": "10 个站点 · 按建站时间从旧到新"
+          },
+          "attr": {
+            "fl_src_aria": "在 GitHub 查看本站源码（新窗口打开）"
+          }
+        },
+        "en": {
+          "html": {
+            "fl_head": "Friend links",
+            "fl_src": "View source ↗",
+            "fl_nav_label": "Browse by topic",
+            "fl_cat_tools": "Tutorials · Tools · Money",
+            "fl_cat_safety": "Safety · Rights · Emergency",
+            "fl_cat_society": "Social cases · Public issues",
+            "fl_cat_data": "Data · Observations · Essays",
+            "fl_cat_home": "Site index",
+            "fl_home_name": "Site home",
+            "fl_home_desc": "— the entry point for every project under the same account",
+            "fl_cat_note_1": "1 site",
+            "fl_cat_note_6": "6 sites · oldest to newest",
+            "fl_cat_note_7": "7 sites · oldest to newest",
+            "fl_cat_note_10": "10 sites · oldest to newest"
+          },
+          "attr": {
+            "fl_src_aria": "View this site's source on GitHub (opens in a new window)"
+          }
+        },
+        "fa": {
+          "html": {
+            "fl_head": "پیوندهای دوستان",
+            "fl_src": "دیدن کد منبع ↗",
+            "fl_nav_label": "دسته‌بندی بر پایه موضوع",
+            "fl_cat_tools": "آموزش · ابزار · امور مالی",
+            "fl_cat_safety": "امنیت · احقاق حق · وضعیت اضطراری",
+            "fl_cat_society": "رخدادهای اجتماعی · مسائل عمومی",
+            "fl_cat_data": "داده · مشاهده · یادداشت",
+            "fl_cat_home": "فهرست سایت‌ها",
+            "fl_home_name": "صفحه اصلی سایت",
+            "fl_home_desc": "— درگاه همه پروژه‌های همین حساب",
+            "fl_cat_note_1": "۱ سایت",
+            "fl_cat_note_6": "۶ سایت · از قدیمی‌ترین به جدیدترین",
+            "fl_cat_note_7": "۷ سایت · از قدیمی‌ترین به جدیدترین",
+            "fl_cat_note_10": "۱۰ سایت · از قدیمی‌ترین به جدیدترین"
+          },
+          "attr": {
+            "fl_src_aria": "کد منبع این سایت را در GitHub ببینید (در پنجره تازه باز می‌شود)"
+          }
+        },
+        "ps": {
+          "html": {
+            "fl_head": "دوستانه تړنې",
+            "fl_src": "سرچینه وګورئ ↗",
+            "fl_nav_label": "د موضوع له مخې ډلبندي",
+            "fl_cat_tools": "ښوونې · وسایل · مالي چارې",
+            "fl_cat_safety": "خوندیتوب · حق غوښتنه · بېړنی حالت",
+            "fl_cat_society": "ټولنیزې پېښې · عامه مسایل",
+            "fl_cat_data": "ډاټا · کتنې · لنډې لیکنې",
+            "fl_cat_home": "د وېبپاڼو لړلیک",
+            "fl_home_name": "کور پاڼه",
+            "fl_home_desc": "— د همدې حساب د ټولو پروژو دروازه",
+            "fl_cat_note_1": "۱ وېبپاڼه",
+            "fl_cat_note_6": "۶ وېبپاڼې · له زاړه تر نوي",
+            "fl_cat_note_7": "۷ وېبپاڼې · له زاړه تر نوي",
+            "fl_cat_note_10": "۱۰ وېبپاڼې · له زاړه تر نوي"
+          },
+          "attr": {
+            "fl_src_aria": "د دې وېبپاڼې سرچینه په GitHub کې وګورئ (په نوي کړکۍ کې پرانیستل کېږي)"
+          }
+        },
+        "prs": {
+          "html": {
+            "fl_head": "پیوندهای دوستان",
+            "fl_src": "دیدن کد منبع ↗",
+            "fl_nav_label": "دسته‌بندی بر اساس موضوع",
+            "fl_cat_tools": "آموزش · ابزار · امور مالی",
+            "fl_cat_safety": "امنیت · احقاق حق · حالت اضطراری",
+            "fl_cat_society": "رویدادهای اجتماعی · مسائل عمومی",
+            "fl_cat_data": "داده · مشاهده · یادداشت",
+            "fl_cat_home": "فهرست سایت‌ها",
+            "fl_home_name": "صفحه اصلی سایت",
+            "fl_home_desc": "— دروازه همه پروژه‌های همین حساب",
+            "fl_cat_note_1": "۱ سایت",
+            "fl_cat_note_6": "۶ سایت · از قدیمی به جدید",
+            "fl_cat_note_7": "۷ سایت · از قدیمی به جدید",
+            "fl_cat_note_10": "۱۰ سایت · از قدیمی به جدید"
+          },
+          "attr": {
+            "fl_src_aria": "کد منبع این سایت را در GitHub ببینید (در پنجره جدید باز می‌شود)"
+          }
+        },
+        "ja": {
+          "html": {
+            "fl_head": "友情リンク",
+            "fl_src": "ソースを見る ↗",
+            "fl_nav_label": "テーマ別に見る",
+            "fl_cat_tools": "チュートリアル · ツール · 資産運用",
+            "fl_cat_safety": "安全 · 権利保護 · 緊急時",
+            "fl_cat_society": "社会的事件 · 公共の論点",
+            "fl_cat_data": "データ · 観察 · 随筆",
+            "fl_cat_home": "サイト一覧",
+            "fl_home_name": "サイトのトップ",
+            "fl_home_desc": "— 同一アカウントのすべてのプロジェクトの入口",
+            "fl_cat_note_1": "1 件のサイト",
+            "fl_cat_note_6": "6 件のサイト · 開設の古い順",
+            "fl_cat_note_7": "7 件のサイト · 開設の古い順",
+            "fl_cat_note_10": "10 件のサイト · 開設の古い順"
+          },
+          "attr": {
+            "fl_src_aria": "このサイトのソースを GitHub で見る（新しいウィンドウで開く）"
+          }
+        },
+        "ko": {
+          "html": {
+            "fl_head": "친구 링크",
+            "fl_src": "소스 보기 ↗",
+            "fl_nav_label": "주제별로 보기",
+            "fl_cat_tools": "튜토리얼 · 도구 · 재테크",
+            "fl_cat_safety": "안전 · 권리 구제 · 비상 상황",
+            "fl_cat_society": "사회 사건 · 공공 쟁점",
+            "fl_cat_data": "데이터 · 관찰 · 단상",
+            "fl_cat_home": "사이트 목록",
+            "fl_home_name": "사이트 홈",
+            "fl_home_desc": "— 같은 계정 모든 프로젝트의 입구",
+            "fl_cat_note_1": "사이트 1개",
+            "fl_cat_note_6": "사이트 6개 · 개설이 오래된 순",
+            "fl_cat_note_7": "사이트 7개 · 개설이 오래된 순",
+            "fl_cat_note_10": "사이트 10개 · 개설이 오래된 순"
+          },
+          "attr": {
+            "fl_src_aria": "이 사이트의 소스를 GitHub에서 보기 (새 창에서 열림)"
+          }
+        },
+        "ru": {
+          "html": {
+            "fl_head": "Дружественные ссылки",
+            "fl_src": "Посмотреть исходный код ↗",
+            "fl_nav_label": "Обзор по темам",
+            "fl_cat_tools": "Учебники · Инструменты · Финансы",
+            "fl_cat_safety": "Безопасность · Защита прав · Экстренные случаи",
+            "fl_cat_society": "Социальные случаи · Общественные вопросы",
+            "fl_cat_data": "Данные · Наблюдения · Эссе",
+            "fl_cat_home": "Оглавление сайта",
+            "fl_home_name": "Главная страница",
+            "fl_home_desc": "— вход ко всем проектам этого аккаунта",
+            "fl_cat_note_1": "1 сайт",
+            "fl_cat_note_6": "6 сайтов · от старых к новым",
+            "fl_cat_note_7": "7 сайтов · от старых к новым",
+            "fl_cat_note_10": "10 сайтов · от старых к новым"
+          },
+          "attr": {
+            "fl_src_aria": "Посмотреть исходный код сайта на GitHub (откроется в новом окне)"
+          }
+        },
+        "fr": {
+          "html": {
+            "fl_head": "Liens amis",
+            "fl_src": "Voir le code source ↗",
+            "fl_nav_label": "Parcourir par thème",
+            "fl_cat_tools": "Tutoriels · Outils · Finances",
+            "fl_cat_safety": "Sécurité · Défense des droits · Urgence",
+            "fl_cat_society": "Affaires sociales · Enjeux publics",
+            "fl_cat_data": "Données · Observations · Essais",
+            "fl_cat_home": "Index des sites",
+            "fl_home_name": "Accueil du site",
+            "fl_home_desc": "— l'entrée de tous les projets du même compte",
+            "fl_cat_note_1": "1 site",
+            "fl_cat_note_6": "6 sites · du plus ancien au plus récent",
+            "fl_cat_note_7": "7 sites · du plus ancien au plus récent",
+            "fl_cat_note_10": "10 sites · du plus ancien au plus récent"
+          },
+          "attr": {
+            "fl_src_aria": "Voir le code source du site sur GitHub (s'ouvre dans une nouvelle fenêtre)"
+          }
+        }
+      },
+      "heading": "fl_head",
+      "srcLabel": "fl_src",
+      "srcAria": "fl_src_aria",
+      "navLabel": "fl_nav_label",
+      "catNotePrefix": "fl_cat_note_",
+      "homeName": "fl_home_name",
+      "homeDesc": "fl_home_desc",
+      "langs": {
+        "index.html": "zh",
+        "en/index.html": "en",
+        "fa/index.html": "fa",
+        "ps/index.html": "ps",
+        "prs/index.html": "prs",
+        "ja/index.html": "ja",
+        "ko/index.html": "ko",
+        "ru/index.html": "ru",
+        "fr/index.html": "fr"
+      }
     }
   },
   "categories": [

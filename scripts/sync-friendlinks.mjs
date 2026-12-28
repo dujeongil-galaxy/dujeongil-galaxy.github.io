@@ -143,6 +143,9 @@ function extractInlineObject(html, varName) {
  * 绝不因单站字典缺失阻断全量同步。 */
 async function loadSiteDict(repo, branch, profile) {
   if (!profile || !profile.dict) return null;
+  // 真源内联字典：dict 直接是 { lang: { html, attr } } 对象（如 theocracy-and-women 的 9 语），
+  // 无需读取子站仓库文件。
+  if (typeof profile.dict === 'object') return profile.dict;
   try {
     const inline = /^inline:([A-Za-z_$][\w$]*)$/.exec(profile.dict);
     if (inline) {
