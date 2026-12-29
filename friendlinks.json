@@ -411,7 +411,8 @@
         "12321-complaint-guide",
         "nanjing-223-highrise-fire",
         "baoli-nianjian-weiquan",
-        "phone-stolen-emergency-guide"
+        "phone-stolen-emergency-guide",
+        "vocational-student-rights"
       ]
     },
     {
@@ -429,7 +430,8 @@
         "jishou-defense-case",
         "docile-kid-loses-out",
         "doctor-and-the-accused",
-        "theocracy-and-women"
+        "theocracy-and-women",
+        "shenzhen-wrong-way-case"
       ]
     },
     {
@@ -441,16 +443,14 @@
         "shuangxiugou",
         "dating-data-factcheck",
         "why-i-like-korea",
-        "chengdu-metro-16-years",
-        "vocational-student-rights",
-        "shenzhen-wrong-way-case"
+        "chengdu-metro-16-years"
       ]
     }
   ],
   "sites": {
     "investment-formulas": {
       "name": "投资理财五个公式笔记",
-      "desc": "",
+      "desc": "—— 投资理财五个公式笔记：复利、资产配置、紧急储备金、财务自由与净资产，附算例与口径说明。",
       "url": "https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md",
       "repo": "dujeongil-galaxy/investment-formulas",
       "hasPages": false,
@@ -591,8 +591,7 @@
       "repo": "dujeongil-galaxy/jp-attacks",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-04T16:39:43Z",
-      "noAutoSync": true
+      "firstCommitUtc": "2026-12-04T16:39:43Z"
     },
     "internet-addiction-camps": {
       "name": "戒网瘾学校之后",
@@ -601,8 +600,7 @@
       "repo": "dujeongil-galaxy/internet-addiction-camps",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-05T12:39:08Z",
-      "noAutoSync": true
+      "firstCommitUtc": "2026-12-05T12:39:08Z"
     },
     "teacher-student-conflict-cases": {
       "name": "师生冲突对比",
@@ -656,8 +654,7 @@
       "repo": "dujeongil-galaxy/etc-fee-comparison",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-10-05T05:31:57Z",
-      "noAutoSync": true
+      "firstCommitUtc": "2026-10-05T05:31:57Z"
     },
     "shuangxiugou": {
       "name": "双休购 ShuangxiuGo",
@@ -676,8 +673,7 @@
       "repo": "dujeongil-galaxy/dating-data-factcheck",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-10-31T06:17:33Z",
-      "noAutoSync": true
+      "firstCommitUtc": "2026-10-31T06:17:33Z"
     },
     "why-i-like-korea": {
       "name": "哈韩的一个理由",
@@ -695,8 +691,7 @@
       "repo": "dujeongil-galaxy/chengdu-metro-16-years",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-11-28T14:45:13Z",
-      "noAutoSync": true
+      "firstCommitUtc": "2026-11-28T14:45:13Z"
     },
     "doctor-and-the-accused": {
       "name": "医生该救谁",
@@ -713,7 +708,7 @@
       "url": "https://dujeongil-galaxy.github.io/vocational-student-rights/",
       "repo": "dujeongil-galaxy/vocational-student-rights",
       "hasPages": true,
-      "adapter": "pending",
+      "adapter": "readme",
       "firstCommitUtc": "2026-12-19T11:57:09Z"
     },
     "shenzhen-wrong-way-case": {

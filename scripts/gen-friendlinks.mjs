@@ -1,4 +1,4 @@
-/* 友链渲染器（单一出口）。
+﻿/* 友链渲染器（单一出口）。
  * 真源：仓库根 friendlinks.json；样式：scripts/friendlinks-cards.css。
  * 根站与所有子站的友链区块都由本文件渲染，禁止任何站点手工编辑区块内容。
  *
@@ -260,13 +260,33 @@ export function renderReadmeBlock(model, { selfSlug = null } = {}) {
   return lines.join('\n');
 }
 
-export function patchReadme(model, md, { selfSlug }) {
+export function patchReadme(model, md, { selfSlug, seed = false }) {
   const block = renderReadmeBlock(model, { selfSlug });
-  const re = /\n## 友链[ \t]*\n[\s\S]*?(?=\n## |$)/;
-  const m = re.exec(md);
-  if (!m) return { md, action: 'no-block' };
-  let next = md.slice(0, m.index) + '\n' + block + md.slice(m.index + m[0].length);
-  if (md.endsWith('\n') && !next.endsWith('\n')) next += '\n';
+  // README 混着 LF / CRLF 两种写法：先在 LF 口径下处理，写完再还原原换行风格，避免误判成"无友链段"而重复追加
+  const crlf = md.includes('\r\n');
+  const src = crlf ? md.replace(/\r\n/g, '\n') : md;
+  // 块首允许出现在文件开头（README 以友链结尾的极少，但开头出现时不能漏匹配）
+  const re = /(^|\n)## 友链[ \t]*\n[\s\S]*?(?=\n## |$)/;
+  const m = re.exec(src);
+  const restore = (s) => (crlf ? s.replace(/\n/g, '\r\n') : s);
+  if (!m) {
+    // 播种：README 里还没有「## 友链」段（新站或从未挂过友链的仓库），
+    // 直接在文末补一整块四分类友链，无需人工改造；已有段的仓库只替换不改位置。
+    if (!seed) return { md, action: 'no-block' };
+    const body = src.replace(/\s+$/, '');
+    const next = restore((body ? body + '\n\n' : '') + block + '\n');
+    return { md: next, action: next === md ? 'unchanged' : 'seeded' };
+  }
+
+  const before = src.slice(0, m.index);
+  const after = src.slice(m.index + m[0].length);
+  // 段前段后统一留一个空行（保留原有的 FLN 注释标记行），重复执行结果不变
+  const head = before.replace(/[ \t]+$/, '').replace(/\n+$/, '');
+  let next = head === '' ? '' : head + '\n\n';
+  next += block;
+  if (after.trim() !== '') next += after.replace(/^\n+/, '\n\n');
+  if (src.endsWith('\n') && !next.endsWith('\n')) next += '\n';
+  next = restore(next);
   return { md: next, action: next === md ? 'unchanged' : 'synced' };
 }
 

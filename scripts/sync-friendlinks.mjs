@@ -188,9 +188,13 @@ async function syncRepo(model, slug) {
       .filter((n) => n.type === 'blob' && /\.html?$/i.test(n.path) && !n.path.startsWith('.') && n.size > 800)
       .map((n) => n.path)
       .slice(0, 60);
-  if (!candidates.length && site.adapter !== 'readme' && site.adapter !== 'js-footer') {
+  // README.md 是所有仓库的固定入口：31 站 README 统一挂四分类友链，因此即使仓库没有 html 页面也不跳过
+  const readmes = (tree.tree || [])
+    .filter((n) => n.type === 'blob' && /^README\.md$/i.test(n.path))
+    .map((n) => n.path);
+  if (!candidates.length && !readmes.length && site.adapter !== 'js-footer') {
     result.status = 'skip';
-    result.note = '仓库内没有 html 页面，且非 README/页脚载体';
+    result.note = '仓库内既没有 html 页面也没有 README.md';
     return result;
   }
 
@@ -222,16 +226,14 @@ async function syncRepo(model, slug) {
     }
   }
 
-  // ② README 友链段（无 Pages 仓库的唯一入口）
-  if (site.adapter === 'readme' && writes.length < MAX_FILES_PER_REPO) {
-    const readmes = (tree.tree || [])
-      .filter((n) => n.type === 'blob' && /^README\.md$/i.test(n.path))
-      .map((n) => n.path);
+  // ② README 友链段（31 站统一入口：有 Pages 的挂网页，README 同步挂四分类，旧平铺名单直接替换）
+  // README 只有一份，不受单仓库页面数上限约束，务必每次都校验
+  {
     for (const p of readmes) {
       try {
         const md = await readFileRaw(repo, p, branch);
-        const r = patchReadme(model, md, { selfSlug: slug });
-        if (r.action === 'synced') writes.push({ path: p, content: r.md });
+        const r = patchReadme(model, md, { selfSlug: slug, seed: SEED });
+        if (r.action === 'synced' || r.action === 'seeded') writes.push({ path: p, content: r.md });
       } catch (e) {
         /* 单文件失败不阻断 */
       }
