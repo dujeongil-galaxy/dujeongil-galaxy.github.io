@@ -201,7 +201,9 @@ async function syncRepo(model, slug) {
   const profile = (model.i18nProfiles || {})[slug] || null;
   const dict = profile ? await loadSiteDict(repo, branch, profile) : null;
   const writes = [];
-  for (const filePath of candidates) {
+  // noFriendLinks 站点只同步 README，不动网页（游戏页/画布页塞卡片会破版）
+  const htmlTargets = site.noFriendLinks ? [] : candidates;
+  for (const filePath of htmlTargets) {
     if (writes.length >= MAX_FILES_PER_REPO) break;
     let html;
     try {
@@ -352,8 +354,9 @@ async function pool(items, worker, limit) {
 
 async function main() {
   const model = loadModel(ROOT);
-  // noFriendLinks: true 的站点由站长指令整体退出友链（2026-12-21 tunnel-fire-escape-sim），
-  // 既不注入 #friend-links / FLN-CARDS 区块，也不在缺块时自动播种。
+  // noFriendLinks: true 的站点（2026-12-21 tunnel-fire-escape-sim）不往网页注入
+  // #friend-links / FLN-CARDS 区块（游戏页布局由画布接管，塞卡片会破版），
+  // 但 README 仍按统一规则挂四分类友链——README 是 31 站统一入口。
   // noAutoSync: true 的站点暂停自动分发（2026-12-24 dating-data-factcheck 起，
   // 2026-12-25 扩展至 etc-fee-comparison / chengdu-metro-16-years /
   // internet-addiction-camps / jp-attacks）：这些站点的 en/ja/ko 页面是
@@ -361,7 +364,7 @@ async function main() {
   // 机器人直接写入未本地化区块会剥掉四语译文、让「构建产物必须与中文源页同步」CI 判红；
   // 需更新友链时先补字典、再手工重建四语生成页后提交，重建稳定前不自动分发。
   let targets = Object.keys(model.sites).filter(
-    (s) => s !== model.rootRepo && !(model.sites[s] && (model.sites[s].noFriendLinks || model.sites[s].noAutoSync))
+    (s) => s !== model.rootRepo && !(model.sites[s] && model.sites[s].noAutoSync)
   );
   if (ONLY) targets = targets.filter((s) => ONLY.includes(s));
   const sites = await pool(targets, (slug) => syncRepo(model, slug), CONCURRENCY);
