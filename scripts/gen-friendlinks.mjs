@@ -38,6 +38,9 @@ export function validate(model) {
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s.firstCommitUtc || '')) {
       errs.push(`${slug}: firstCommitUtc 必须是 UTC ISO（YYYY-MM-DDTHH:MM:SSZ），实际 ${s.firstCommitUtc}`);
     }
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s.lastCommitUtc || '')) {
+      errs.push(`${slug}: lastCommitUtc 必须是 UTC ISO（YYYY-MM-DDTHH:MM:SSZ），实际 ${s.lastCommitUtc}`);
+    }
   }
   const seen = new Map();
   for (const c of model.categories || []) {
@@ -165,9 +168,12 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
       const span = s.desc
         ? `<span${PA(sk.desc)}>${p ? txt(sk.desc, s.desc) : esc(s.desc)}</span>`
         : '';
+      /* 2026-12-30 站长指令：每张站点卡片补「上线 / 最后更新」日期行（UTC，取自真源实测提交日期）。
+         日期行不带 data-i18n：数字日期跨语言通用，标签保持中文，避免改动各站四语字典。 */
+      const dates = `<small class="fl-dates">上线 ${esc(s.firstCommitUtc.slice(0, 10))} · 更新 ${esc(s.lastCommitUtc.slice(0, 10))}</small>`;
       lines.push(
         `<a class="fl-card" href="${s.url}" target="_blank" rel="noopener">`
-        + `<b${PA(sk.name)}>${p ? txt(sk.name, s.name) : esc(s.name)}</b>${span}</a>`
+        + `<b${PA(sk.name)}>${p ? txt(sk.name, s.name) : esc(s.name)}</b>${span}${dates}</a>`
       );
     }
   }

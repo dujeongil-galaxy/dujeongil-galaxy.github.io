@@ -119,6 +119,11 @@
         card.rel = 'noopener';
         card.appendChild(el('b', null, s.name || slug));
         if (s.desc) card.appendChild(el('span', null, s.desc));
+        /* 与 gen-friendlinks.mjs 同构：每张站点卡片补上线 / 最后更新日期行（UTC 实测提交日期） */
+        if (s.firstCommitUtc && s.lastCommitUtc) {
+          card.appendChild(el('small', 'fl-dates',
+            '上线 ' + s.firstCommitUtc.slice(0, 10) + ' · 更新 ' + s.lastCommitUtc.slice(0, 10)));
+        }
         grid.appendChild(card);
       });
     });

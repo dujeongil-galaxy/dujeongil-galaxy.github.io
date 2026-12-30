@@ -144,6 +144,40 @@ function checkFriendGroups(s) {
   return errs;
 }
 checkFriendGroups(html).forEach(function (e) { fails.push('友链分类：' + e); });
+
+// 2026-12-30 站长指令：每张站点友链小卡片补「上线日期 / 最后更新日期」一行。
+// 日期来自 friendlinks.json 逐仓实测的 GitHub 首末提交（UTC），禁止估算或批量刷当天。
+var FL_DATES = Object.keys(FL_SOURCE.sites).map(function (slug) {
+  var s = FL_SOURCE.sites[slug];
+  return [String(s.url || ''), String(s.firstCommitUtc || '').slice(0, 10), String(s.lastCommitUtc || '').slice(0, 10)];
+});
+function flDates(href) {
+  for (var i = 0; i < FL_DATES.length; i++) if (href.indexOf(FL_DATES[i][0]) !== -1) return FL_DATES[i];
+  return null;
+}
+function checkFriendDates(s) {
+  var errs = [];
+  var sm = /<section id="friend-links">([\s\S]*?)<\/section>/.exec(s);
+  if (!sm) { errs.push('友链 section 缺失'); return errs; }
+  var cre = /<a class="fl-card" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
+  var cm, cnt = 0;
+  while ((cm = cre.exec(sm[1])) !== null) {
+    var d = flDates(cm[1]);
+    if (!d) continue; // 站点入口卡（根站首页）不属于 31 站
+    cnt += 1;
+    var dm = /<small class="fl-dates">上线 (\d{4}-\d{2}-\d{2}) · 更新 (\d{4}-\d{2}-\d{2})<\/small>/.exec(cm[2]);
+    if (!dm) errs.push('卡片缺日期行：' + cm[1]);
+    else if (dm[1] !== d[1] || dm[2] !== d[2]) errs.push('卡片日期与真源不符：' + cm[1] + '（页面 ' + dm[1] + '/' + dm[2] + '，真源 ' + d[1] + '/' + d[2] + '）');
+  }
+  if (cnt !== FL_DATES.length) errs.push('带日期的站点卡片数应为 ' + FL_DATES.length + '，实际 ' + cnt);
+  return errs;
+}
+checkFriendDates(html).forEach(function (e) { fails.push('友链日期：' + e); });
+// 故障注入：删掉一张卡片的日期行，必须判红
+var injectDate = html.replace('<small class="fl-dates">', '<small class="fl-dates-removed">');
+if (!checkFriendDates(injectDate).some(function (e) { return /缺日期行/.test(e); })) {
+  fails.push('友链日期故障注入失效：删日期行未被判红');
+}
 // 站长 2026-12-15 指令：baoli / visa 已有正式 Pages 站点，友链必须用 github.io 站点链接，
 // 不再挂 github.com 仓库页（回潮即判红）。QPetGamesWeb 无 Pages，站长明确放任不管。
 ['baoli-nianjian-weiquan', 'visa-mastercard-balance-ledger'].forEach(function (slug) {

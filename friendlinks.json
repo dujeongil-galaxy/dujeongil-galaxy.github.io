@@ -455,7 +455,8 @@
       "repo": "dujeongil-galaxy/investment-formulas",
       "hasPages": false,
       "adapter": "readme",
-      "firstCommitUtc": "2026-11-13T18:20:31Z"
+      "firstCommitUtc": "2026-11-13T18:20:31Z",
+      "lastCommitUtc": "2026-12-29T03:52:15Z"
     },
     "git-github-tutorial": {
       "name": "Git 与 GitHub 中文教程",
@@ -464,7 +465,8 @@
       "repo": "dujeongil-galaxy/git-github-tutorial",
       "hasPages": false,
       "adapter": "readme",
-      "firstCommitUtc": "2026-12-09T05:42:53Z"
+      "firstCommitUtc": "2026-12-09T05:42:53Z",
+      "lastCommitUtc": "2026-12-29T03:52:16Z"
     },
     "visa-mastercard-balance-ledger": {
       "name": "Visa / Mastercard 多币种余额账本",
@@ -473,7 +475,8 @@
       "repo": "dujeongil-galaxy/visa-mastercard-balance-ledger",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-10T10:59:19Z"
+      "firstCommitUtc": "2026-12-10T10:59:19Z",
+      "lastCommitUtc": "2026-12-29T04:08:57Z"
     },
     "android-daily-checkin-reminder": {
       "name": "Android 每日打卡提醒",
@@ -482,7 +485,8 @@
       "repo": "dujeongil-galaxy/android-daily-checkin-reminder",
       "hasPages": false,
       "adapter": "readme",
-      "firstCommitUtc": "2026-12-10T14:06:00Z"
+      "firstCommitUtc": "2026-12-10T14:06:00Z",
+      "lastCommitUtc": "2026-12-29T03:52:18Z"
     },
     "computer-network-beginner-guide": {
       "name": "计算机网络入门教程",
@@ -491,7 +495,8 @@
       "repo": "dujeongil-galaxy/computer-network-beginner-guide",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-13T09:33:39Z"
+      "firstCommitUtc": "2026-12-13T09:33:39Z",
+      "lastCommitUtc": "2026-12-29T03:52:19Z"
     },
     "windows-install-principle": {
       "name": "Windows 安装原理",
@@ -500,7 +505,8 @@
       "repo": "dujeongil-galaxy/windows-install-principle",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-19T06:16:34Z"
+      "firstCommitUtc": "2026-12-19T06:16:34Z",
+      "lastCommitUtc": "2026-12-29T03:52:20Z"
     },
     "hosts-file-explained": {
       "name": "hosts 文件科普",
@@ -509,7 +515,8 @@
       "repo": "dujeongil-galaxy/hosts-file-explained",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-21T06:53:37Z"
+      "firstCommitUtc": "2026-12-21T14:53:37Z",
+      "lastCommitUtc": "2026-12-29T03:52:22Z"
     },
     "tunnel-fire-escape": {
       "name": "隧道火灾怎么逃生",
@@ -518,7 +525,8 @@
       "repo": "dujeongil-galaxy/tunnel-fire-escape",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-05T12:11:15Z"
+      "firstCommitUtc": "2026-12-05T12:11:15Z",
+      "lastCommitUtc": "2026-12-29T03:52:23Z"
     },
     "tunnel-fire-escape-sim": {
       "name": "隧道 · 九十秒",
@@ -528,7 +536,8 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-06T06:02:26Z",
-      "noFriendLinks": true
+      "noFriendLinks": true,
+      "lastCommitUtc": "2026-12-29T09:46:38Z"
     },
     "12321-complaint-guide": {
       "name": "12321 投诉骚扰电话指南",
@@ -537,7 +546,8 @@
       "repo": "dujeongil-galaxy/12321-complaint-guide",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-09T06:00:54Z"
+      "firstCommitUtc": "2026-12-09T06:00:54Z",
+      "lastCommitUtc": "2026-12-29T03:52:24Z"
     },
     "nanjing-223-highrise-fire": {
       "name": "南京 2·23 高层火灾复盘",
@@ -546,7 +556,8 @@
       "repo": "dujeongil-galaxy/nanjing-223-highrise-fire",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-09T07:11:38Z"
+      "firstCommitUtc": "2026-12-09T07:11:38Z",
+      "lastCommitUtc": "2026-12-29T03:52:26Z"
     },
     "baoli-nianjian-weiquan": {
       "name": "车主年检维权指南",
@@ -555,7 +566,8 @@
       "repo": "dujeongil-galaxy/baoli-nianjian-weiquan",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-09T07:13:11Z"
+      "firstCommitUtc": "2026-12-09T07:13:11Z",
+      "lastCommitUtc": "2026-12-29T03:52:27Z"
     },
     "phone-stolen-emergency-guide": {
       "name": "手机被盗应急指南",
@@ -564,7 +576,8 @@
       "repo": "dujeongil-galaxy/phone-stolen-emergency-guide",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-12T09:06:48Z"
+      "firstCommitUtc": "2026-12-12T09:06:48Z",
+      "lastCommitUtc": "2026-12-29T03:52:28Z"
     },
     "putian-hospital-list": {
       "name": "莆田系医院名单查询",
@@ -573,7 +586,8 @@
       "repo": "dujeongil-galaxy/putian-hospital-list",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-09-30T11:35:49Z"
+      "firstCommitUtc": "2026-09-30T11:35:49Z",
+      "lastCommitUtc": "2026-12-29T03:52:30Z"
     },
     "crab-pain": {
       "name": "螃蟹有痛觉吗？",
@@ -582,7 +596,8 @@
       "repo": "dujeongil-galaxy/crab-pain",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-04T06:02:57Z"
+      "firstCommitUtc": "2026-12-04T06:02:57Z",
+      "lastCommitUtc": "2026-12-29T03:52:33Z"
     },
     "jp-attacks": {
       "name": "两起恶性事件记录",
@@ -591,7 +606,8 @@
       "repo": "dujeongil-galaxy/jp-attacks",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-04T16:39:43Z"
+      "firstCommitUtc": "2026-12-04T16:39:43Z",
+      "lastCommitUtc": "2026-12-29T03:52:43Z"
     },
     "internet-addiction-camps": {
       "name": "戒网瘾学校之后",
@@ -600,7 +616,8 @@
       "repo": "dujeongil-galaxy/internet-addiction-camps",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-05T12:39:08Z"
+      "firstCommitUtc": "2026-12-05T12:39:08Z",
+      "lastCommitUtc": "2026-12-29T03:52:37Z"
     },
     "teacher-student-conflict-cases": {
       "name": "师生冲突对比",
@@ -609,7 +626,8 @@
       "repo": "dujeongil-galaxy/teacher-student-conflict-cases",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-14T11:00:46Z"
+      "firstCommitUtc": "2026-12-14T11:00:46Z",
+      "lastCommitUtc": "2026-12-29T03:52:37Z"
     },
     "parenting-switch-refund-debate": {
       "name": "家庭教育 · Switch 退货话题讨论",
@@ -618,7 +636,8 @@
       "repo": "dujeongil-galaxy/parenting-switch-refund-debate",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-14T13:57:25Z"
+      "firstCommitUtc": "2026-12-14T13:57:25Z",
+      "lastCommitUtc": "2026-12-29T03:52:40Z"
     },
     "daughter-brave-over-docile": {
       "name": "家庭教育 · 女儿勇敢自信话题",
@@ -627,7 +646,8 @@
       "repo": "dujeongil-galaxy/daughter-brave-over-docile",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-18T13:43:57Z"
+      "firstCommitUtc": "2026-12-18T13:43:57Z",
+      "lastCommitUtc": "2026-12-29T03:52:41Z"
     },
     "jishou-defense-case": {
       "name": "吉首校园正当防卫案",
@@ -636,7 +656,8 @@
       "repo": "dujeongil-galaxy/jishou-defense-case",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-19T10:19:40Z"
+      "firstCommitUtc": "2026-12-19T10:19:40Z",
+      "lastCommitUtc": "2026-12-29T03:52:46Z"
     },
     "docile-kid-loses-out": {
       "name": "家庭教育 · 懂事孩子吃亏话题",
@@ -645,7 +666,8 @@
       "repo": "dujeongil-galaxy/docile-kid-loses-out",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-19T15:23:44Z"
+      "firstCommitUtc": "2026-12-19T15:23:44Z",
+      "lastCommitUtc": "2026-12-29T03:52:45Z"
     },
     "etc-fee-comparison": {
       "name": "车载 ETC 与 NOA 收费对比",
@@ -654,7 +676,8 @@
       "repo": "dujeongil-galaxy/etc-fee-comparison",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-10-05T05:31:57Z"
+      "firstCommitUtc": "2026-10-05T05:31:57Z",
+      "lastCommitUtc": "2026-12-29T03:52:49Z"
     },
     "shuangxiugou": {
       "name": "双休购 ShuangxiuGo",
@@ -664,7 +687,8 @@
       "hasPages": true,
       "adapter": "js-footer",
       "firstCommitUtc": "2026-10-14T10:47:23Z",
-      "noHomeCard": true
+      "noHomeCard": true,
+      "lastCommitUtc": "2026-12-30T07:35:02Z"
     },
     "dating-data-factcheck": {
       "name": "婚恋数据溯源核查",
@@ -673,7 +697,8 @@
       "repo": "dujeongil-galaxy/dating-data-factcheck",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-10-31T06:17:33Z"
+      "firstCommitUtc": "2026-10-31T06:17:33Z",
+      "lastCommitUtc": "2026-12-30T01:14:25Z"
     },
     "why-i-like-korea": {
       "name": "哈韩的一个理由",
@@ -682,7 +707,8 @@
       "repo": "dujeongil-galaxy/why-i-like-korea",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-11-13T05:29:53Z"
+      "firstCommitUtc": "2026-11-13T05:29:53Z",
+      "lastCommitUtc": "2026-12-29T03:52:59Z"
     },
     "chengdu-metro-16-years": {
       "name": "成都地铁 16 年",
@@ -691,7 +717,8 @@
       "repo": "dujeongil-galaxy/chengdu-metro-16-years",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-11-28T14:45:13Z"
+      "firstCommitUtc": "2026-11-28T14:45:13Z",
+      "lastCommitUtc": "2026-12-29T03:52:58Z"
     },
     "doctor-and-the-accused": {
       "name": "医生该救谁",
@@ -700,7 +727,8 @@
       "repo": "dujeongil-galaxy/doctor-and-the-accused",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-19T15:04:29Z"
+      "firstCommitUtc": "2026-12-19T15:04:29Z",
+      "lastCommitUtc": "2026-12-29T03:53:02Z"
     },
     "vocational-student-rights": {
       "name": "职业学校学生权益保护指南",
@@ -709,7 +737,8 @@
       "repo": "dujeongil-galaxy/vocational-student-rights",
       "hasPages": true,
       "adapter": "readme",
-      "firstCommitUtc": "2026-12-19T11:57:09Z"
+      "firstCommitUtc": "2026-12-19T11:57:09Z",
+      "lastCommitUtc": "2026-12-29T03:53:03Z"
     },
     "shenzhen-wrong-way-case": {
       "name": "深圳“网约车拒绝逆行”争议： 交警核查后的后续",
@@ -718,7 +747,8 @@
       "repo": "dujeongil-galaxy/shenzhen-wrong-way-case",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-25T15:06:57Z"
+      "firstCommitUtc": "2026-12-25T15:06:57Z",
+      "lastCommitUtc": "2026-12-29T03:53:11Z"
     },
     "theocracy-and-women": {
       "name": "宗教治国与女性地位",
@@ -727,7 +757,8 @@
       "repo": "dujeongil-galaxy/theocracy-and-women",
       "hasPages": true,
       "adapter": "html",
-      "firstCommitUtc": "2026-12-28T13:35:23Z"
+      "firstCommitUtc": "2026-12-28T13:35:23Z",
+      "lastCommitUtc": "2026-12-29T03:53:12Z"
     }
   }
 }

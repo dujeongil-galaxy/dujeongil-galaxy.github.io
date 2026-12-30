@@ -53,10 +53,11 @@ async function listRepos(owner) {
   return out;
 }
 
-/* 仓库首次提交时间（author date，UTC）。GitHub 只给正序分页，先读 Link 头拿末页再取 1 条。 */
-async function firstCommitUtc(owner, repo) {
+/* 仓库首末提交时间（author date，UTC）。GitHub 只给正序分页，先读 Link 头拿末页再取 1 条；
+   首页那 1 条即最近一次提交，用作卡片的「最后更新」日期。 */
+async function commitDatesUtc(owner, repo) {
   const head = await fetch(`${API}/repos/${owner}/${repo}/commits?per_page=1`, { headers: headers() });
-  if (head.status === 409) return ''; // 空仓库
+  if (head.status === 409) return null; // 空仓库
   if (!head.ok) throw new Error(`commits ${head.status} ${owner}/${repo}`);
   const link = head.headers.get('link') || '';
   const last = /[?&]page=(\d+)>;\s*rel="last"/.exec(link);
@@ -67,10 +68,16 @@ async function firstCommitUtc(owner, repo) {
   } else {
     commits = await head.json();
   }
-  if (!Array.isArray(commits) || !commits.length) return '';
-  const d = commits[0]?.commit?.author?.date || commits[0]?.commit?.committer?.date || '';
-  if (!d) return '';
-  return new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z');
+  if (!Array.isArray(commits) || !commits.length) return null;
+  const iso = (c) => {
+    const d = c?.commit?.author?.date || c?.commit?.committer?.date || '';
+    return d ? new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z') : '';
+  };
+  const first = iso(commits[0]);
+  if (!first) return null;
+  const headCommits = last ? await (await apiGet(`${API}/repos/${owner}/${repo}/commits?per_page=1`)).json() : commits;
+  const lastCommit = iso(Array.isArray(headCommits) ? headCommits[0] : null) || first;
+  return { first, last: lastCommit };
 }
 
 function clip(s, n) {
@@ -174,8 +181,8 @@ async function main() {
       console.log(`跳过 ${slug}：${url} 不可访问（可能尚未发布）`);
       continue;
     }
-    const first = await firstCommitUtc(owner, slug);
-    if (!first) {
+    const dates = await commitDatesUtc(owner, slug);
+    if (!dates) {
       console.log(`跳过 ${slug}：取不到首次提交时间`);
       continue;
     }
@@ -187,7 +194,8 @@ async function main() {
       repo: `${owner}/${slug}`,
       hasPages: true,
       adapter,
-      firstCommitUtc: first,
+      firstCommitUtc: dates.first,
+      lastCommitUtc: dates.last,
     };
     model.sites[slug] = entry;
     cat.items.push(slug);
