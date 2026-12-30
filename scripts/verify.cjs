@@ -198,33 +198,48 @@ if (injectOrder === html || !checkFriendGroups(injectOrder).some(function (e) { 
 var injectHead = html.replace('<h4 class="fl-cat" id="fl-cat-safety">', '<h4 class="fl-cat-x" id="fl-cat-safety">');
 if (!checkFriendGroups(injectHead).length) fails.push('友链分类故障注入失效：删分类标题未被判红');
 
-// 2026-12-30 站长口径：更新日期 = 最后一次实质内容提交，排除友链同步提交；
+// 2026-12-30 站长最终口径：更新日期 = 最后一次 Pages 访客可见内容提交；
+// README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI 脚本校验均不算。
 // 新增站点（discover）与同步友链（sync）一律按此口径，同步提交不刷新更新日期。
 var FL_RULE = require('./friendlink-commit-rule.cjs');
 var flDateBad = Object.keys(FL_SOURCE.sites).filter(function (slug) {
   var s = FL_SOURCE.sites[slug];
   return !/^[0-9a-f]{7,64}$/.test(s.lastCommitSha || '')
     || !String(s.lastCommitTitle || '').trim()
-    || FL_RULE.isFriendlinkSyncCommit(s.lastCommitTitle)
+    || FL_RULE.isExcludedCommitMessage(s.lastCommitTitle)
     || String(s.firstCommitUtc || '') > String(s.lastCommitUtc || '');
 });
-ok(flDateBad.length === 0, '友链更新日期口径：每站须登记实质提交 SHA/标题且不得为友链同步提交，实际异常 ' + flDateBad.join(','));
+ok(flDateBad.length === 0, '友链更新日期口径：每站须登记 Pages 内容提交 SHA/标题且不得为 README/许可/记账/友链同步/CI 类提交，实际异常 ' + flDateBad.join(','));
+ok(String(FL_SOURCE.datePolicy || '').indexOf('Pages') !== -1
+  && String(FL_SOURCE.datePolicy || '').indexOf('README') !== -1,
+  '真源 datePolicy 须写明「只算 Pages 内容变化、README/许可/记账/友链同步不算」的最终口径');
 var discoverSrc = fs.readFileSync(path.join(__dirname, 'discover-friendlinks.mjs'), 'utf8');
 var syncSrc = fs.readFileSync(path.join(__dirname, 'sync-friendlinks.mjs'), 'utf8');
 ok(discoverSrc.indexOf('friendlink-commit-rule.cjs') !== -1
-  && discoverSrc.indexOf('pickLastSubstantiveCommit') !== -1,
-  '新增站点脚本必须按实质提交口径登记更新日期（跳过友链同步提交）');
+  && discoverSrc.indexOf('isPagesContentCommit') !== -1
+  && discoverSrc.indexOf('/commits/${c.sha}') !== -1,
+  '新增站点脚本必须逐提交读取实际改动文件、按 Pages 内容变化口径登记更新日期');
 ok(!/lastCommitUtc\s*[:=]/.test(syncSrc),
   '同步友链脚本不得改写更新日期（同步提交不刷新更新日期）');
-ok(FL_RULE.isFriendlinkSyncCommit(FL_RULE.SYNC_COMMIT_MESSAGE)
-  && FL_RULE.isFriendlinkSyncCommit('friendlinks: 自动收录新站')
-  && FL_RULE.isFriendlinkSyncCommit('chore: add test friend link')
-  && !FL_RULE.isFriendlinkSyncCommit('docs: README 加许可声明')
-  && FL_RULE.pickLastSubstantiveCommit([
-    { sha: 'aaaaaaa', utc: '2026-12-29T00:00:00Z', title: FL_RULE.SYNC_COMMIT_MESSAGE },
-    { sha: 'bbbbbbb', utc: '2026-12-24T00:00:00Z', title: 'feat: 实质内容' }
-  ]).sha === 'bbbbbbb',
-  '友链同步提交判定口径故障注入失效');
+// 故障注入：同步提交、README/许可/记账/CI/校验脚本、友链区块改动全部判排除；真实页面/图片/数据判计入
+ok(FL_RULE.isExcludedCommitMessage(FL_RULE.SYNC_COMMIT_MESSAGE)
+  && FL_RULE.isExcludedCommitMessage('docs: README 加许可声明')
+  && FL_RULE.isExcludedCommitMessage('docs: 记账友链四语 i18n 恢复')
+  && FL_RULE.isExcludedCommitMessage('style(friendlinks): 友链区套用根仓库分类模板')
+  && !FL_RULE.isPagesContentFile('README.md')
+  && !FL_RULE.isPagesContentFile('CHANGELOG.md')
+  && !FL_RULE.isPagesContentFile('scripts/verify.mjs')
+  && !FL_RULE.isPagesContentFile('assets/friendlinks/zh.frag')
+  && FL_RULE.isPagesContentFile('index.html')
+  && FL_RULE.isPagesContentFile('assets/git-objects.svg')
+  && FL_RULE.isPagesContentFile('assets/zh.json')
+  && FL_RULE.pickLastPagesCommit([
+    { sha: 'aaaaaaa', utc: '2026-12-29T00:00:00Z', title: FL_RULE.SYNC_COMMIT_MESSAGE, files: ['index.html'] },
+    { sha: 'bbbbbbb', utc: '2026-12-28T00:00:00Z', title: 'docs: README 加许可声明', files: ['README.md'] },
+    { sha: 'ccccccc', utc: '2026-12-27T00:00:00Z', title: 'chore: CI 校验', files: ['scripts/verify.mjs'] },
+    { sha: 'ddddddd', utc: '2026-12-24T00:00:00Z', title: 'feat: 正文新增小节', files: ['index.html'] }
+  ]).sha === 'ddddddd',
+  '友链 Pages 内容提交判定口径故障注入失效');
 
 if (fails.length) {
   console.error('错误 ' + fails.length + ' 项：\n' + fails.map(function (f) { return ' - ' + f; }).join('\n'));

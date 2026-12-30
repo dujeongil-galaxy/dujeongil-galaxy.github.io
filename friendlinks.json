@@ -456,9 +456,9 @@
       "hasPages": false,
       "adapter": "readme",
       "firstCommitUtc": "2026-11-13T18:20:31Z",
-      "lastCommitUtc": "2026-12-24T03:47:27Z",
-      "lastCommitSha": "7d4614239f12f170aa3a7859c5bc2c06990b6218",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-11-13T18:20:31Z",
+      "lastCommitSha": "1478031dcffa6a5c732802022ddf0557e01ebbcc",
+      "lastCommitTitle": "init: 投资理财公式笔记基础内容"
     },
     "git-github-tutorial": {
       "name": "Git 与 GitHub 中文教程",
@@ -468,9 +468,9 @@
       "hasPages": false,
       "adapter": "readme",
       "firstCommitUtc": "2026-12-09T05:42:53Z",
-      "lastCommitUtc": "2026-12-24T03:48:53Z",
-      "lastCommitSha": "c3bd5ebafd7ceec52313c8bee97551f255868b6a",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-09T05:51:30Z",
+      "lastCommitSha": "6ce909fa7a28324324142bc690d153949329092a",
+      "lastCommitTitle": "docs(assets): 添加 blob/tree/commit 结构图"
     },
     "visa-mastercard-balance-ledger": {
       "name": "Visa / Mastercard 多币种余额账本",
@@ -492,9 +492,9 @@
       "hasPages": false,
       "adapter": "readme",
       "firstCommitUtc": "2026-12-10T14:06:00Z",
-      "lastCommitUtc": "2026-12-24T03:48:17Z",
-      "lastCommitSha": "1558847f8c4196f882c5f676fea577169b567e89",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-10T14:06:00Z",
+      "lastCommitSha": "5d4cda2ed9505036f97d87f24ceb1e1ae3d76046",
+      "lastCommitTitle": "Initial commit: Android daily check-in reminder source"
     },
     "computer-network-beginner-guide": {
       "name": "计算机网络入门教程",
@@ -504,9 +504,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-13T09:33:39Z",
-      "lastCommitUtc": "2026-12-24T03:49:09Z",
-      "lastCommitSha": "be7472c04434dbd2603ce839184d656565f3e67e",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-13T09:33:39Z",
+      "lastCommitSha": "aa0755e37d24b3c1a74e91db50f06f0227c2d6a6",
+      "lastCommitTitle": "计算机网络入门教程：从 localhost:3000 讲透 IP/端口/DNS/TCP/HTTP/HTTPS/分层/CORS"
     },
     "windows-install-principle": {
       "name": "Windows 安装原理",
@@ -516,9 +516,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T06:16:34Z",
-      "lastCommitUtc": "2026-12-24T03:47:54Z",
-      "lastCommitSha": "59b496e1aba14ca7bece2ca5358fff630b30b60f",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-19T06:16:34Z",
+      "lastCommitSha": "bd11dd2dac69ce25e8db7f0e19cf6366d43e0e0d",
+      "lastCommitTitle": "feat: Windows 安装原理单页首次上线（第一批体验优化 + SEO 基建）"
     },
     "hosts-file-explained": {
       "name": "hosts 文件科普",
@@ -528,9 +528,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-21T14:53:37Z",
-      "lastCommitUtc": "2026-12-24T03:47:00Z",
-      "lastCommitSha": "77d53f366d5ca441dbe658e69fa7bf45c905583b",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-21T14:53:37Z",
+      "lastCommitSha": "4ed2c12a55dda5c0dd4b769db1cde5e6beb5fe89",
+      "lastCommitTitle": "feat: hosts 文件科普单页：位置、格式、解析顺序、玩法与安全边界"
     },
     "tunnel-fire-escape": {
       "name": "隧道火灾怎么逃生",
@@ -540,9 +540,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-05T12:11:15Z",
-      "lastCommitUtc": "2026-12-24T03:49:19Z",
-      "lastCommitSha": "164e26f0b7d3603f890e5d4cdec4b92a3c33f7a5",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-20T16:40:56Z",
+      "lastCommitSha": "be5471e82c2897c5f48436d2b52ad329a27be2d2",
+      "lastCommitTitle": "style(hero): 「先玩一局」入口按钮水平居中，改用块级 + 自动外边距"
     },
     "tunnel-fire-escape-sim": {
       "name": "隧道 · 九十秒",
@@ -565,9 +565,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-09T06:00:54Z",
-      "lastCommitUtc": "2026-12-24T03:48:22Z",
-      "lastCommitSha": "c89a60d0d76cf1245f97871014aa291f95d451c6",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-09T06:03:19Z",
+      "lastCommitSha": "de72f0184166670b72fa876e284cff7e316b0459",
+      "lastCommitTitle": "style: 标题拆三行消除孤字；SEO 元信息与 FAQ 结构化数据"
     },
     "nanjing-223-highrise-fire": {
       "name": "南京 2·23 高层火灾复盘",
@@ -577,9 +577,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-09T07:11:38Z",
-      "lastCommitUtc": "2026-12-24T03:48:12Z",
-      "lastCommitSha": "5fba9d1a226de8d048fd1be40171dc29dd3bd22d",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-09T07:11:38Z",
+      "lastCommitSha": "ff3a37f857509df3a9a2189336371c3292f80f70",
+      "lastCommitTitle": "init: 南京明尚西苑2·23火灾复盘单页"
     },
     "baoli-nianjian-weiquan": {
       "name": "车主年检维权指南",
@@ -589,9 +589,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-09T07:13:11Z",
-      "lastCommitUtc": "2026-12-24T03:49:29Z",
-      "lastCommitSha": "abdfd58891471c1d84b198237768e76316c058b5",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-09T13:55:49Z",
+      "lastCommitSha": "782519ebe51ecf1cf9526104f93605d263368883",
+      "lastCommitTitle": "修复云端进度读取成功后提示不更新的问题"
     },
     "phone-stolen-emergency-guide": {
       "name": "手机被盗应急指南",
@@ -601,9 +601,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-12T09:06:48Z",
-      "lastCommitUtc": "2026-12-24T03:48:38Z",
-      "lastCommitSha": "e35452afcfb9fa5534f9dbae9ce762a99760e7ff",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-12T09:06:48Z",
+      "lastCommitSha": "5ee14cb8b4dc354186ac811a32264cefb1eee0c6",
+      "lastCommitTitle": "feat: 手机被偷30分钟应急清单（中英日韩四语 README + 可勾选网页）"
     },
     "putian-hospital-list": {
       "name": "莆田系医院名单查询",
@@ -613,9 +613,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-09-30T11:35:49Z",
-      "lastCommitUtc": "2026-12-24T03:47:17Z",
-      "lastCommitSha": "bb64045e256f179c86769eeadc0eadd63d01f365",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-11-29T04:33:18Z",
+      "lastCommitSha": "5bcd208ec4e5b6f146f60bb351c12b07cdad0cf0",
+      "lastCommitTitle": "feat：科普段与名单区之间加分隔带（站长 2026-11-29 指令：隔开，自由发挥）"
     },
     "crab-pain": {
       "name": "螃蟹有痛觉吗？",
@@ -625,9 +625,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-04T06:02:57Z",
-      "lastCommitUtc": "2026-12-25T04:44:33Z",
-      "lastCommitSha": "ada04ffa4498d9fd2ece87d97d3550c7c1edff30",
-      "lastCommitTitle": "docs: 记账友链四语 i18n 恢复（db4f5a7）"
+      "lastCommitUtc": "2026-12-04T07:10:08Z",
+      "lastCommitSha": "f6d7d3814f28e422edeb57555e301ddcd3d3b837",
+      "lastCommitTitle": "feat(i18n): 补齐四语构建链与校验，修外文页被中文覆盖的致命 bug"
     },
     "jp-attacks": {
       "name": "两起恶性事件记录",
@@ -637,9 +637,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-04T16:39:43Z",
-      "lastCommitUtc": "2026-12-24T03:47:49Z",
-      "lastCommitSha": "1f7bd34cc8aed66c605165ba865a7bf5a1068832",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-07T07:29:33Z",
+      "lastCommitSha": "b51973df934116da38b39416fb7a9bc35dc20d10",
+      "lastCommitTitle": "feat(foreword): debt.html 加读前引导与延伸阅读链接，四语同步"
     },
     "internet-addiction-camps": {
       "name": "戒网瘾学校之后",
@@ -649,9 +649,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-05T12:39:08Z",
-      "lastCommitUtc": "2026-12-24T03:47:33Z",
-      "lastCommitSha": "6c1ce0cb64ff24ab77129dea4b6220ff95a24bac",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-14T17:32:49Z",
+      "lastCommitSha": "5e7971acd28e55eb3d54ec3cf2245d7a8c1aecfc",
+      "lastCommitTitle": "两份问卷加身份双视角：进入前选择管教者/被养育者，题目与结果文案随身份切换，本地答案按角色隔离"
     },
     "teacher-student-conflict-cases": {
       "name": "师生冲突对比",
@@ -661,9 +661,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-14T11:00:46Z",
-      "lastCommitUtc": "2026-12-24T03:48:06Z",
-      "lastCommitSha": "e765f860a0590910b2caf30f2ccb26291c8e19a4",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-14T12:21:28Z",
+      "lastCommitSha": "95d781b48e5133206d2c2865f640c54e763e7bd8",
+      "lastCommitTitle": "fix i18n: 修正 EN/JA/KO 翻译错漏并为非中文版加 AI 翻译备注"
     },
     "parenting-switch-refund-debate": {
       "name": "家庭教育 · Switch 退货话题讨论",
@@ -673,9 +673,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-14T13:57:25Z",
-      "lastCommitUtc": "2026-12-24T03:49:24Z",
-      "lastCommitSha": "1a72de2e9e2110aa8beba48fca9545861e0f6502",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-14T13:57:25Z",
+      "lastCommitSha": "744ad5b4673f3adf9c4bfe18ca95d3b756e92735",
+      "lastCommitTitle": "feat: 首次上线 Switch 退货话题讨论单页（中英 README 互链、SEO 与友链）"
     },
     "daughter-brave-over-docile": {
       "name": "家庭教育 · 女儿勇敢自信话题",
@@ -685,9 +685,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-18T13:43:57Z",
-      "lastCommitUtc": "2026-12-24T03:48:27Z",
-      "lastCommitSha": "4c18be803e185cce27afcecbc15f0693f99f04aa",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-18T14:38:02Z",
+      "lastCommitSha": "12735eeaaa0f76ce66b3b07d277803a88fb08897",
+      "lastCommitTitle": "docs: 删除话题来源区的免责备注块（四语）"
     },
     "jishou-defense-case": {
       "name": "吉首校园正当防卫案",
@@ -697,9 +697,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T10:19:40Z",
-      "lastCommitUtc": "2026-12-24T03:48:43Z",
-      "lastCommitSha": "95a911bd0c1ad3526abd4ce50a3a42471052a747",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-19T12:46:15Z",
+      "lastCommitSha": "ea024728b2ae6f2714485e674b30eb034c6d100f",
+      "lastCommitTitle": "fix(media): cap game cover at 600x300 so wide content column no longer upscales it"
     },
     "docile-kid-loses-out": {
       "name": "家庭教育 · 懂事孩子吃亏话题",
@@ -709,9 +709,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T15:23:44Z",
-      "lastCommitUtc": "2026-12-24T03:48:58Z",
-      "lastCommitSha": "ae4ef02956bcd5660dd4e21cc3445617eacd844d",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-20T06:26:51Z",
+      "lastCommitSha": "fe028ab7696b6e0618c22fe7daff024e38d9738b",
+      "lastCommitTitle": "feat: 补「底线不商量、做法给选项」亲子沟通小节"
     },
     "etc-fee-comparison": {
       "name": "车载 ETC 与 NOA 收费对比",
@@ -721,9 +721,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-10-05T05:31:57Z",
-      "lastCommitUtc": "2026-12-25T05:03:32Z",
-      "lastCommitSha": "03c45a9db153252506c2046660dc66a12c9d8941",
-      "lastCommitTitle": "docs: 记账四语友链译文修复（e39d34c）"
+      "lastCommitUtc": "2026-12-22T13:52:08Z",
+      "lastCommitSha": "d25d96129f040a8a7a07c73b0cab8b5dda664604",
+      "lastCommitTitle": "style(i18n): 重做四语切换栏 UI，对齐正文顶栏并补齐友链字典"
     },
     "shuangxiugou": {
       "name": "双休购 ShuangxiuGo",
@@ -734,9 +734,9 @@
       "adapter": "js-footer",
       "firstCommitUtc": "2026-10-14T10:47:23Z",
       "noHomeCard": true,
-      "lastCommitUtc": "2026-12-30T09:31:12Z",
-      "lastCommitSha": "01a21f06ebce40b58649a0bd10ae9cfd1a162613",
-      "lastCommitTitle": "docs(bookkeeping): 补 543d9bef 右侧按钮双端重排记账（README 摘要 / CHANGELOG / 最近更新）"
+      "lastCommitUtc": "2026-12-30T09:23:46Z",
+      "lastCommitSha": "543d9beffe0086672275274f801bfc0f13f4dd36",
+      "lastCommitTitle": "feat(home): 右侧 12 枚按钮双端统一重排（AI → 劳动维权 → 评级政策 → 证据链公示 → 成功案例 → 视频 → 同类项目导航 → 给用户的一封信 → 手气不错 → 收藏本站 → 友情链接 → TOP）"
     },
     "dating-data-factcheck": {
       "name": "婚恋数据溯源核查",
@@ -746,9 +746,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-10-31T06:17:33Z",
-      "lastCommitUtc": "2026-12-29T08:51:17Z",
-      "lastCommitSha": "5c73c938c0b532ce82db180cee90d201053e76d3",
-      "lastCommitTitle": "fix(i18n): 补齐友链同步新增 7 条四语字典并重建 en/ja/ko，修复站点检查四语校验；i18n_verify 失败时列全缺失条目便于补齐"
+      "lastCommitUtc": "2026-12-24T10:37:16Z",
+      "lastCommitSha": "784deb9235a679d9c1246ade29d28186b9db1a4f",
+      "lastCommitTitle": "fix(rules): 第11条去除重复序号并改他→她，四语同步"
     },
     "why-i-like-korea": {
       "name": "哈韩的一个理由",
@@ -770,9 +770,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-11-28T14:45:13Z",
-      "lastCommitUtc": "2026-12-24T03:49:04Z",
-      "lastCommitSha": "13bb4c4268e6383aca87f9bf6b2073054e5ebd26",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-05T16:13:52Z",
+      "lastCommitSha": "9100a1756672a37a0ea99b5f48f14de3eab266d6",
+      "lastCommitTitle": "feat(i18n): 新增四语静态页与源码按钮"
     },
     "doctor-and-the-accused": {
       "name": "医生该救谁",
@@ -782,9 +782,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-19T15:04:29Z",
-      "lastCommitUtc": "2026-12-24T03:47:44Z",
-      "lastCommitSha": "a689967f10cc5a0b64e622866f474453b933d952",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-19T15:04:29Z",
+      "lastCommitSha": "e81e9eaaea7ba4ad032b8d394db3ef24c5dbff15",
+      "lastCommitTitle": "上线首版：伦理辨析单页 + SEO 元数据 + GitHub Issues 打通入口"
     },
     "vocational-student-rights": {
       "name": "职业学校学生权益保护指南",
@@ -794,9 +794,9 @@
       "hasPages": true,
       "adapter": "readme",
       "firstCommitUtc": "2026-12-19T11:57:09Z",
-      "lastCommitUtc": "2026-12-24T03:48:32Z",
-      "lastCommitSha": "0aa7709ecdb48624cecb7ddd29329f41073d8d794016be79b19556bec5e2a5c4",
-      "lastCommitTitle": "docs: README 加许可声明「本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.」"
+      "lastCommitUtc": "2026-12-20T13:15:15Z",
+      "lastCommitSha": "f1eddf7f41e7c8f463a2b2565c7be039157ba3a6e74f5c113331845aecf6fbc3",
+      "lastCommitTitle": "fix(ui): keep sidebar site title on a single line"
     },
     "shenzhen-wrong-way-case": {
       "name": "深圳“网约车拒绝逆行”争议： 交警核查后的后续",
@@ -818,10 +818,10 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-12-28T13:35:23Z",
-      "lastCommitUtc": "2026-12-29T02:58:39Z",
-      "lastCommitSha": "696058c6617a78ca69be595a960bf9ce08a0eae8",
-      "lastCommitTitle": "fix(friendlinks): 片段改用 .frag 扩展名，避免根站分发把片段当页面覆盖"
+      "lastCommitUtc": "2026-12-28T17:14:52Z",
+      "lastCommitSha": "31ef81e245c8dd939f16fbbb5ff717e77168308d",
+      "lastCommitTitle": "feat: 本站观点末尾新增两段（国教招牌 / 基督教历史与政教分离），9 语同步"
     }
   },
-  "datePolicy": "lastCommitUtc = 最后一次实质内容提交（排除友链同步提交，见 scripts/friendlink-commit-rule.cjs）；firstCommitUtc 固定不变"
+  "datePolicy": "lastCommitUtc = 最后一次 Pages 访客可见内容提交（HTML/CSS/JS、页面文案、数据文件、图片等）；README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI 脚本校验不算；firstCommitUtc 固定不变；判定见 scripts/friendlink-commit-rule.cjs"
 }

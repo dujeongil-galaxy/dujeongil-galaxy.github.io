@@ -55,11 +55,13 @@ async function listRepos(owner) {
   return out;
 }
 
-/* 仓库「上线 / 最后更新」日期口径（2026-12-30 站长明确，长期有效）：
+/* 仓库「上线 / 最后更新」日期口径（2026-12-30 站长最终明确，长期有效）：
  *   first = 首提交 author date（UTC，GitHub 只给正序分页：读 Link 头末页取 1 条）；
- *   last  = 最后一次实质内容提交 author date（UTC，从首页倒序翻页，
- *           按 scripts/friendlink-commit-rule.cjs 跳过友链同步提交，同步提交不刷新更新日期）。
- * 返回 { first, last, lastSha, lastTitle }；取不到首提交返回 null。 */
+ *   last  = 最后一次「Pages 访客可见内容变化」提交 author date（UTC）。
+ *   从首页倒序翻页，逐条取 /commits/{sha} 的实际改动文件，按
+ *   scripts/friendlink-commit-rule.cjs 排除 README / 许可 / 记账 / 友链同步 / CI 脚本校验类提交。
+ * 返回 { first, last, lastSha, lastTitle }；取不到首提交返回 null，
+ * 取不到 Pages 内容提交则 lastSha/lastTitle 留空（不估算，不拿同步提交冒充）。 */
 async function commitDatesUtc(owner, repo) {
   const head = await fetch(`${API}/repos/${owner}/${repo}/commits?per_page=1`, { headers: headers() });
   if (head.status === 409) return null; // 空仓库
@@ -77,20 +79,31 @@ async function commitDatesUtc(owner, repo) {
   const first = rule.normalizeUtc(commits[0]?.commit?.author?.date || commits[0]?.commit?.committer?.date);
   if (!first) return null;
 
-  let substantive = null;
-  for (let page = 1; page <= 30; page += 1) {
+  let content = null;
+  for (let page = 1; page <= 30 && !content; page += 1) {
     const arr = await (await apiGet(`${API}/repos/${owner}/${repo}/commits?per_page=100&page=${page}`)).json();
     if (!Array.isArray(arr) || !arr.length) break;
-    substantive = rule.pickLastSubstantiveCommit(arr);
-    if (substantive) break;
+    for (const c of arr) {
+      const title = rule.firstLine(c?.commit?.message);
+      if (rule.isExcludedCommitMessage(title)) continue; // 友链同步/记账类直接跳过，省一次详情请求
+      const detail = await (await apiGet(`${API}/repos/${owner}/${repo}/commits/${c.sha}`)).json();
+      const files = Array.isArray(detail.files) ? detail.files.map((f) => f.filename) : [];
+      if (!rule.isPagesContentCommit({ message: title, files })) continue;
+      content = {
+        sha: c.sha,
+        utc: rule.normalizeUtc(c?.commit?.author?.date || detail.commit?.author?.date),
+        title,
+      };
+      break;
+    }
     if (arr.length < 100) break;
   }
-  // 极端情况（全仓都是同步提交）：退回首提交，绝不拿同步提交日期冒充更新日期
+  // 全仓找不到 Pages 内容提交：不估算、不拿同步提交冒充，留空待核
   return {
     first,
-    last: substantive ? substantive.utc : first,
-    lastSha: substantive ? substantive.sha : '',
-    lastTitle: substantive ? substantive.title : '',
+    last: content ? content.utc : '',
+    lastSha: content ? content.sha : '',
+    lastTitle: content ? content.title : '',
   };
 }
 

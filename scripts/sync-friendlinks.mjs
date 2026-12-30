@@ -18,6 +18,9 @@
  *   - 边界：只替换 FLN-CARDS 标记块（首次为兼容旧格式做一次结构化替换），不触碰其它内容
  *   - 播种：站点首页完全没有友链区时，在 </body> 前插入完整块（含内联样式与标记），
  *           让新上线站点也能自动拿到友链；此后所有同步都走标记分支，不再碰结构
+ *   - 日期口径（2026-12-30 最终）：本脚本产生的同步提交一律不刷新友链卡片「最后更新日期」，
+ *     也不改写真源 friendlinks.json 的 lastCommitUtc / lastCommitSha / lastCommitTitle；
+ *     更新日期只认最后一次 Pages 访客可见内容提交，判定见 scripts/friendlink-commit-rule.cjs
  */
 import fs from 'node:fs';
 import path from 'node:path';
