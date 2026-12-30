@@ -1,3 +1,10 @@
+## 2026-12-30 · a72088a · 31 站逐仓核对 GitHub 首末提交，友链卡片补上线与最后更新日期行
+
+- 站长指令：每张友链小卡片补「上线日期、最后更新日期」，逐个仓库查 GitHub 核对，不许估算或批量刷今天，查不到标待核。
+- 31 站全部通过已授权 GitHub 连接器逐仓实测 `commit.author.date`：上线日期取仓库首次提交（UTC；`shuangxiugou` 历史超 3000 条按 `until` 精准取到 `49587481` 初始导入），最后更新取默认分支最近一次提交；一并修正 `hosts-file-explained.firstCommitUtc` 为 `2026-12-21T14:53:37Z`。
+- `friendlinks.json` 新增 `lastCommitUtc`；`gen-friendlinks.mjs` 与 `scripts/live-friendlinks.js` 同构渲染 `<small class="fl-dates">上线 YYYY-MM-DD · 更新 YYYY-MM-DD</small>`，卡片其余 UI 不变；`scripts/friendlinks-cards.css` 仅补日期行样式；`discover-friendlinks.mjs` 新站同时登记首末提交。
+- `scripts/verify.cjs` 新增日期行逐卡比对与删日期行故障注入；`gen-friendlinks.mjs` / `verify-friendlinks.mjs` / `verify-readme-i18n.mjs` 全绿。
+
 ## 2026-12-25 · 7433a22 · 多语生成物站点暂停自动分发，防止同步剥译文
 
 - 全仓排查同步剥 i18n：发现 `etc-fee-comparison` 被根站机器人 `1d1a52d` 把 en/ja/ko 友链区块整套剥成中文（本站 `verify_i18n.py` 判红 `VERIFY FAIL (428)`），已按 `i18n-data.tsv` 重建三语页修复（`etc-fee-comparison` `e39d34c`）。
