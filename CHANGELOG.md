@@ -1,3 +1,10 @@
+## 2026-12-30 · 新增站点 hpv-vaccine-school-pressure · 友链真源收录（社会类）
+- 新站 `hpv-vaccine-school-pressure` 上线：家长已签字拒绝 HPV 疫苗接种后学校仍反复找初三女生谈话施压的事件记录页，独立仓库，不挂双休购。
+- 按真源流程收录：真源 `friendlinks.json` 新增站点条目（`hasPages: true`、`adapter: html`、`firstCommitUtc = lastCommitUtc = 2026-12-30T11:41:16Z`、`lastCommitSha = 2327bd5`），归入「社会事件 · 公共议题」（`fl-cat-society`，12 → 13 站），未使用 autoDiscover 默认分类。
+- `gen-friendlinks.mjs --write` 重新生成根站区块：仅社会类计数与新增卡片两处变化，其余站点卡片与更新日期未动（同步不刷新日期口径保持）。
+- `node scripts/verify.cjs` 通过（导航 / UA 分流例外 / 6 板块 / 无 aff / FAQPage / 友链 4 分类 + 组内时间线）。
+- 子站分发由 `sync-friendlinks.yml` 在本提交推送后自动执行，本站友链区块随之下发到各子站。
+
 ## 2026-12-30 · 42e77a7 · 友链更新日期最终口径：只算 Pages 访客可见内容变化
 
 - 站长指出上一版排除友链同步后仍有 22 站停在 2026-12-24 批量 README 许可声明，访客看不到，仍是批量假象；最终口径改为「最后一次 Pages 内容提交」。

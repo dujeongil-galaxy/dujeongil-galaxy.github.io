@@ -431,7 +431,8 @@
         "docile-kid-loses-out",
         "doctor-and-the-accused",
         "theocracy-and-women",
-        "shenzhen-wrong-way-case"
+        "shenzhen-wrong-way-case",
+        "hpv-vaccine-school-pressure"
       ]
     },
     {
@@ -448,6 +449,18 @@
     }
   ],
   "sites": {
+    "hpv-vaccine-school-pressure": {
+      "name": "HPV疫苗：家长签字拒绝后学校仍施压",
+      "desc": "—— 安徽池州：家长已签字拒绝接种，学校仍反复找初三女生谈话施压",
+      "url": "https://dujeongil-galaxy.github.io/hpv-vaccine-school-pressure/",
+      "repo": "dujeongil-galaxy/hpv-vaccine-school-pressure",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-30T11:41:16Z",
+      "lastCommitUtc": "2026-12-30T11:41:16Z",
+      "lastCommitSha": "2327bd52a1e2d12c2ff40844b538c5e2761d18ab",
+      "lastCommitTitle": "init: HPV疫苗施压报道页建站（HTML 文案原样 + README/LICENSE/robots/sitemap/favicon + 全量校验）"
+    },
     "investment-formulas": {
       "name": "投资理财五个公式笔记",
       "desc": "—— 投资理财五个公式笔记：复利、资产配置、紧急储备金、财务自由与净资产，附算例与口径说明。",
