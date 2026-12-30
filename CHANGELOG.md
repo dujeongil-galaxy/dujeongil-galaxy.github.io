@@ -1,3 +1,10 @@
+## 2026-12-30 · 26bc6f8 · 友链更新日期重做：排除友链同步提交，取最后一次实质内容提交
+
+- 站长指令：友链卡片「最后更新」日期改为各仓最后一次实质内容提交日期，排除自动友链同步提交；上线日期不变，UI 不变，以后新增站点与同步友链都按此口径。
+- 通过已授权 GitHub 连接器逐仓核对 31 站，跳过 `chore(friendlinks): 友链区块同步根站真源（4 组分类 + 站点入口）` 等同步提交，取最近一条实质提交 author date（UTC），并在真源 `friendlinks.json` 登记 `lastCommitSha` / `lastCommitTitle` 供复核。
+- 新增 `scripts/friendlink-commit-rule.cjs` 作为唯一口径：`discover-friendlinks.mjs` 新站登记跳过同步提交；`sync-friendlinks.mjs` 不改写更新日期（同步提交不刷新更新日期）；`gen-friendlinks.mjs` / `verify.cjs` 机器强制并做故障注入。
+- `gen-friendlinks` / `verify.cjs` / `verify-friendlinks` / `verify-readme-i18n` 全绿。
+
 ## 2026-12-30 · a72088a · 31 站逐仓核对 GitHub 首末提交，友链卡片补上线与最后更新日期行
 
 - 站长指令：每张友链小卡片补「上线日期、最后更新日期」，逐个仓库查 GitHub 核对，不许估算或批量刷今天，查不到标待核。
