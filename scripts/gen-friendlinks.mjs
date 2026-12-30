@@ -10,7 +10,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
+const rule = createRequire(import.meta.url)('./friendlink-commit-rule.cjs');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 
@@ -40,6 +42,18 @@ export function validate(model) {
     }
     if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(s.lastCommitUtc || '')) {
       errs.push(`${slug}: lastCommitUtc 必须是 UTC ISO（YYYY-MM-DDTHH:MM:SSZ），实际 ${s.lastCommitUtc}`);
+    }
+    // 2026-12-30 口径：更新日期只能是最后一次实质内容提交，同步提交不刷新更新日期
+    if (!/^[0-9a-f]{7,64}$/.test(s.lastCommitSha || '')) {
+      errs.push(`${slug}: 缺 lastCommitSha（实质内容提交 SHA），实际 ${s.lastCommitSha}`);
+    }
+    if (!String(s.lastCommitTitle || '').trim()) {
+      errs.push(`${slug}: 缺 lastCommitTitle（实质内容提交标题）`);
+    } else if (rule.isFriendlinkSyncCommit(s.lastCommitTitle)) {
+      errs.push(`${slug}: lastCommitTitle 是友链同步提交，不得用作更新日期依据：${s.lastCommitTitle}`);
+    }
+    if (s.firstCommitUtc && s.lastCommitUtc && s.firstCommitUtc > s.lastCommitUtc) {
+      errs.push(`${slug}: firstCommitUtc 晚于 lastCommitUtc`);
     }
   }
   const seen = new Map();
@@ -169,6 +183,7 @@ export function renderBlock(model, { selfSlug = null, i18n = false, profile = nu
         ? `<span${PA(sk.desc)}>${p ? txt(sk.desc, s.desc) : esc(s.desc)}</span>`
         : '';
       /* 2026-12-30 站长指令：每张站点卡片补「上线 / 最后更新」日期行（UTC，取自真源实测提交日期）。
+         上线 = 首提交；更新 = 最后一次实质内容提交（排除友链同步提交，见 friendlink-commit-rule.cjs）。
          日期行不带 data-i18n：数字日期跨语言通用，标签保持中文，避免改动各站四语字典。 */
       const dates = `<small class="fl-dates">上线 ${esc(s.firstCommitUtc.slice(0, 10))} · 更新 ${esc(s.lastCommitUtc.slice(0, 10))}</small>`;
       lines.push(

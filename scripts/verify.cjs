@@ -198,6 +198,34 @@ if (injectOrder === html || !checkFriendGroups(injectOrder).some(function (e) { 
 var injectHead = html.replace('<h4 class="fl-cat" id="fl-cat-safety">', '<h4 class="fl-cat-x" id="fl-cat-safety">');
 if (!checkFriendGroups(injectHead).length) fails.push('友链分类故障注入失效：删分类标题未被判红');
 
+// 2026-12-30 站长口径：更新日期 = 最后一次实质内容提交，排除友链同步提交；
+// 新增站点（discover）与同步友链（sync）一律按此口径，同步提交不刷新更新日期。
+var FL_RULE = require('./friendlink-commit-rule.cjs');
+var flDateBad = Object.keys(FL_SOURCE.sites).filter(function (slug) {
+  var s = FL_SOURCE.sites[slug];
+  return !/^[0-9a-f]{7,64}$/.test(s.lastCommitSha || '')
+    || !String(s.lastCommitTitle || '').trim()
+    || FL_RULE.isFriendlinkSyncCommit(s.lastCommitTitle)
+    || String(s.firstCommitUtc || '') > String(s.lastCommitUtc || '');
+});
+ok(flDateBad.length === 0, '友链更新日期口径：每站须登记实质提交 SHA/标题且不得为友链同步提交，实际异常 ' + flDateBad.join(','));
+var discoverSrc = fs.readFileSync(path.join(__dirname, 'discover-friendlinks.mjs'), 'utf8');
+var syncSrc = fs.readFileSync(path.join(__dirname, 'sync-friendlinks.mjs'), 'utf8');
+ok(discoverSrc.indexOf('friendlink-commit-rule.cjs') !== -1
+  && discoverSrc.indexOf('pickLastSubstantiveCommit') !== -1,
+  '新增站点脚本必须按实质提交口径登记更新日期（跳过友链同步提交）');
+ok(!/lastCommitUtc\s*[:=]/.test(syncSrc),
+  '同步友链脚本不得改写更新日期（同步提交不刷新更新日期）');
+ok(FL_RULE.isFriendlinkSyncCommit(FL_RULE.SYNC_COMMIT_MESSAGE)
+  && FL_RULE.isFriendlinkSyncCommit('friendlinks: 自动收录新站')
+  && FL_RULE.isFriendlinkSyncCommit('chore: add test friend link')
+  && !FL_RULE.isFriendlinkSyncCommit('docs: README 加许可声明')
+  && FL_RULE.pickLastSubstantiveCommit([
+    { sha: 'aaaaaaa', utc: '2026-12-29T00:00:00Z', title: FL_RULE.SYNC_COMMIT_MESSAGE },
+    { sha: 'bbbbbbb', utc: '2026-12-24T00:00:00Z', title: 'feat: 实质内容' }
+  ]).sha === 'bbbbbbb',
+  '友链同步提交判定口径故障注入失效');
+
 if (fails.length) {
   console.error('错误 ' + fails.length + ' 项：\n' + fails.map(function (f) { return ' - ' + f; }).join('\n'));
   process.exitCode = 1;

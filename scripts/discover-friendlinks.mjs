@@ -20,7 +20,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
+const rule = createRequire(import.meta.url)('./friendlink-commit-rule.cjs');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOKEN = process.env.FL_SYNC_TOKEN || process.env.GITHUB_TOKEN || '';
 const API = 'https://api.github.com';
@@ -53,8 +55,11 @@ async function listRepos(owner) {
   return out;
 }
 
-/* 仓库首末提交时间（author date，UTC）。GitHub 只给正序分页，先读 Link 头拿末页再取 1 条；
-   首页那 1 条即最近一次提交，用作卡片的「最后更新」日期。 */
+/* 仓库「上线 / 最后更新」日期口径（2026-12-30 站长明确，长期有效）：
+ *   first = 首提交 author date（UTC，GitHub 只给正序分页：读 Link 头末页取 1 条）；
+ *   last  = 最后一次实质内容提交 author date（UTC，从首页倒序翻页，
+ *           按 scripts/friendlink-commit-rule.cjs 跳过友链同步提交，同步提交不刷新更新日期）。
+ * 返回 { first, last, lastSha, lastTitle }；取不到首提交返回 null。 */
 async function commitDatesUtc(owner, repo) {
   const head = await fetch(`${API}/repos/${owner}/${repo}/commits?per_page=1`, { headers: headers() });
   if (head.status === 409) return null; // 空仓库
@@ -69,15 +74,24 @@ async function commitDatesUtc(owner, repo) {
     commits = await head.json();
   }
   if (!Array.isArray(commits) || !commits.length) return null;
-  const iso = (c) => {
-    const d = c?.commit?.author?.date || c?.commit?.committer?.date || '';
-    return d ? new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z') : '';
-  };
-  const first = iso(commits[0]);
+  const first = rule.normalizeUtc(commits[0]?.commit?.author?.date || commits[0]?.commit?.committer?.date);
   if (!first) return null;
-  const headCommits = last ? await (await apiGet(`${API}/repos/${owner}/${repo}/commits?per_page=1`)).json() : commits;
-  const lastCommit = iso(Array.isArray(headCommits) ? headCommits[0] : null) || first;
-  return { first, last: lastCommit };
+
+  let substantive = null;
+  for (let page = 1; page <= 30; page += 1) {
+    const arr = await (await apiGet(`${API}/repos/${owner}/${repo}/commits?per_page=100&page=${page}`)).json();
+    if (!Array.isArray(arr) || !arr.length) break;
+    substantive = rule.pickLastSubstantiveCommit(arr);
+    if (substantive) break;
+    if (arr.length < 100) break;
+  }
+  // 极端情况（全仓都是同步提交）：退回首提交，绝不拿同步提交日期冒充更新日期
+  return {
+    first,
+    last: substantive ? substantive.utc : first,
+    lastSha: substantive ? substantive.sha : '',
+    lastTitle: substantive ? substantive.title : '',
+  };
 }
 
 function clip(s, n) {
@@ -196,6 +210,8 @@ async function main() {
       adapter,
       firstCommitUtc: dates.first,
       lastCommitUtc: dates.last,
+      lastCommitSha: dates.lastSha,
+      lastCommitTitle: dates.lastTitle,
     };
     model.sites[slug] = entry;
     cat.items.push(slug);
@@ -208,7 +224,7 @@ async function main() {
   }
 
   console.log(`自动发现：新增 ${added.length} 个站点（归入 ${category}）`);
-  for (const [slug, e] of added) console.log(`  + ${slug} · ${e.name} · ${e.firstCommitUtc} · ${e.url}`);
+  for (const [slug, e] of added) console.log(`  + ${slug} · ${e.name} · 上线 ${e.firstCommitUtc} · 更新 ${e.lastCommitUtc} · ${e.url}`);
 
   if (!WRITE) {
     console.log('干跑结束；加 --write 写入 friendlinks.json，再跑 node scripts/gen-friendlinks.mjs --write');
