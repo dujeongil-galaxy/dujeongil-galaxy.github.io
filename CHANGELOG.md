@@ -1,3 +1,9 @@
+## 2026-12-30 · df08e1b · 分发推前预检：根治友链同步推红灯
+
+- 晚间两仓 CI 红灯根因：同步脚本直接经 GitHub API 推 main，绕过子站 pre-push 校验。`shuangxiugou` 被写回 518 行 README 触发 §23k（997f142 / d04bd1e / 1b57e2fb 同因）；`dating-data-factcheck` 中文日期行与新站条目缺四语字典译文触发 `i18n_verify.py`（#94-#98）。
+- 新增 `scripts/friendlink-i18n-tsv.mjs`：解析目标仓 `scripts/i18n-data.tsv`，友链区块缺译文即整仓停推（不猜、不自动翻译绕过人工审校）；译文页友链区块按人工字典逐节点同步，与 `i18n_build.py` 输出 15/15 逐字节一致。
+- `sync-friendlinks.mjs` 增加 README 行数上限预检，`friendlinks.json` 为 `shuangxiugou` 登记 `readmeMaxLines: 500`；`verify.cjs` 增机器断言与故障注入。
+
 ## 2026-12-30 · 新增站点 hpv-vaccine-school-pressure · 友链真源收录（社会类）
 - 新站 `hpv-vaccine-school-pressure` 上线：家长已签字拒绝 HPV 疫苗接种后学校仍反复找初三女生谈话施压的事件记录页，独立仓库，不挂双休购。
 - 按真源流程收录：真源 `friendlinks.json` 新增站点条目（`hasPages: true`、`adapter: html`、`firstCommitUtc = lastCommitUtc = 2026-12-30T11:41:16Z`、`lastCommitSha = 2327bd5`），归入「社会事件 · 公共议题」（`fl-cat-society`，12 → 13 站），未使用 autoDiscover 默认分类。
