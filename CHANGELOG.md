@@ -1,3 +1,10 @@
+## 2026-12-30 · 42e77a7 · 友链更新日期最终口径：只算 Pages 访客可见内容变化
+
+- 站长指出上一版排除友链同步后仍有 22 站停在 2026-12-24 批量 README 许可声明，访客看不到，仍是批量假象；最终口径改为「最后一次 Pages 内容提交」。
+- 计入 HTML/CSS/JS、页面文案、数据文件、图片等上线内容；不算仅 README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI、脚本、校验文件变化。逐仓向 GitHub 拉取提交历史并按每次提交实际改动文件核对 31 站，`firstCommitUtc` 不变、卡片 UI 不变。
+- `friendlink-commit-rule.cjs` 升级文件路径级判定（`isPagesContentFile` / `isPagesContentCommit` / `pickLastPagesCommit`），`discover-friendlinks.mjs` 新增站点逐提交查 `/commits/{sha}` 文件，`sync-friendlinks.mjs` 同步提交不刷新更新日期，`gen-friendlinks.mjs` / `verify.cjs` 同步强制并故障注入；真源 `datePolicy` 写明最终口径。
+- `gen-friendlinks` / `verify.cjs` / `verify-friendlinks` / `verify-readme-i18n` 全绿。
+
 ## 2026-12-30 · 26bc6f8 · 友链更新日期重做：排除友链同步提交，取最后一次实质内容提交
 
 - 站长指令：友链卡片「最后更新」日期改为各仓最后一次实质内容提交日期，排除自动友链同步提交；上线日期不变，UI 不变，以后新增站点与同步友链都按此口径。
