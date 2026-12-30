@@ -739,6 +739,7 @@
       "lastCommitTitle": "style(i18n): 重做四语切换栏 UI，对齐正文顶栏并补齐友链字典"
     },
     "shuangxiugou": {
+      "readmeMaxLines": 500,
       "name": "双休购 ShuangxiuGo",
       "desc": "—— 各行业双休公司名录与品牌评级",
       "url": "https://dujeongil-galaxy.github.io/shuangxiugou/",

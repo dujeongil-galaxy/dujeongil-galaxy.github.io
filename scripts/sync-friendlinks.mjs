@@ -21,6 +21,8 @@
  *   - 日期口径（2026-12-30 最终）：本脚本产生的同步提交一律不刷新友链卡片「最后更新日期」，
  *     也不改写真源 friendlinks.json 的 lastCommitUtc / lastCommitSha / lastCommitTitle；
  *     更新日期只认最后一次 Pages 访客可见内容提交，判定见 scripts/friendlink-commit-rule.cjs
+ *   - 推送前预检（2026-12-30 晚间）：四语站字典缺条目整仓停推（不推红灯）、译文页按人工字典
+ *     同步友链区块、目标登记 readmeMaxLines 时保留精简 README（见 friendlink-i18n-tsv.mjs）
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,6 +30,7 @@ import crypto from 'node:crypto';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { loadModel, patchHtml, detectI18n, detectI18nLang, patchReadme, patchFooterJs, renderFullBlock } from './gen-friendlinks.mjs';
+import { parseTsvDict, tsvMissingTextNodes, tsvPatchedGeneratedPage } from './friendlink-i18n-tsv.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -203,9 +206,13 @@ async function syncRepo(model, slug) {
 
   const profile = (model.i18nProfiles || {})[slug] || null;
   const dict = profile ? await loadSiteDict(repo, branch, profile) : null;
+  // TSV 四语站：译文页由目标仓 i18n_build.py 按字典烘焙，根站只改中文源页，
+  // 再用同一份字典同步译文页友链区块（字典缺条目则整仓停推，见下方预检）。
+  const hasTsvDict = (tree.tree || []).some((n) => n.path === 'scripts/i18n-data.tsv');
+  const tsvDict = hasTsvDict ? parseTsvDict(await readFileRaw(repo, 'scripts/i18n-data.tsv', branch)) : null;
   const writes = [];
   // noFriendLinks 站点只同步 README，不动网页（游戏页/画布页塞卡片会破版）
-  const htmlTargets = site.noFriendLinks ? [] : candidates;
+  const htmlTargets = site.noFriendLinks ? [] : candidates.filter((p) => !tsvDict || !/^(en|ja|ko)\//i.test(p));
   for (const filePath of htmlTargets) {
     if (writes.length >= MAX_FILES_PER_REPO) break;
     let html;
@@ -278,6 +285,49 @@ async function syncRepo(model, slug) {
       }
     }
   }
+
+  // ⑤ 推送前预检（2026-12-30 晚间两仓 CI 红灯根治）：
+  //   a) 四语字典缺条目 → 整仓停推（不猜日期、不自动翻译绕过人工审校），避免推红灯；
+  //   b) 目标登记 readmeMaxLines 时，若同步会把 README 撑过上限，保留目标精简段不写 README。
+  const notes = [];
+  if (tsvDict) {
+    const zhPages = writes.filter((w) => /^[^/]*\.html?$/i.test(w.path)).map((w) => w.content);
+    const missing = tsvMissingTextNodes(zhPages, tsvDict);
+    if (missing.length) {
+      result.status = 'blocked-preflight';
+      result.note = `四语字典缺 ${missing.length} 条（${missing.slice(0, 3).join(' | ')}…），跳过本仓同步避免推红灯`;
+      return result;
+    }
+    // 中文源页有变化时，用同一份人工字典同步译文页的友链区块（逐节点与 i18n_build.py 一致）
+    const zhWrites = new Map(writes.filter((w) => /^[^/]*\.html?$/i.test(w.path)).map((w) => [w.path, w.content]));
+    for (const p of candidates) {
+      const m = /^(en|ja|ko)\/([^/]+\.html?)$/i.exec(p);
+      if (!m) continue;
+      const lang = m[1].toLowerCase();
+      const zhPath = m[2];
+      let zhHtml = zhWrites.get(zhPath);
+      if (!zhHtml) {
+        try { zhHtml = await readFileRaw(repo, zhPath, branch); } catch { continue; }
+      }
+      let genHtml;
+      try { genHtml = await readFileRaw(repo, p, branch); } catch { continue; }
+      const next = tsvPatchedGeneratedPage(zhHtml, genHtml, tsvDict, lang);
+      if (next && next !== genHtml) writes.push({ path: p, content: next });
+    }
+  }
+  const cap = Number(site.readmeMaxLines) || 0;
+  if (cap > 0) {
+    for (let i = writes.length - 1; i >= 0; i -= 1) {
+      const w = writes[i];
+      if (!/^README\.md$/i.test(w.path)) continue;
+      const lines = w.content.split('\n').length;
+      if (lines > cap) {
+        writes.splice(i, 1);
+        notes.push(`README 保留精简段（同步后 ${lines} 行 > ${cap} 行上限）`);
+      }
+    }
+  }
+  if (notes.length) result.note = notes.join('；');
 
   if (!writes.length) {
     result.status = 'up-to-date';

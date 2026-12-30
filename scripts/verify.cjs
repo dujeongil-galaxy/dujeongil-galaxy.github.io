@@ -221,6 +221,16 @@ ok(discoverSrc.indexOf('friendlink-commit-rule.cjs') !== -1
   '新增站点脚本必须逐提交读取实际改动文件、按 Pages 内容变化口径登记更新日期');
 ok(!/lastCommitUtc\s*[:=]/.test(syncSrc),
   '同步友链脚本不得改写更新日期（同步提交不刷新更新日期）');
+ok(syncSrc.indexOf('friendlink-i18n-tsv.mjs') !== -1
+  && syncSrc.indexOf('tsvMissingTextNodes') !== -1
+  && syncSrc.indexOf('tsvPatchedGeneratedPage') !== -1
+  && syncSrc.indexOf('readmeMaxLines') !== -1
+  && FL_SOURCE.sites.shuangxiugou.readmeMaxLines === 500
+  && !FL_RULE.isPagesContentCommit({
+    message: 'chore(friendlinks): 友链区块同步根站真源',
+    files: [{ filename: 'README.md' }]
+  }),
+  '分发预检：四语字典缺条目整仓停推、译文页按人工字典同步、README 行数上限守住精简段');
 // 故障注入：同步提交、README/许可/记账/CI/校验脚本、友链区块改动全部判排除；真实页面/图片/数据判计入
 ok(FL_RULE.isExcludedCommitMessage(FL_RULE.SYNC_COMMIT_MESSAGE)
   && FL_RULE.isExcludedCommitMessage('docs: README 加许可声明')
