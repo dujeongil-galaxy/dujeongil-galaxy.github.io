@@ -1,3 +1,9 @@
+## 2027-01-01 · 真源登记哈韩站 formulas 卡 desc 键位与 README 140 行上限
+
+- i18nProfiles.why-i-like-korea.sites.investment-formulas 补 `desc: friendLinks.formulas.desc`：修复 sync 渲染时 formulas 卡中文描述无键位回退、漏进 en/ja/ko 页导致哈韩站 `verify-i18n` 友链中文残留判红。
+- sites.why-i-like-korea 登记 `readmeMaxLines: 140`：同步不再把哈韩站 README 撑过其校验上限（超出时按既有预检机制跳过 README 写入）。
+- 哈韩站侧配套提交 812a544（字典补键 + 友链块重渲 + README 四语同构精简），本地渲染与 sync 渲染逐字节一致。
+
 ## 2026-12-31 · 6d5d81c · 真源移除 workbuddy-to-you-2026 并写入 autoDiscover.exclude
 
 - 站长明确「致 你 / workbuddy-to-you-2026」不参与友链：该站是同账号 Pages 站点，上一提交 `4776b88` 由 `discover-friendlinks.mjs --write` 同批自动收录，不属友链网络。
