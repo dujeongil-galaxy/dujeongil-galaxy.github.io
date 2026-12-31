@@ -9,7 +9,9 @@
     "_comment": "新站上线后由 scripts/discover-friendlinks.mjs 自动补入本真源：条件为 owner 名下 public + 有 Pages + 首页可访问 + 未登记。名称与简介取站点自身 title/description。默认归入 category；不想被自动收录的仓库名写进 exclude。",
     "enabled": true,
     "category": "fl-cat-data",
-    "exclude": []
+    "exclude": [
+      "workbuddy-to-you-2026"
+    ]
   },
   "homeGroup": {
     "id": "fl-cat-home",
@@ -433,8 +435,7 @@
         "theocracy-and-women",
         "shenzhen-wrong-way-case",
         "hpv-vaccine-school-pressure",
-        "privacy-and-consumption",
-        "workbuddy-to-you-2026"
+        "privacy-and-consumption"
       ]
     },
     {
@@ -849,18 +850,6 @@
       "lastCommitUtc": "2026-12-31T15:14:29Z",
       "lastCommitSha": "ed9b29668b6e43b42e7ff0d9a88916fb1a36a227",
       "lastCommitTitle": "fix(seo): og:title 改为站点名「05后女生的隐私与消费观」"
-    },
-    "workbuddy-to-you-2026": {
-      "name": "致 你",
-      "desc": "—— workbuddy-to-you-2026",
-      "url": "https://dujeongil-galaxy.github.io/workbuddy-to-you-2026/",
-      "repo": "dujeongil-galaxy/workbuddy-to-you-2026",
-      "hasPages": true,
-      "adapter": "html",
-      "firstCommitUtc": "2026-12-31T12:20:27Z",
-      "lastCommitUtc": "2026-12-31T12:44:46Z",
-      "lastCommitSha": "d2ec4a830656685888114ed1cd0b9672d638731e",
-      "lastCommitTitle": "带上话题 #亲爱的Buddy见字如面 #WorkBuddy（页面、README 与校验）"
     }
   },
   "datePolicy": "lastCommitUtc = 最后一次 Pages 访客可见内容提交（HTML/CSS/JS、页面文案、数据文件、图片等）；README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI 脚本校验不算；firstCommitUtc 固定不变；判定见 scripts/friendlink-commit-rule.cjs"
