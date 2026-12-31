@@ -432,7 +432,9 @@
         "doctor-and-the-accused",
         "theocracy-and-women",
         "shenzhen-wrong-way-case",
-        "hpv-vaccine-school-pressure"
+        "hpv-vaccine-school-pressure",
+        "privacy-and-consumption",
+        "workbuddy-to-you-2026"
       ]
     },
     {
@@ -835,6 +837,30 @@
       "lastCommitUtc": "2026-12-28T17:14:52Z",
       "lastCommitSha": "31ef81e245c8dd939f16fbbb5ff717e77168308d",
       "lastCommitTitle": "feat: 本站观点末尾新增两段（国教招牌 / 基督教历史与政教分离），9 语同步"
+    },
+    "privacy-and-consumption": {
+      "name": "05后女生的隐私与消费观",
+      "desc": "—— 写给05后女生的隐私与消费观：晒证件只遮证号等于没遮，奶茶不要只要联名周边。晒驾驶证…",
+      "url": "https://dujeongil-galaxy.github.io/privacy-and-consumption/",
+      "repo": "dujeongil-galaxy/privacy-and-consumption",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-31T15:12:48Z",
+      "lastCommitUtc": "2026-12-31T15:14:29Z",
+      "lastCommitSha": "ed9b29668b6e43b42e7ff0d9a88916fb1a36a227",
+      "lastCommitTitle": "fix(seo): og:title 改为站点名「05后女生的隐私与消费观」"
+    },
+    "workbuddy-to-you-2026": {
+      "name": "致 你",
+      "desc": "—— workbuddy-to-you-2026",
+      "url": "https://dujeongil-galaxy.github.io/workbuddy-to-you-2026/",
+      "repo": "dujeongil-galaxy/workbuddy-to-you-2026",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2026-12-31T12:20:27Z",
+      "lastCommitUtc": "2026-12-31T12:44:46Z",
+      "lastCommitSha": "d2ec4a830656685888114ed1cd0b9672d638731e",
+      "lastCommitTitle": "带上话题 #亲爱的Buddy见字如面 #WorkBuddy（页面、README 与校验）"
     }
   },
   "datePolicy": "lastCommitUtc = 最后一次 Pages 访客可见内容提交（HTML/CSS/JS、页面文案、数据文件、图片等）；README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI 脚本校验不算；firstCommitUtc 固定不变；判定见 scripts/friendlink-commit-rule.cjs"

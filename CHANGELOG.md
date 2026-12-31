@@ -1,3 +1,11 @@
+## 2026-12-31 · 新增站点 privacy-and-consumption / workbuddy-to-you-2026 · 友链真源自动收录（社会类）
+
+- 新站 `privacy-and-consumption` 上线：05后女生的隐私与消费观（晒证件只遮证号 + 奶茶联名周边排队抢购；含隐私拼图与周边消费计算器），独立仓库，不折叠进双休购。
+- 按真源流程收录：`discover-friendlinks.mjs --write` 自动补入真源（临时将 `autoDiscover.category` 切到 `fl-cat-society`，收录后恢复默认 `fl-cat-data`），两站均归入「社会事件 · 公共议题」（`fl-cat-society`，13 → 15 站）；`privacy-and-consumption` 记录 `firstCommitUtc 2026-12-31T15:12:48Z` / `lastCommitUtc 2026-12-31T15:14:29Z` / `lastCommitSha ed9b296`。
+- 同时自动收录同批满足条件的 `workbuddy-to-you-2026`（上线 2026-12-31T12:20:27Z，更新 2026-12-31T12:44:46Z，`lastCommitSha d2ec4a8`）。
+- `gen-friendlinks.mjs --write` 重新生成根站区块（社会类计数 13 → 15 + 两张新卡片，其余站点与日期未动）；`node scripts/verify.cjs` 通过。
+- 子站分发由 `sync-friendlinks.yml` 在本提交推送后自动执行。
+
 ## 2026-12-31 · 3aaf6de · 根域名首页添加 Bing 站点验证标记
 
 - 按 Bing Webmaster Tools 要求，在根域名首页 `<head>`（`<body>` 之前）加入 `msvalidate.01` 元标记，用于 `dujeongil-galaxy.github.io` 根域的站点所有权验证；主站 `/shuangxiugou/` 原有验证标记不变。
