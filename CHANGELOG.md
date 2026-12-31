@@ -1,3 +1,8 @@
+## 2026-12-31 · 3aaf6de · 根域名首页添加 Bing 站点验证标记
+
+- 按 Bing Webmaster Tools 要求，在根域名首页 `<head>`（`<body>` 之前）加入 `msvalidate.01` 元标记，用于 `dujeongil-galaxy.github.io` 根域的站点所有权验证；主站 `/shuangxiugou/` 原有验证标记不变。
+- 推送前 `node scripts/verify.cjs` 全绿，未用 `--no-verify`。
+
 ## 2026-12-30 · df08e1b · 分发推前预检：根治友链同步推红灯
 
 - 晚间两仓 CI 红灯根因：同步脚本直接经 GitHub API 推 main，绕过子站 pre-push 校验。`shuangxiugou` 被写回 518 行 README 触发 §23k（997f142 / d04bd1e / 1b57e2fb 同因）；`dating-data-factcheck` 中文日期行与新站条目缺四语字典译文触发 `i18n_verify.py`（#94-#98）。
