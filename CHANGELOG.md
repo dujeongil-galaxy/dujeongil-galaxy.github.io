@@ -1,3 +1,11 @@
+## 2026-12-31 · 6d5d81c · 真源移除 workbuddy-to-you-2026 并写入 autoDiscover.exclude
+
+- 站长明确「致 你 / workbuddy-to-you-2026」不参与友链：该站是同账号 Pages 站点，上一提交 `4776b88` 由 `discover-friendlinks.mjs --write` 同批自动收录，不属友链网络。
+- 真源 `friendlinks.json`：删 `sites["workbuddy-to-you-2026"]` 与 `categories[fl-cat-society].items` 中对应条目（社会类 15 → 14 站，全站 34 → 33 站），并在 `autoDiscover.exclude` 写入 `workbuddy-to-you-2026`，防止下次自动发现再次收录。
+- `gen-friendlinks.mjs --write` 重生成根站区块：仅社会类计数（15 → 14）与删掉该卡片两处变化，其余站点、日期与排序未动；`node scripts/verify.cjs` 通过。
+- 子站分发由 `sync-friendlinks.yml` 在本提交推送后自动执行，各子站（含 `privacy-and-consumption`）页脚回落为 32 站点卡 + 1 站点入口 = 33 张。
+- 推前先修掉阻断推送的 `shuangxiugou` CI 红灯（站点一致性校验 · 拼音搜索测试 · zunjie-report 11 语 SEO 验收）：`ea130ee1` 把 `scripts/test-zunjie-i18n.cjs` 的 `LANGS` 对齐 `build.mjs`（删 ar/ur、补 de/it），`9961d52b` 记账，CI 转绿后才推送本提交。
+
 ## 2026-12-31 · 新增站点 privacy-and-consumption / workbuddy-to-you-2026 · 友链真源自动收录（社会类）
 
 - 新站 `privacy-and-consumption` 上线：05后女生的隐私与消费观（晒证件只遮证号 + 奶茶联名周边排队抢购；含隐私拼图与周边消费计算器），独立仓库，不折叠进双休购。
