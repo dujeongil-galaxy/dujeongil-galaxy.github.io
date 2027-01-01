@@ -862,6 +862,7 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2027-01-01T15:54:47Z",
+      "noFriendLinks": true,
       "lastCommitUtc": "2027-01-01T15:54:47Z",
       "lastCommitSha": "85e6633f6b263f488104a8142ac095bd1700418c",
       "lastCommitTitle": "发布视觉专题报告与原标题说明"
