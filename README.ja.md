@@ -55,3 +55,15 @@ AdSense に審査に出されたのはルートドメイン `dujeongil-galaxy.gi
 カード中央の1行に2つのリンク：左側は `Repositories`（R は大文字、サイト主が 2026-11-21 に指定。GitHub のリポジトリ一覧。元の「GitHub の全リポジトリ」をサイト主の要望で短くした）、右側は「サイト主ツール」→ `https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html`。文案、リンク先、順序は `scripts/verify.cjs` + `.github/workflows/verify.yml` で二重に検証される。
 
 拡大の根拠：メインリポジトリの `archive/wechat-liciaotiao-2023/` に収録された 2023-08-24 の2件の WeChat 記事（騰訊側の弁護士書簡と作者の反論）に、「李跳跳」が QQ ブラウザの広告サービスをブロックした論争が記録されている。サイト主はこれに基づき、QQ ブラウザを WeChat / QQ 内蔵ブラウザと同等に扱うと決定した。
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目

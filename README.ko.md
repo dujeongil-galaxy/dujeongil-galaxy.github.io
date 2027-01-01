@@ -55,3 +55,15 @@ AdSense 심사에 제출된 것은 루트 도메인 `dujeongil-galaxy.github.io`
 카드 중간 한 줄에 링크 두 개가 있습니다. 왼쪽은 `Repositories`(R 대문자, 사이트 운영자가 2026-11-21에 지정; GitHub 저장소 목록이며 기존 'GitHub 全部仓库'를 사이트 운영자 요청으로 짧게 바꿈), 오른쪽은 '사이트 운영자 도구' → `https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html`입니다. `scripts/verify.cjs` + `.github/workflows/verify.yml`이 문구, 목표, 순서를 이중으로 검증합니다.
 
 범위 확대 근거: 메인 저장소 `archive/wechat-liciaotiao-2023/`에 수록된 2023-08-24자 WeChat 글 두 편(텐센트 측 변호사 서한과 작성자 응답)은 '李跳跳'이 QQ 브라우저 광고 서비스를 차단한 논란을 기록하고 있습니다. 사이트 운영자는 이를 근거로 QQ 브라우저를 WeChat/QQ 내장 브라우저와 동일하게 취급하기로 했습니다.
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目

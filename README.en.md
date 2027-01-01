@@ -55,3 +55,15 @@ The verification script `scripts/verify.cjs` was updated with assertions: no aff
 Two links in one row in the middle of the card: `Repositories` on the left (capital R, specified by the site owner on 2026-11-21; GitHub repository list, originally "GitHub 全部仓库" shortened at the site owner's request), and "Site Owner Tools" on the right → `https://dujeongil-galaxy.github.io/shuangxiugou/ua-check.html`. Both the copy and the targets and order are double-checked by `scripts/verify.cjs` + `.github/workflows/verify.yml`.
 
 Basis for the expansion: two WeChat articles from 2023-08-24 collected in the main repository's `archive/wechat-liciaotiao-2023/` (a letter from Tencent's lawyers and the author's response), documenting the controversy over "李跳跳" blocking QQ Browser ad services; based on this, the site owner decided to treat QQ Browser the same as the WeChat/QQ in-app browsers.
+
+## 推荐
+
+VPN机场推荐：
+
+https://47.112.97.173:8000/register?aff=v17mHNYv
+
+备用线路：
+
+https://43.129.78.33:8000/register?aff=v17mHNYv · https://74.82.196.10:8000/register?aff=v17mHNYv
+
+点击[这里](https://github.com/dujeongil-galaxy)关注我的其他项目
