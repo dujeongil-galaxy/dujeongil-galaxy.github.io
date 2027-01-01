@@ -448,7 +448,8 @@
         "shuangxiugou",
         "dating-data-factcheck",
         "why-i-like-korea",
-        "chengdu-metro-16-years"
+        "chengdu-metro-16-years",
+        "cross-border-etiquette-report"
       ]
     }
   ],
@@ -852,6 +853,18 @@
       "lastCommitUtc": "2026-12-31T15:14:29Z",
       "lastCommitSha": "ed9b29668b6e43b42e7ff0d9a88916fb1a36a227",
       "lastCommitTitle": "fix(seo): og:title 改为站点名「05后女生的隐私与消费观」"
+    },
+    "cross-border-etiquette-report": {
+      "name": "当 手写中文提醒 遇上 跨服IP争议",
+      "desc": "—— cross-border-etiquette-report",
+      "url": "https://dujeongil-galaxy.github.io/cross-border-etiquette-report/",
+      "repo": "dujeongil-galaxy/cross-border-etiquette-report",
+      "hasPages": true,
+      "adapter": "html",
+      "firstCommitUtc": "2027-01-01T15:54:47Z",
+      "lastCommitUtc": "2027-01-01T15:54:47Z",
+      "lastCommitSha": "85e6633f6b263f488104a8142ac095bd1700418c",
+      "lastCommitTitle": "发布视觉专题报告与原标题说明"
     }
   },
   "datePolicy": "lastCommitUtc = 最后一次 Pages 访客可见内容提交（HTML/CSS/JS、页面文案、数据文件、图片等）；README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI 脚本校验不算；firstCommitUtc 固定不变；判定见 scripts/friendlink-commit-rule.cjs"
