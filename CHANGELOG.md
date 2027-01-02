@@ -1,3 +1,16 @@
+## 2027-01-02 · b447d55 · 刷新 6 站最后更新日期（仅 Pages 可见内容提交口径）
+
+- 口径不动，按 `scripts/friendlink-commit-rule.cjs` 逐仓核对完整 Git 历史（34 站，其中 31 站有 Pages）：只认最后一次 Pages 访客可见内容提交（HTML/CSS/JS、页面文案、数据文件等）；README、许可、CHANGELOG 记账、友链同步、CI 与校验脚本提交不计。仓库里只有文档改动的提交一律不算。
+- 28 站日期未变；6 站 `lastCommitUtc` / `lastCommitSha` / `lastCommitTitle` 刷新：
+  - `tunnel-fire-escape-sim`：2026-12-30 → **2027-01-01**（`9949cf58` `chore(stats): 更新全球达成率`，改 `stats.json`）。
+  - `shuangxiugou`：2026-12-30 → **2027-01-02**（`c49ef821` `style(home): hero 消歧义小字由 slate-400 加深至 slate-600（站长指令）`）。
+  - `dating-data-factcheck`：2026-12-24 → **2026-12-31**（`7fe93756` `feat(bgm): 首页新增背景音乐《Renegade》（THE SQUAD / IVE / PUBG），手机端悬浮按钮可关`）。
+  - `why-i-like-korea`：2026-12-26 → **2027-01-01**（`f4afa8f8` `fix(release-date): 《짜라빠빠》与《牛奶歌》消歧义并备注原版发行日期，四语同步；SW v55`）。
+  - `vocational-student-rights`：2026-12-20 → **2026-12-31**（`bd2083c2` `content(02): 发布实习权益第一篇《学校能否强制安排实习》`）。
+  - `cross-border-etiquette-report`：2027-01-01 15:54 UTC → **16:08 UTC**（`33379a5d` `还原页面为谷歌原版（一字不改）`，改 `index.html`；根站卡片同为 2027-01-01，日期行不显变化，真源字段已更新）。
+- `gen-friendlinks.mjs --write` 重生成根站区块：仅 5 张卡片 `fl-dates` 日期行变化（cross-border 同日不显），其余卡片与排序未动；`gen-friendlinks.mjs` 干跑一致、`verify.cjs`、`verify-friendlinks.mjs`、`verify-readme-i18n.mjs` 全过。
+- 仅本地提交，尚未推送；推送后由 `sync-friendlinks.yml` 自动分发到各子站（`sync` 不刷新更新日期）。
+
 ## 2027-01-01 · 真源登记哈韩站 formulas 卡 desc 键位与 README 140 行上限
 
 - i18nProfiles.why-i-like-korea.sites.investment-formulas 补 `desc: friendLinks.formulas.desc`：修复 sync 渲染时 formulas 卡中文描述无键位回退、漏进 en/ja/ko 页导致哈韩站 `verify-i18n` 友链中文残留判红。
