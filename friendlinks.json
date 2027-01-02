@@ -753,9 +753,9 @@
       "adapter": "js-footer",
       "firstCommitUtc": "2026-10-14T10:47:23Z",
       "noHomeCard": true,
-      "lastCommitUtc": "2027-01-02T08:00:30Z",
-      "lastCommitSha": "c49ef82186a3ce039e5890d25eb945d4cdef420f",
-      "lastCommitTitle": "style(home): hero 消歧义小字由 slate-400 加深至 slate-600（站长指令）"
+      "lastCommitUtc": "2027-01-02T08:48:39Z",
+      "lastCommitSha": "6fc4bc4592830448b7a7b41df72da4aa5e7a65e2",
+      "lastCommitTitle": "fix(labor): 删除劳动维权弹窗追加段末尾与原落款重复的括号内容（站长指令）"
     },
     "dating-data-factcheck": {
       "name": "婚恋数据溯源核查",
@@ -814,9 +814,9 @@
       "hasPages": true,
       "adapter": "readme",
       "firstCommitUtc": "2026-12-19T11:57:09Z",
-      "lastCommitUtc": "2026-12-31T17:26:18Z",
-      "lastCommitSha": "bd2083c2470e21ba930fbfb3b35dd097933d850f49d797d36aab848cb5b76ced",
-      "lastCommitTitle": "content(02): 发布实习权益第一篇《学校能否强制安排实习》"
+      "lastCommitUtc": "2027-01-01T10:53:09Z",
+      "lastCommitSha": "b3ba55c7843cc304c6784d80ad61db2d23d865250390b51989a9a89460a98854",
+      "lastCommitTitle": "content(02): 《学校能否强制安排实习》更新官方条文核验标注并修正第十六、十七条措辞"
     },
     "shenzhen-wrong-way-case": {
       "name": "深圳“网约车拒绝逆行”争议： 交警核查后的后续",
