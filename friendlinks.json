@@ -571,8 +571,8 @@
       "adapter": "html",
       "firstCommitUtc": "2026-12-06T06:02:26Z",
       "noFriendLinks": true,
-      "lastCommitUtc": "2026-12-30T09:37:20Z",
-      "lastCommitSha": "8371710a1cfde0911ae9a48cdd08a5bee56d160b",
+      "lastCommitUtc": "2027-01-01T09:56:41Z",
+      "lastCommitSha": "9949cf58d8edd7f9d5a602f307236bffe81e9b49",
       "lastCommitTitle": "chore(stats): 更新全球达成率"
     },
     "12321-complaint-guide": {
@@ -753,9 +753,9 @@
       "adapter": "js-footer",
       "firstCommitUtc": "2026-10-14T10:47:23Z",
       "noHomeCard": true,
-      "lastCommitUtc": "2026-12-30T09:23:46Z",
-      "lastCommitSha": "543d9beffe0086672275274f801bfc0f13f4dd36",
-      "lastCommitTitle": "feat(home): 右侧 12 枚按钮双端统一重排（AI → 劳动维权 → 评级政策 → 证据链公示 → 成功案例 → 视频 → 同类项目导航 → 给用户的一封信 → 手气不错 → 收藏本站 → 友情链接 → TOP）"
+      "lastCommitUtc": "2027-01-02T08:00:30Z",
+      "lastCommitSha": "c49ef82186a3ce039e5890d25eb945d4cdef420f",
+      "lastCommitTitle": "style(home): hero 消歧义小字由 slate-400 加深至 slate-600（站长指令）"
     },
     "dating-data-factcheck": {
       "name": "婚恋数据溯源核查",
@@ -765,9 +765,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-10-31T06:17:33Z",
-      "lastCommitUtc": "2026-12-24T10:37:16Z",
-      "lastCommitSha": "784deb9235a679d9c1246ade29d28186b9db1a4f",
-      "lastCommitTitle": "fix(rules): 第11条去除重复序号并改他→她，四语同步"
+      "lastCommitUtc": "2026-12-31T16:50:28Z",
+      "lastCommitSha": "7fe9375630f49bf7f7b5a981903c3080939fc1f9",
+      "lastCommitTitle": "feat(bgm): 首页新增背景音乐《Renegade》（THE SQUAD / IVE / PUBG），手机端悬浮按钮可关"
     },
     "why-i-like-korea": {
       "name": "哈韩的一个理由",
@@ -777,9 +777,9 @@
       "hasPages": true,
       "adapter": "html",
       "firstCommitUtc": "2026-11-13T05:29:53Z",
-      "lastCommitUtc": "2026-12-26T15:51:36Z",
-      "lastCommitSha": "b4ccca4fdefa1bff94aaed3adfa15d4cf2bf8d3c",
-      "lastCommitTitle": "fix(modoomarble): 旅游大亨备注改写去逐字复制，四语同步并加防复制红线",
+      "lastCommitUtc": "2027-01-01T10:33:35Z",
+      "lastCommitSha": "f4afa8f854e6ab424519c07010f5a11c16aa677f",
+      "lastCommitTitle": "fix(release-date): 《짜라빠빠》与《牛奶歌》消歧义并备注原版发行日期，四语同步；SW v55",
       "readmeMaxLines": 140
     },
     "chengdu-metro-16-years": {
@@ -814,9 +814,9 @@
       "hasPages": true,
       "adapter": "readme",
       "firstCommitUtc": "2026-12-19T11:57:09Z",
-      "lastCommitUtc": "2026-12-20T13:15:15Z",
-      "lastCommitSha": "f1eddf7f41e7c8f463a2b2565c7be039157ba3a6e74f5c113331845aecf6fbc3",
-      "lastCommitTitle": "fix(ui): keep sidebar site title on a single line"
+      "lastCommitUtc": "2026-12-31T17:26:18Z",
+      "lastCommitSha": "bd2083c2470e21ba930fbfb3b35dd097933d850f49d797d36aab848cb5b76ced",
+      "lastCommitTitle": "content(02): 发布实习权益第一篇《学校能否强制安排实习》"
     },
     "shenzhen-wrong-way-case": {
       "name": "深圳“网约车拒绝逆行”争议： 交警核查后的后续",
@@ -863,9 +863,9 @@
       "adapter": "html",
       "firstCommitUtc": "2027-01-01T15:54:47Z",
       "noFriendLinks": true,
-      "lastCommitUtc": "2027-01-01T15:54:47Z",
-      "lastCommitSha": "85e6633f6b263f488104a8142ac095bd1700418c",
-      "lastCommitTitle": "发布视觉专题报告与原标题说明"
+      "lastCommitUtc": "2027-01-01T16:08:33Z",
+      "lastCommitSha": "33379a5dd30f79bf5f4f5bd92bddb4d991348adf",
+      "lastCommitTitle": "还原页面为谷歌原版（一字不改）"
     }
   },
   "datePolicy": "lastCommitUtc = 最后一次 Pages 访客可见内容提交（HTML/CSS/JS、页面文案、数据文件、图片等）；README / 许可声明 / CHANGELOG 记账 / 友链同步 / CI 脚本校验不算；firstCommitUtc 固定不变；判定见 scripts/friendlink-commit-rule.cjs"
